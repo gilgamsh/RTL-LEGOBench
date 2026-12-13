@@ -1,0 +1,1 @@
+{"module":"padding_top","parameters":{"NBW_KEY":256,"NBW_DATA":128,"NBW_MODE":3,"NBW_CNTR":32,"NBW_PADD":4,"NBW_PMOD":2,"W3C_BYTE":"8'hAF"},"latency":"CBB aes core completion","padding_modes":["PKCS#7","One-and-Zeroes","ANSI X9.23","W3C"],"frozen":true}

@@ -1,0 +1,45 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "arb_sp",
+  "modules": [
+    "arb_sp"
+  ],
+  "purpose": "Strict-priority and round-robin arbitration",
+  "rtl": "rtl/tinycbb/arbiter/arb_sp.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arbiter/arb_sp.v",
+    "rtl/tinycbb/arbiter/arb_rr.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module arb_sp #(\nparameter           PORT_NUM                = 8\n) ( \ninput               [PORT_NUM-1:0]          req,        // raw request vector\noutput                                      req_exist,  // logic OR of all reqs\noutput              [PORT_NUM-2:0]          gnt_pos,    // position of current grant\noutput              [PORT_NUM-1:0]          gnt         // immediate grants according to req\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_tinycbb_arbiters.sv",
+    "scope": "all four-port request masks and repeated fairness sequences",
+    "component": "tinycbb_arbiters"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/arb_sp",
+    "architecture": "arb_sp_arch.h",
+    "cycle_accurate": "arb_sp_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "PORT_NUM": 4
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "all 16 request masks, cumulative grant position and lowest-index priority"
+  },
+  "behavior": {
+    "summary": "all 16 request masks, cumulative grant position and lowest-index priority",
+    "clocking": {
+      "combinational": 0
+    },
+    "reset": "No reset for combinational logic.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

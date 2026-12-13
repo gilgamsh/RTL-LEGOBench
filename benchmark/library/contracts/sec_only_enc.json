@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sec_only_enc",
+  "modules": [
+    "sec_only_enc"
+  ],
+  "purpose": "Single-error correction codec",
+  "rtl": "rtl/tinycbb/ecc/sec_only_enc.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/ecc/sec_only_dec.v",
+    "rtl/tinycbb/ecc/sec_only_enc.v",
+    "rtl/tinycbb/ecc/sec_only_gep.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sec_only_enc #(\nparameter           DW                      = 32,       // original data width, 1<=DW<=502\n\n// the following parameters are calculated automatically\nparameter           CW                      = ecc_cw_f(DW, \"SEC_ONLY\")  // the smallest redundant check width but meet DW <= 2^CW - CW - 1\n) ( \ninput                                       frc_sbe,    // force single-bit error\ninput               [DW-1:0]                od,         // original data\noutput              [DW+CW-1:0]             cd          // coded data\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sec_only.sv",
+    "scope": "upstream exhaustive injected ECC error regression",
+    "component": "tinycbb_sec_only"
+  },
+  "frozen": true,
+  "parameters": {
+    "DW": {
+      "default": 32,
+      "range": [
+        1,
+        502
+      ]
+    },
+    "CW": "derived by ecc_cw_f; do not override inconsistently"
+  },
+  "latency_cycles": 0,
+  "reset_semantics": "Combinational, no clock or reset.",
+  "behavior": [
+    "Systematic codeword packs original DW data in the low bits and parity bits above.",
+    "Data columns use minimum-weight balanced syndrome patterns; each check-bit syndrome is a unit vector.",
+    "Decoder flips a data bit only when syndrome equals its column; check-bit errors leave data untouched.",
+    "Corrects single-bit errors only; no double-error detection guarantee."
+  ],
+  "systemc": {
+    "pair": "sc/pairs/sec_only_enc",
+    "validated_parameters": {
+      "DW": 32
+    },
+    "scope": "Default DW=32; combinational settle; encoder injection priority, clean/single-bit and SEC_DED exhaustive two-bit errors, arbitrary codewords; GEP checks every matrix bit."
+  }
+}

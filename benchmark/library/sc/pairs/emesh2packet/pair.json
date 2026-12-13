@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "emesh2packet",
+  "rtl": [
+    "rtl/emesh2packet.sv"
+  ],
+  "contract": "contracts/edma_0008.json",
+  "params": {
+    "AW": 8
+  },
+  "latency": {
+    "packet_out": 0
+  },
+  "status": "verified",
+  "notes": "Pure combinational field packer, the exact inverse of packet2emesh. AW=8 is instantiated so the 32-bit packet fits in one 64-bit stimulus word; the co-simulation only covers AW=8.",
+  "contract_deviations": [
+    "The RTL module name is emesh2packet_edma_0008 while the pair/module index name is emesh2packet (from the file name).",
+    "Bits above 8+3*AW of packet_out are never driven, and the AW-wide fields are not range-checked."
+  ]
+}

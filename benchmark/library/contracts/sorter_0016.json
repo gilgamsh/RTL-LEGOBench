@@ -1,0 +1,1 @@
+{"module":"sorting_engine","parameters":{"WIDTH":8},"interface":{"clk":"input","rst":"input asynchronous active-high","start":"input","in_data":"input[8*WIDTH-1:0]","done":"output","out_data":"output[8*WIDTH-1:0]"},"packing":"element 0 occupies the least-significant WIDTH bits","ordering":"ascending","latency_cycles":20,"frozen":true}

@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "baud_gen",
+  "rtl": [
+    "rtl/baud_gen.sv"
+  ],
+  "contract": "contracts/uart_0001.json",
+  "params": {
+    "BAUD_WIDTH": 16,
+    "TX_COUNT_WIDTH": 19,
+    "RX_COUNT_WIDTH": 16
+  },
+  "latency": {
+    "o_tx_baud_clk": 1,
+    "o_rx_baud_clk": 1
+  },
+  "status": "verified",
+  "notes": "Two independent asynchronous active-low resets (tx_rst, rx_rst), modelled as two separate SC_METHODs so neither side advances on the other side's reset edge. tx_baudcount = (i_baudrate << 3) + 7 evaluated at 19 bits; rx_baudcount = i_baudrate.",
+  "contract_deviations": [
+    "o_rx_en is a continuous assign of the internal rx_en term (i_rx_en ? 1 : is_rx_en_rg && !i_rx_ready), not a registered status output."
+  ]
+}

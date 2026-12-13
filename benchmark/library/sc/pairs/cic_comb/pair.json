@@ -1,0 +1,50 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cic_comb",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/cic_comb.json",
+  "params": {
+    "IDW": 8,
+    "ODW": 6,
+    "M": 3
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "IDW=8 ODW=6 M=3; three enabled sample differencing and high-bit truncation, wraparound, stalls, reset.",
+  "api": {
+    "architecture": "cbb_sc::cic_comb::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::cic_comb::Model",
+    "parameters": "cic_comb_params.h",
+    "packing": "RTL port bindings in tb_cic_comb_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

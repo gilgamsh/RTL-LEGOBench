@@ -1,0 +1,15 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "noobs_cpu_ifetch",
+  "rtl": ["rtl/noobs_cpu_ifetch.v", "rtl/noobs_cpu_defines.vh"],
+  "contract": null,
+  "params": {"ADDR_BITS": 12, "INST_BITS": 8},
+  "latency": {"measured_cycles": 1, "contract_cycles": null},
+  "contract_deviations": [
+    "No contract file covers this module.",
+    "The RTL's reset is SYNCHRONOUS (reset_ is sampled inside `always @(posedge clk)`), unlike every other module in this library, which use asynchronous active-low reset.",
+    "The PC update is gated on ifetch_en, so a branch request asserted while ifetch_en is low is silently ignored.",
+    "Branch and return targets are pre-incremented (tgt_addr+1, and the raw ret_addr), an 8-bit-CPU quirk of this core."
+  ],
+  "status": "verified"
+}

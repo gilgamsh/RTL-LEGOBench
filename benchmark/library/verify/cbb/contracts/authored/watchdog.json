@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_watchdog"],
+  "purpose": "Detect when an enabled client fails to provide a kick within a configurable number of cycles.",
+  "behavior": [
+    "Disable and kick both reset elapsed time.",
+    "A nonzero timeout limit expires on the limit-th enabled cycle without a kick.",
+    "Expiration produces a one-cycle pulse and a sticky status bit.",
+    "Clear removes sticky status unless expiration occurs in the same cycle.",
+    "A zero timeout limit disables expiration."
+  ],
+  "verification": ["exact timeout edge", "kick", "disable", "zero limit", "set-over-clear priority"]
+}

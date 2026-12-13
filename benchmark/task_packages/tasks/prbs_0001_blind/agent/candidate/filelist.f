@@ -1,0 +1,1 @@
+rtl/scrambler_descrambler.sv

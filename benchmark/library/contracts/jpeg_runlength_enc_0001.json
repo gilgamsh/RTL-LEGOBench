@@ -1,0 +1,16 @@
+{
+  "modules": ["jpeg_runlength_stage1", "jpeg_runlength_rzs"],
+  "block_coefficients": 64,
+  "coefficient_width": 12,
+  "reset": "synchronous active-high",
+  "clock_enable": "freeze and accept no coefficient while low",
+  "pipeline": "stage1 plus four registered RZS instances",
+  "latency": "event appears on fifth rising edge including input capture",
+  "encoding": {
+    "dc": "run zero and dc flag",
+    "ac": "0 to 15 preceding zeros plus signed coefficient",
+    "zrl": "sixteen zeros encoded as (15,0,0)",
+    "eob": "partial trailing zero run encoded as (0,0,0)"
+  },
+  "frozen": true
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "add_pair",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/add_pair.json",
+  "params": {
+    "OPRD_BW": 8,
+    "OPRD_NUM": 3,
+    "OPRD_SIGNED": 0,
+    "OPRD_REG": 0
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "OPRD_NUM=3 tests odd unpaired lane, unsigned 8-bit combinational configuration; other configurations not verified.",
+  "api": {
+    "architecture": "cbb_sc::add_pair::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::add_pair::Model",
+    "parameters": "add_pair_params.h",
+    "packing": "RTL port bindings in tb_add_pair_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

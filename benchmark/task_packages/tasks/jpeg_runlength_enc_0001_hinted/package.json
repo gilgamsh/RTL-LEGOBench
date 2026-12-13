@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "jpeg_runlength_enc_0001",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "a76cc6f8f6ff0f35256af2783fb441dce46daa4cdc55f166d59d2449fdf94ac9",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/jpeg_runlength_enc.sv",
+  "snapshot_hash": "358fcc725a6d3daf1dbf4de93f7ed2750877937924fe0f96979c1aeb2f65836a"
+}

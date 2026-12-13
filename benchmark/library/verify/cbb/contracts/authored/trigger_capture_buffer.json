@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_trigger_capture_buffer"],
+  "purpose": "Retain the most recent samples and freeze them when a trigger is observed.",
+  "behavior": [
+    "Arming clears prior capture state and starts accepting samples.",
+    "Before triggering, accepted samples form a circular history of bounded depth.",
+    "A trigger accompanying a valid sample freezes the buffer including that sample.",
+    "Indexed reads expose captured samples in oldest-to-newest order."
+  ],
+  "verification": ["partial history", "circular overwrite", "trigger inclusion", "chronological readout", "rearm"]
+}

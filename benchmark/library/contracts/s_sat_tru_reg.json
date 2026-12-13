@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "s_sat_tru_reg",
+  "modules": [
+    "s_sat_tru_reg"
+  ],
+  "purpose": "NCO, proportional accumulator, PI, gain, and registered truncation",
+  "rtl": "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module s_sat_tru_reg #(     // range [-(2^(IDW-1))/(2^IFW):(2^(IDW-1)-1)/(2^IFW)]\nparameter           IDW                     = 9,    // input data width\nparameter           IFW                     = 5,    // input fractional width,  IFW>=IDW is legal\nparameter           ODW                     = 7,    // output data width\nparameter           OFW                     = 4,    // output fractional width, OFW>=ODW is legal\nparameter           TRU_MODE                = \"CBB_DEFINE\"  // default truncation mode follows cbb_define.v \n//parameter           TRU_MODE                = \"FLOOR\"   // discade fractional bits directly for less area and higher Fmax\n//parameter           TRU_MODE                = \"ROUND\"   // discade or carry according to MSB of fractonal bits for better DC\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput       signed  [IDW-1:0]               id,     // s(IDW, IFW), the MSB is sign\noutput  reg signed  [ODW-1:0]               od,     // s(ODW, OFW), the MSB is sign\noutput  reg                                 over\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+    "scope": "upstream closed-loop NCO and PI regression",
+    "component": "tinycbb_nco_control"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/s_sat_tru_reg",
+    "parameters": {
+      "IDW": 9,
+      "IFW": 5,
+      "ODW": 7,
+      "OFW": 4,
+      "TRU_MODE": "FLOOR"
+    },
+    "scope": "Exhaustive 9-bit input FLOOR IDW=9 IFW=5 ODW=7 OFW=4; od holds on disabled edges while over clears (not held).",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::s_sat_tru_reg::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.id(x[8:0]),.od(y[6:0]),.over(y[7])"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_reset_release_sequencer"],
+  "purpose": "Release a vector of downstream resets in a deterministic sequence.",
+  "behavior": [
+    "External reset assertion immediately asserts every downstream reset.",
+    "Release waits for a configurable hold interval and then releases one output per clock.",
+    "Removing release permission synchronously restarts the sequence.",
+    "All outputs remain released after the final stage until reset or permission removal."
+  ],
+  "verification": ["asynchronous assertion", "hold interval", "ordered release", "restart", "single-output configuration"]
+}

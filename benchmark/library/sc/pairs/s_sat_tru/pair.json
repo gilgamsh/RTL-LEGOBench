@@ -1,0 +1,35 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "s_sat_tru",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "contract": "contracts/s_sat_tru.json",
+  "params": {
+    "IDW": 9,
+    "IFW": 5,
+    "ODW": 7,
+    "OFW": 4,
+    "TRU_MODE": "FLOOR"
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "Exhaustive 9-bit input; FLOOR, IDW=9 IFW=5 ODW=7 OFW=4. ROUND and other widths not verified.",
+  "api": {
+    "architecture": "cbb_sc::s_sat_tru::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::s_sat_tru::Model",
+    "parameters": "s_sat_tru_params.h",
+    "packing": "RTL port bindings in tb_s_sat_tru_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

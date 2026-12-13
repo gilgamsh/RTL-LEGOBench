@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb_cdc_sie",
+  "rtl": [
+    "rtl/usb_cdc_sie.v",
+    "rtl/usb_cdc_phy_rx.v",
+    "rtl/usb_cdc_phy_tx.v"
+  ],
+  "contract": "contracts/usb_cdc_0002.json",
+  "params": {
+    "IN_CTRL_MAXPACKETSIZE": 8,
+    "IN_BULK_MAXPACKETSIZE": 8,
+    "IN_INT_MAXPACKETSIZE": 8,
+    "IN_ISO_MAXPACKETSIZE": 8,
+    "BIT_SAMPLES": 4
+  },
+  "latency": {
+    "out_valid_o": 0,
+    "out_err_o": 0,
+    "out_ready_o": 0,
+    "setup_o": 0,
+    "in_ready_o": 0,
+    "in_req_o": 0
+  },
+  "status": "verified",
+  "notes": "The RTL declares module `sie` and instantiates phy_rx and phy_tx. M_P instantiates the two verified cycle-accurate PHY companions from the sibling pairs and adds the SIE FSM; cross-module wires are captured on the clk negedge (mid-cycle) so each side samples the pre-edge value the RTL would see, independently of SC_METHOD scheduling order, while the SIE's own combinational outputs re-evaluate after a gated edge (the RTL's next-state block lists every register in its sensitivity list). M_A is the USB 2.0 packet layer: a line encoder/decoder written from the chapter-7 rules, PID + complement, CRC5/CRC16 as polynomial long division (cross-checked against the LFSR form and the receiver residues 0x0C / RESI16=0x800D), DATA0/DATA1 toggles and the ACK/NAK/STALL handshakes. The testbench drives M_A-encoded token/data packets onto dp_rx_i/dn_rx_i and decodes the SIE's transmitted waveform with M_A. Coverage note: the stimulus addresses endpoint 0 only and enables no isochronous endpoint, so endp_o stays 0 and in_data_ack_o stays 0 across the run; every other output (frame_o, bus_reset_o, out_data_o, out_valid_o, out_err_o, setup_o, out_ready_o, in_req_o, in_ready_o, dp_pu_o, tx_en_o, dp_tx_o, dn_tx_o) varies.",
+  "contract_deviations": [
+    "The file is Verilog-2001 (.v) and declares module `sie`; it instantiates phy_rx and phy_tx, so all three RTL files are listed in rtl[].",
+    "Only clk_gate_i cycles commit: every state register moves only when (rx_ready | tx_ready) is high at a gated edge, so a byte advances the FSM at most once per gate period.",
+    "The SIE reset is `rstn = rstn_i & ~bus_reset`, where bus_reset is phy_rx's registered output, so a bus reset asynchronously clears the whole SIE (including frame_q) while phy_rx itself is reset by rstn_i only.",
+    "The next-state block is combinational with every register in its sensitivity list, so out_valid_o / out_err_o / setup_o / in_ready_o / out_ready_o re-evaluate AFTER a gated edge.",
+    "out_ready_o = (rx_ready & out_valid) | (delay_end & (out_err_q | out_eop_q)) with delay_end = (delay_cnt_q == 7): the sticky error/EOP flags are held for eight gate periods before they are reported.",
+    "setup_o is `pid_q == PID_SETUP` and is not cleared at the end of the transaction, so it stays high until the next token changes pid_q.",
+    "The SOF frame number is reconstructed as {data_q[2:0], data_q[15:8]} of the SIE's 16-bit shift register, i.e. the high 3 bits of the 11-bit frame field come from the low 3 bits of the second token byte; the token's address field is only 7 bits wide.",
+    "A token CRC5 is accepted when crc5({data_q[2:0], data_q[15:8]}) == rev5(~data_q[7:3]) (a receiver-side residue test, not a stored constant).",
+    "A data CRC16 is accepted when the residue over payload+CRC equals RESI16 = 0x800D, and the SIE transmits rev8(~crc16_q[15:8]) then rev8(~crc16_q[7:0]).",
+    "PHY_RX_ENDP writes `addr_d[0] = ~addr_i[0]` unconditionally, deliberately invalidating addr_q on a token error.",
+    "PHY_RX_DATA compares out_toggle_q[endp] against pid_q[3] for the DATA0/DATA1 toggle and NAKs (pid_d = PID_NAK) rather than erroring when out_nak_i is high."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cbb_idpool",
+  "rtl": [
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+    "rtl/github_cbb/idpool/rtl/cbb_idpool.v"
+  ],
+  "contract": "contracts/cbb_idpool.json",
+  "params": {
+    "ID_N": 4,
+    "ID_W": 2
+  },
+  "latency": {
+    "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+  },
+  "status": "verified",
+  "verification_scope": "ID_N=4 exhaustion, simultaneous release/allocate (allocate priority), random operations, reset",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "ID_N": 4,
+      "ID_W": 2
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_cbb_idpool_cycle.cpp",
+    "rtl_cosim": "tb_cbb_idpool_cosim.sv",
+    "two_instances": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "ds_sat_tru",
+  "modules": [
+    "ds_sat_tru"
+  ],
+  "purpose": "NCO lookup, mixer, and dual signed truncation path",
+  "rtl": "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/nco/cos_sin_map.v",
+    "rtl/tinycbb/nco/cos_sin_tab.v",
+    "rtl/tinycbb/nco/cos_sin_wave.v",
+    "rtl/tinycbb/nco/cos_wave.v",
+    "rtl/tinycbb/nco/mixer.v",
+    "rtl/tinycbb/nco/nco.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module ds_sat_tru #(     // range [-(2^(IDW-1))/(2^IFW):(2^(IDW-1)-1)/(2^IFW)]\nparameter           IDW                     = 9,    // input data width\nparameter           IFW                     = 5,    // input fractional width,  IFW>=IDW is legal\nparameter           ODW                     = 7,    // output data width\nparameter           OFW                     = 4,    // output fractional width, OFW>=ODW is legal\nparameter           TRU_MODE                = \"CBB_DEFINE\"  // default truncation mode follows cbb_define.v \n//parameter           TRU_MODE                = \"FLOOR\"   // discade fractional bits directly for less area and higher Fmax\n//parameter           TRU_MODE                = \"ROUND\"   // discade or carry according to MSB of fractonal bits for better DC\n) ( \ninput       signed  [IDW-1:0]               id_re,  // s(IDW, IFW), the MSB is sign\ninput       signed  [IDW-1:0]               id_im,  // s(IDW, IFW), the MSB is sign\noutput      signed  [ODW-1:0]               od_re,  // s(ODW, OFW), the MSB is sign\noutput      signed  [ODW-1:0]               od_im,  // s(ODW, OFW), the MSB is sign\noutput                                      over\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_single_tone.sv",
+    "scope": "upstream single-tone signal-path regression",
+    "component": "tinycbb_tone_path"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/ds_sat_tru",
+    "parameters": {
+      "IDW": 9,
+      "IFW": 5,
+      "ODW": 7,
+      "OFW": 4,
+      "TRU_MODE": "FLOOR"
+    },
+    "scope": "Default widths explicit FLOOR; all real inputs and deterministic imaginary inputs; combined OR overflow checked.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::ds_sat_tru::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".id_re(x[8:0]),.id_im(z[8:0]),.od_re(y[6:0]),.od_im(y[13:7]),.over(y[14])"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_uart",
+  "rtl_module": "rvx_uart",
+  "rtl": [
+    "rtl/rvx_uart.sv"
+  ],
+  "contract": null,
+  "params": {
+    "CLOCK_FREQUENCY": 500,
+    "UART_BAUD_RATE": 100
+  },
+  "latency": {
+    "request->response": 1
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract names the RVX peripheral family; the RTL is the contract.",
+    "CLOCK_FREQUENCY/UART_BAUD_RATE are reduced to 500/100 (CYCLES_PER_BAUD = 5) so a whole frame fits in a short simulation; the logic is divider independent.",
+    "The register map uses byte addresses directly (REG_WDATA=0x00, REG_RDATA=0x04, REG_READY=0x08, REG_RXSTATUS=0x0C) and the module has no write_strobe or alignment gating.",
+    "rvx_uart has a one-cycle delayed reset (reset_reg), so every register is held for an extra cycle after reset is released.",
+    "A WDATA write while tx_bit_counter is non-zero is ignored; READY reports tx_bit_counter == 0.",
+    "Reading RDATA clears uart_irq (as does uart_irq_response); uart_irq is also held while no frame is in flight.",
+    "read_data defaults to zero for every unmapped address (unlike the SPI block, which returns 0xdeadbeef)."
+  ]
+}

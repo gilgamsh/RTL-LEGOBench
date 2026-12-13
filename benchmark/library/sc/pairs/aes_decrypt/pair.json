@@ -1,0 +1,14 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "aes_decrypt",
+  "rtl": ["rtl/aes_decrypt.sv", "rtl/aes_ke.sv", "rtl/sbox.sv", "rtl/inv_sbox.sv"],
+  "contract": null,
+  "params": {"NBW_KEY": 256, "NBW_DATA": 128},
+  "latency": {"measured_cycles": 29, "contract_cycles": null},
+  "contract_deviations": [
+    "No contract file covers this module; contracts/AES_encryption_decryption_0018.json describes `padding_top`, not the cipher core.",
+    "The embedded aes_ke instance is wired as `.i_start(i_start & i_update_key)`, so a key load requires BOTH signals high on the same edge. Asserting i_update_key alone silently expands nothing, and the first block then decrypts with a stale/garbage key. This is the module's main interface trap.",
+    "round_ff stalls at 0 until the sub-instance raises key_done, so the first block after a key load costs the 14-cycle expansion plus 15 rounds."
+  ],
+  "status": "verified"
+}

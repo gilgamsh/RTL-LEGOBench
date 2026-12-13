@@ -1,0 +1,35 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "noobs_cpu_execute",
+  "rtl": [
+    "rtl/noobs_cpu_defines.vh",
+    "rtl/noobs_cpu_asserts.v",
+    "rtl/noobs_cpu_execute.v"
+  ],
+  "contract": "contracts/noobs_cpu.json",
+  "params": {
+    "DATA_WIDTH": 8,
+    "ADDR_WIDTH": 12,
+    "EXEC_NOP": 0,
+    "ALU_ADD": 1,
+    "ALU_SUB": 2,
+    "ALU_AND": 3,
+    "ALU_OR": 4,
+    "ALU_XOR": 5,
+    "MEM_RD": 6,
+    "MEM_WR": 7,
+    "OP_JMP": 8,
+    "OP_CALL": 9,
+    "OP_RET": 10
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL uses ASSERT_NO_X without including noobs_cpu_defines.vh, so the defines header and noobs_cpu_asserts.v are listed in `rtl`.",
+    "The RTL's always @(*) block is evaluated twice per cycle by the companion (once from the pre-edge registers for the flops, once from the post-edge registers for the output ports), because those ports are combinational functions of registers.",
+    "`ret_addr0`/`ret_addr1` and `dst_addr_q` have no reset in the RTL, so `d_mem_addr`/`ret_addr` are x until the first latch_ret_addr / MEM access.  The co-simulation harness skips signals that are x in the RTL; the stimulus opens with reset cycles and then latches the return address and issues a MEM read.",
+    "The `ifndef SYNTHESIS` $display debug blocks are omitted (DEBUG_PRINT is 0)."
+  ]
+}

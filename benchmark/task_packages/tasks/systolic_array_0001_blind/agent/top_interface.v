@@ -1,0 +1,1 @@
+module systolic_array #(parameter integer DATA_WIDTH=8)(input wire clk,input wire reset,input wire load_weights,input wire start,input wire [DATA_WIDTH-1:0] w00,w01,w10,w11,input wire [DATA_WIDTH-1:0] x0,x1,output reg [DATA_WIDTH-1:0] y0,y1,output reg done); endmodule

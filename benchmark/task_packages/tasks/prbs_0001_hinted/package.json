@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "prbs_0001",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "005eea9bf7327739eeeb95853fb5659d9ff5dcae07d79c0682efb80c5bc2fb51",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/scrambler_descrambler.sv",
+  "snapshot_hash": "2ad7a1cb0d4eab9811b260ed0bf02c8498363f381582a4ffa44f785b20b929b8"
+}

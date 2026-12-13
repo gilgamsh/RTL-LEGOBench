@@ -1,0 +1,17 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "gcd_top_2",
+  "rtl": [
+    "rtl/gcd_top_2.sv",
+    "rtl/gcd_controlpath_4.sv",
+    "rtl/gcd_datapath_5.sv"
+  ],
+  "contract": "contracts/gcd_0007.json",
+  "params": {
+    "WIDTH": 8
+  },
+  "latency": {
+    "go->done": "2..(1<<WIDTH)+4 (subtractive Euclid, data dependent)"
+  },
+  "status": "verified"
+}

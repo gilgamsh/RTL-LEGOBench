@@ -1,0 +1,24 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "brick_sort",
+  "rtl_module": "brick_sorting_engine",
+  "rtl": [
+    "rtl/brick_sort.sv"
+  ],
+  "contract": "contracts/sorter_0026.json",
+  "params": {
+    "N": 8,
+    "WIDTH": 8
+  },
+  "latency": {
+    "start->done": 11
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "sorter_0026.json states brick_latency_cycles = 12 for the selected brick_sorting_engine; the RTL measures 11 (1 IDLE/start edge + 1 LOAD + N+1 SORT passes + the DONE edge). The RTL is modelled as written."
+  ],
+  "notes": [
+    "sorter_0026.json names the module brick_sorting_engine; the frozen RTL file is rtl/brick_sort.sv.",
+    "The RTL runs N+1 = 9 odd/even passes (pass_cnt 0..N), so 9 SORT cycles; done is high for one cycle and holds until the next start when start stays asserted."
+  ]
+}

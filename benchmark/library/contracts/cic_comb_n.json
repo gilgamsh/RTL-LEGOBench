@@ -1,0 +1,58 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cic_comb_n",
+  "modules": [
+    "cic_comb_n"
+  ],
+  "purpose": "CIC and super-sample-rate FIR processing chain",
+  "rtl": "rtl/tinycbb/cic/cic_comb_n.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module cic_comb_n #(\nparameter           DW                      = 28,\nparameter           N                       = 5,\nparameter           M                       = 16\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput               [DW-1:0]                id,\n\noutput              [DW-1:0]                od\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_ssr_fdf.sv",
+    "scope": "upstream multi-stage FIR regression",
+    "component": "tinycbb_ssr_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/cic_comb_n",
+    "parameters": {
+      "DW": 8,
+      "N": 2,
+      "M": 3
+    },
+    "scope": "DW8 N2 M3; independent FIR [1,0,0,-2,0,0,1] history with stage delay versus two clocked combs; stalls and resets.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::cic_comb_n::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "enabled_edges": 2
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.id(x[7:0]),.od(y)"
+  }
+}

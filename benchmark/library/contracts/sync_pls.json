@@ -1,0 +1,49 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sync_pls",
+  "modules": [
+    "sync_pls"
+  ],
+  "purpose": "Pulse synchronizer",
+  "rtl": "rtl/tinycbb/async/sync_pls.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/async/sync_dff.v",
+    "rtl/tinycbb/async/sync_pls.v",
+    "rtl/tinycbb/vendor/meta_dff_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sync_pls #(\nparameter           CNT_BW                  = 0,    // the max number of uncompleted pulse is 2^CNT_BW\nparameter           SYNC_NUM_D2S            = 3,    // min gap between two transmission about SYNC_NUM_D2S+SYNC_NUM_S2D+2 clock steps\nparameter           SYNC_NUM_S2D            = 3\n) ( \ninput                                       rst_src_n,\ninput                                       clk_src,\n\ninput                                       src_pls,    // keep src_pls 1'b1 when src_rdy 1'b0 unless missing pulse make no difference to system\noutput                                      src_rdy,    // ignore src_rdy and set MISS_PLS_CHKEN=0 if not care missing pulse\n\ninput                                       rst_dst_n,\ninput                                       clk_dst,\n\noutput                                      dst_pls,\ninput                                       dst_rdy\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sync_pls.sv",
+    "scope": "upstream asynchronous-clock pulse transfer regression",
+    "component": "tinycbb_sync_pulse"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/sync_pls",
+    "architecture": "sync_pls_arch.h",
+    "cycle_accurate": "sync_pls_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "SYNC_NUM_D2S": 2,
+        "SYNC_NUM_S2D": 2,
+        "CNT_BW": 0
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "independent 2:3 clocks, two-stage handshake, destination stalls and joint reset; CNT_BW=0 unbuffered pulse handshake"
+  },
+  "behavior": {
+    "summary": "independent 2:3 clocks, two-stage handshake, destination stalls and joint reset; CNT_BW=0 unbuffered pulse handshake",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here.",
+      "Digital CDC model: metastability and analog timing are not modeled. Test uses independent 2:3 clocks and joint reset; independent reset recovery is not established."
+    ]
+  }
+}

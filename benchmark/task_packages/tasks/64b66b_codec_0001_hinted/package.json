@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "64b66b_codec_0001",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "08dde4efc28d677d774429954490a73522d16a4b433693d701e2816f0abb5de6",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/top_64b66b_codec.sv",
+  "snapshot_hash": "c7d3f8467c44a0aa5092ed4d320a9c4019e5eead3270af9f4251199e1fa84529"
+}

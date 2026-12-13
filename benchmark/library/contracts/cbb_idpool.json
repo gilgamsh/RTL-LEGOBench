@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_idpool",
+  "modules": [
+    "cbb_idpool"
+  ],
+  "purpose": "Lowest-free-ID allocator and releaser",
+  "rtl": "rtl/github_cbb/idpool/rtl/cbb_idpool.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+    "rtl/github_cbb/idpool/rtl/cbb_idpool.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_idpool #(\n    parameter ID_N = 16\n    ,         ID_W = $clog2(ID_N)\n)(\n     input wire            clk         \n   , input wire            rst_n       \n   ,output wire            id_avail    \n   ,input  wire            alloc_id_en \n   ,output wire [ID_W-1:0] alloc_id    \n   , input wire            rls_id_en   \n   , input wire [ID_W-1:0] rls_id       \n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_idpool.sv",
+    "scope": "full allocation, full indication, release, and lowest-ID reuse",
+    "component": "github_cbb_idpool"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_idpool",
+    "architecture": "cbb_idpool_arch.h",
+    "cycle_accurate": "cbb_idpool_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "ID_N": 4,
+        "ID_W": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "ID_N=4 exhaustion, simultaneous release/allocate (allocate priority), random operations, reset"
+  },
+  "behavior": {
+    "summary": "ID_N=4 exhaustion, simultaneous release/allocate (allocate priority), random operations, reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

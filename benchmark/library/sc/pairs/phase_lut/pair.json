@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "phase_lut",
+  "rtl": [
+    "rtl/phase_lut.sv"
+  ],
+  "contract": "contracts/phase_rotation_0010.json",
+  "params": {
+    "NBW_IN": 6,
+    "NBW_PHASE": 9
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Combinational 4096-entry case statement, transcribed verbatim from the RTL."
+  ]
+}

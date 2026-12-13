@@ -1,0 +1,14 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rptr_empty",
+  "rtl": [
+    "rtl/rptr_empty.sv"
+  ],
+  "contract": "contracts/async_fifo_compute_ram_application_0006.json",
+  "params": {
+    "p_addr_width": 4
+  },
+  "latency": {},
+  "status": "verified",
+  "notes": "Gray-code (GRAYSTYLE2) pointer and flag logic for the async FIFO; asynchronous active-low reset. The next pointer is compared against the synchronized peer pointer, so the flag leads the pointer by one cycle."
+}

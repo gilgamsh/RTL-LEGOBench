@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sync_dff",
+  "modules": [
+    "sync_dff"
+  ],
+  "purpose": "Multi-bit synchronizer and metastability model wrapper",
+  "rtl": "rtl/tinycbb/async/sync_dff.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/async/sync_bus.v",
+    "rtl/tinycbb/async/sync_dff.v",
+    "rtl/tinycbb/vendor/meta_dff_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sync_dff #(\nparameter           SYNC_NUM                = 3,            // synchronization pipeline number for each bit\nparameter           BW                      = 8,            // bit width\nparameter [BW-1:0]  INI                     = {BW{1'b0}}\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput               [BW-1:0]                d,      // based on raw clock domain, forbid combinational logic input\noutput              [BW-1:0]                q       // based on clk domain, synchronization is completed\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sync_bus.sv",
+    "scope": "upstream asynchronous-clock bus transfer regression",
+    "component": "tinycbb_sync_bus"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/sync_dff",
+    "architecture": "sync_dff_arch.h",
+    "cycle_accurate": "sync_dff_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "INI": 0,
+        "SYNC_NUM": 3,
+        "BW": 8
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "digital synchronizer 3 stages; random payload/reset; META_CELL_SIM implementation"
+  },
+  "behavior": {
+    "summary": "digital synchronizer 3 stages; random payload/reset; META_CELL_SIM implementation",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

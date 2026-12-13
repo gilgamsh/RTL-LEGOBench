@@ -1,0 +1,42 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "clk_div2",
+  "modules": [
+    "clk_div2"
+  ],
+  "purpose": "Resettable divide-by-two clock with output retiming",
+  "rtl": "rtl/legacy/clk_div2.v",
+  "rtl_dependencies": [
+    "rtl/authored/common_legacy_cells.sv",
+    "rtl/legacy/clk_div2.v"
+  ],
+  "source_id": "legacy_clean",
+  "interface_declaration": "module clk_div2 (\n  input  wire clk_1x,\n  input  wire rst_n,\n  output wire clk_0p5x\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_legacy_clk_div2.sv",
+    "scope": "reset, retiming warm-up, eight consecutive divide-by-two transitions, and reset recovery",
+    "component": "legacy_clk_div2"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/clk_div2",
+    "architecture": "clk_div2_arch.h",
+    "cycle_accurate": "clk_div2_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {},
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "toggle and retiming latency; initial and midstream reset"
+  },
+  "behavior": {
+    "summary": "toggle and retiming latency; initial and midstream reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

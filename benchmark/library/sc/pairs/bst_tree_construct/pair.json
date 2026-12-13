@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "bst_tree_construct",
+  "rtl": [
+    "rtl/bst_tree_construct.sv"
+  ],
+  "contract": "contracts/binary_search_tree_algorithms_0014.json",
+  "params": {
+    "DATA_WIDTH": 12,
+    "ARRAY_SIZE": 5
+  },
+  "latency": {
+    "start->done": "data dependent (one cycle per insert plus the traversal depth)"
+  },
+  "status": "verified",
+  "notes": [
+    "DATA_WIDTH is 12 instead of the contract default 16 so the 5x12 = 60-bit key bus fits in one 64-bit stimulus word; the tree logic is width independent.",
+    "Insertion order is the packed order: element i of data_in is inserted before element i+1, and the first key becomes the root.",
+    "The RTL's invalid_input() also flags an X on any key; the companions drive fully-defined inputs, so only the duplicate and all-ones cases are reachable."
+  ]
+}

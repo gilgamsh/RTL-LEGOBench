@@ -1,0 +1,36 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "u_ema",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/u_ema.json",
+  "params": {
+    "DW": 8,
+    "K_MAX": 3,
+    "K_MIN": 1
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "DW8 K_MAX3 K_MIN1 fixed cfg_k=2; enable, valid, clear and signed extrema. Dynamic gain changes and default widths not verified.",
+  "api": {
+    "architecture": "cbb_sc::u_ema::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::u_ema::Model",
+    "parameters": "u_ema_params.h",
+    "packing": "RTL port bindings in tb_u_ema_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

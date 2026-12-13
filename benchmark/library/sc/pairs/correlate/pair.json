@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "correlate",
+  "rtl": [
+    "rtl/correlate.sv"
+  ],
+  "contract": "contracts/phase_rotation_0028.json",
+  "params": {
+    "NS_DATA_IN": 5,
+    "NBW_DATA_IN": 8,
+    "NBW_ADDER_TREE_IN": 3,
+    "TOTAL_BITS": "NS_DATA_IN*NBW_DATA_IN"
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Parameterized with NS_DATA_IN=5 instead of the RTL default 11 so that every packed port fits in the 64-bit SystemC companion port type; the datapath is otherwise unchanged."
+  ]
+}

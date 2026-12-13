@@ -1,0 +1,24 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_ram",
+  "rtl_module": "rvx_ram",
+  "rtl": [
+    "rtl/rvx_ram.sv"
+  ],
+  "contract": null,
+  "params": {
+    "MEMORY_SIZE": 8192
+  },
+  "latency": {
+    "read_request->read_response": 1,
+    "read_request->read_data": 1
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract names the RVX peripheral family; the RTL is the contract.",
+    "rvx_ram has a one-cycle delayed reset (reset_reg) so every register is held for an extra cycle after reset is released; both companions reproduce it.",
+    "read_data is registered from the pre-edge memory contents, so a write and a read in the same cycle returns the old value.",
+    "read_data is latched on every clock from the current rw_address (not only when read_request is high), so it tracks the addressed word continuously; an out-of-range address latches zero.",
+    "MEMORY_INIT_FILE is left empty, so the initial block zeroes the RAM (modelled by starting the model memory at zero)."
+  ]
+}

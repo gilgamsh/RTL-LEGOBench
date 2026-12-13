@@ -1,0 +1,6 @@
+{
+  "modules": ["sie", "ctrl_endp", "bulk_endp", "in_fifo", "out_fifo", "phy_rx", "phy_tx"],
+  "parameters": ["VENDORID", "PRODUCTID", "CHANNELS", "IN_BULK_MAXPACKETSIZE", "OUT_BULK_MAXPACKETSIZE", "BIT_SAMPLES", "USE_APP_CLK", "APP_CLK_FREQ"],
+  "semantics": "Reusable USB 2.0 full-speed CDC ACM SIE, endpoint, FIFO, and PHY building blocks with ready-valid stability",
+  "frozen": true
+}

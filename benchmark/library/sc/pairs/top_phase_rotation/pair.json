@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "top_phase_rotation",
+  "rtl": [
+    "rtl/top_phase_rotation.sv",
+    "rtl/phase_rotation.sv",
+    "rtl/gen_cos_sin_lut.sv"
+  ],
+  "contract": "contracts/phase_rotation_0010.json",
+  "params": {
+    "NS_IN": 2,
+    "NBW_ANG": 7,
+    "NBW_COS": 10,
+    "NBW_IN_DATA": 8,
+    "NBW_MULT": "NBW_IN_DATA+NBW_COS",
+    "NBW_SUM": "NBW_MULT+1",
+    "NBW_OUT_DATA": "NBW_SUM"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified"
+}

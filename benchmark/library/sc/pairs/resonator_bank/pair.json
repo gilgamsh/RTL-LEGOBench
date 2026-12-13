@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "resonator_bank",
+  "rtl": [
+    "rtl/resonator_bank.sv",
+    "rtl/helmholtz_resonator.sv"
+  ],
+  "contract": "contracts/helmholtz_0001.json",
+  "params": {
+    "WIDTH": 16,
+    "FRAC_BITS": 8,
+    "CAL_TOLERANCE": 10
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL has no parameters; the three helmholtz_resonator instances are modelled independently in one flat state."
+  ]
+}

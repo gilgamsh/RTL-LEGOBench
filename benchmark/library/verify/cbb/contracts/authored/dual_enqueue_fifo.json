@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_dual_enqueue_fifo"],
+  "purpose": "Store up to two ordered inputs per cycle and return one item per cycle.",
+  "behavior": [
+    "Input zero precedes input one when both are accepted.",
+    "Input one may be accepted alone.",
+    "A simultaneous dequeue makes its slot available to enqueue logic in the same cycle.",
+    "Output data remains the oldest stored item."
+  ],
+  "verification": ["non-power-of-two depth", "full and empty boundaries", "simultaneous enqueue and dequeue", "random scoreboard"]
+}

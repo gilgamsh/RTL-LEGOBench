@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_credit_pool"],
+  "purpose": "Track a bounded pool of interchangeable flow-control credits.",
+  "behavior": [
+    "A consume request removes one credit when available.",
+    "A return request adds one credit below capacity.",
+    "At empty or full, simultaneous consume and return are both accepted with zero net change.",
+    "Rejected consume and return requests produce underflow and overflow pulses respectively."
+  ],
+  "verification": ["empty and full boundaries", "simultaneous exchange", "error pulses", "reset"]
+}

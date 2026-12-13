@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "i2c_0007",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/async_fifo.v",
+  "snapshot_hash": "61ae303ff01e71d205535191cac114ada6c0e73022a61183e876e0989f9fe8f6"
+}

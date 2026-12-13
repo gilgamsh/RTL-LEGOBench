@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "uart_tx",
+  "rtl": [
+    "rtl/uart_tx.sv"
+  ],
+  "contract": "contracts/uart_0001.json",
+  "params": {
+    "DATA_WIDTH": 8,
+    "TICKS_PER_BIT": 1
+  },
+  "latency": {
+    "o_tx": "start bit one baud tick after o_ready falls; o_ready rises two ticks after the final stop bit"
+  },
+  "status": "verified",
+  "notes": "Unlike uart_rx, uart_tx advances one bit per i_baud_clk tick (the baud generator already divides by 8 for TX). M_A is the frame-level contract view (bit sequence for a frame); M_P is the cycle-accurate FSM; the co-simulation compares o_tx and o_ready cycle by cycle.",
+  "contract_deviations": [
+    "The contract file is only a module list (no behavioural text), so the RTL is the source of truth.",
+    "o_ready is ready_rg, which is only ever set inside the IDLE state; once a frame is accepted it stays low until the FSM returns to IDLE.",
+    "The parity register is recomputed on EVERY cycle from data_rg, so in the PARITY state it holds the value derived from the buffered word; with i_break_en the parity slot is forced to 0 by the break mux.",
+    "With i_break_en the buffered data is forced to 8'h00, so the receiver sees an all-zero word plus an extra low bit in the break slot."
+  ]
+}

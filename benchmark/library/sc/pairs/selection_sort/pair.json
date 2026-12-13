@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "selection_sort",
+  "rtl_module": "selection_sorting_engine",
+  "rtl": [
+    "rtl/selection_sort.sv"
+  ],
+  "contract": "contracts/sorter_0026.json",
+  "params": {
+    "N": 8,
+    "WIDTH": 8
+  },
+  "latency": {
+    "start->done": 51
+  },
+  "status": "verified",
+  "notes": [
+    "sorter_0026.json names the module selection_sorting_engine; the frozen RTL file is rtl/selection_sort.sv.",
+    "The RTL runs the full N-1 selection passes unconditionally; the CHECK loop shortens with i, so start->done is 2 + sum_i (N + 2 - i) = 51 cycles for N=8.",
+    "`done` is registered from the pre-edge state, so it is high for exactly one cycle, together with the latched out_data."
+  ]
+}

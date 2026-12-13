@@ -1,0 +1,41 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cbb_arb_rr",
+  "rtl": [
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+    "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v"
+  ],
+  "contract": "contracts/cbb_arb_rr.json",
+  "params": {
+    "REQ_NUM": 4
+  },
+  "latency": {
+    "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+  },
+  "status": "verified",
+  "verification_scope": "512 cycles: all-request fairness, sparse random masks, schedule stalls and reset",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "REQ_NUM": 4
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_cbb_arb_rr_cycle.cpp",
+    "rtl_cosim": "tb_cbb_arb_rr_cosim.sv",
+    "two_instances": true
+  }
+}

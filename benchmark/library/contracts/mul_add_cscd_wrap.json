@@ -1,0 +1,67 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "mul_add_cscd_wrap",
+  "modules": [
+    "mul_add_cscd_wrap"
+  ],
+  "purpose": "CIC and super-sample-rate FIR processing chain",
+  "rtl": "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module mul_add_cscd_wrap #(\nparameter           CDW                     = 16,       // CDW<=19\nparameter           IDW                     = 12,       // IDW<=18\nparameter           VLD_USE                 = 1'b1,\nparameter           PRE_ADD_EN              = 1'b1,\nparameter           IN_REG_EN               = 1'b1,\nparameter           P_REG_EN                = 1'b1,\nparameter           CSCD_REG_EN             = 1'b1,\nparameter           CSCD_DW                 = 35,\nparameter           CSCD_HEAD               = 1'b1,\nparameter           CSCD_TAIL               = 1'b1\n)(\ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       in_vld,\ninput       signed  [CDW-1:0]               in_coe,\ninput       signed  [IDW-1:0]               in_dat,\ninput       signed  [IDW-1:0]               in_dat_2,\n\ninput       signed  [CSCD_DW-1:0]           in_cscd,\noutput      signed  [CSCD_DW-1:0]           out_cscd\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_ssr_fdf.sv",
+    "scope": "upstream multi-stage FIR regression",
+    "component": "tinycbb_ssr_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/mul_add_cscd_wrap",
+    "parameters": {
+      "CDW": 4,
+      "IDW": 4,
+      "VLD_USE": 1,
+      "PRE_ADD_EN": 1,
+      "IN_REG_EN": 1,
+      "P_REG_EN": 1,
+      "CSCD_REG_EN": 1,
+      "CSCD_DW": 12,
+      "CSCD_HEAD": 0,
+      "CSCD_TAIL": 1
+    },
+    "scope": "4-bit signed pre-add/multiply, all three pipeline registers, 12-bit non-head cascade. Coefficient is live at multiply stage (not input-registered); vld gates final register only; mid-pipeline reset tested.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::mul_add_cscd_wrap::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "data_to_cascade_edges": 3,
+      "coefficient_to_cascade_edges": 2,
+      "cascade_input_to_output_edges": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.in_vld(z[0]),.in_coe(x[3:0]),.in_dat(x[7:4]),.in_dat_2(x[11:8]),.in_cscd(x[23:12]),.out_cscd(y)"
+  }
+}

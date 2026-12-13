@@ -1,0 +1,35 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "s_msum",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/s_msum.json",
+  "params": {
+    "DW": 8,
+    "N_MAX": 8
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "DW8 N_MAX8 cfg_dly1 (window4), cfg_clr0; independent last-four-sample reference. RTL ignores cur_vld: every cke sample counts. Clear expansion and dynamic delay not verified.",
+  "api": {
+    "architecture": "cbb_sc::s_msum::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::s_msum::Model",
+    "parameters": "s_msum_params.h",
+    "packing": "RTL port bindings in tb_s_msum_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

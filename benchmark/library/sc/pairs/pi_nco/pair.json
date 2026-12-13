@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "pi_nco",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/pi_nco.json",
+  "params": {
+    "IN_DW": 8,
+    "IN_FW": 7,
+    "PHS_FW": 6,
+    "NCO_FW": 8,
+    "FREQ_DW": 9,
+    "PINC_DW": 8,
+    "IINC_DW": 8,
+    "IACC_FW": 8,
+    "KP_MAX": 2,
+    "KP_MIN": 1,
+    "KI_MAX": 2,
+    "KI_MIN": 1
+  },
+  "latency": {
+    "proportional_to_phase_enabled_edges": 3,
+    "integral_to_phase_enabled_edges": 4
+  },
+  "status": "verified",
+  "verification_scope": "IN8/FW7 PHS6 NCO_FW8 FREQ9 PINC/IINC8 fixed kp=ki1. Corrected signed frequency request clamps below zero to 0 and above 511 to 511. Enabled pipelines, reset, freeze and clear tested.",
+  "api": {
+    "architecture": "cbb_sc::pi_nco::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::pi_nco::Model",
+    "parameters": "pi_nco_params.h",
+    "packing": "RTL port bindings in tb_pi_nco_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

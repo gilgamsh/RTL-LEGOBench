@@ -1,0 +1,14 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "aes_encrypt",
+  "rtl": ["rtl/aes_encrypt.sv", "rtl/sbox.sv"],
+  "contract": null,
+  "params": {"NBW_KEY": 256, "NBW_DATA": 128},
+  "latency": {"measured_cycles": 15, "contract_cycles": null},
+  "contract_deviations": [
+    "No contract file covers this module; contracts/AES_encryption_decryption_0018.json describes `padding_top`, not the cipher core.",
+    "The module embeds its own copy of the key expander, so a key change needs 14 further edges to settle before the round keys are usable; the module does not signal that separately from o_done.",
+    "The round counter advances only while 0 < round_ff < 14, so back-to-back blocks with no idle cycle are not accepted."
+  ],
+  "status": "verified"
+}

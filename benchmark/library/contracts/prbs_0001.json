@@ -1,0 +1,19 @@
+{
+  "module": "prbs_gen_check",
+  "parameters": {
+    "POLY_LENGTH": 31,
+    "POLY_TAP": 3,
+    "WIDTH": 16,
+    "CHECK_MODE": "0=generator,1=checker"
+  },
+  "parameter_constraints": {
+    "POLY_LENGTH": ">=2",
+    "POLY_TAP": "1..POLY_LENGTH",
+    "WIDTH": ">=1"
+  },
+  "seed": "all ones",
+  "reset": "synchronous active-high; reseeds state and drives data_out to all ones",
+  "generator": "feedback bit i is state[POLY_LENGTH-POLY_TAP] xor state[0]",
+  "checker": "bitwise mismatch output with incoming bits shifted into checker state",
+  "frozen": true
+}

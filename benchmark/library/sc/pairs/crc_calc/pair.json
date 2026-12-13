@@ -1,0 +1,25 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "crc_calc",
+  "rtl": [
+    "rtl/tinycbb/gf2/crc_calc.v"
+  ],
+  "contract": "contracts/crc_calc.json",
+  "params": {
+    "DW": 8,
+    "TYPE": "CRC_CCITT",
+    "FIRST": "LSB",
+    "CW": 16
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+  "api": {
+    "architecture": "cbb_sc::crc_calc::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::crc_calc::Model",
+    "parameters": "crc_calc_params.h",
+    "packing": "RTL port bindings in tb_crc_calc_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "modular_multiplier",
+  "rtl": [
+    "rtl/modular_multiplier.sv"
+  ],
+  "contract": null,
+  "params": {
+    "WIDTH": 8,
+    "COUNT_WIDTH": "($clog2(WIDTH+1))"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "No contract JSON covers this module (low_power_channel_0001.json covers sync_fifo/low_power_ctrl and edma_0008.json covers the EDMA modules), so `contract` is null and the frozen RTL is the source of truth.",
+    "The RTL's `count` register is $clog2(WIDTH+1) = 4 bits for WIDTH=8; the companion parameterizes the same width."
+  ]
+}

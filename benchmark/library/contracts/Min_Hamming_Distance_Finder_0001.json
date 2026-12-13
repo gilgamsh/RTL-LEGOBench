@@ -1,0 +1,10 @@
+{
+  "task_id": "Min_Hamming_Distance_Finder_0001",
+  "top_module": "Min_Hamming_Distance_Finder",
+  "parameters": {"BIT_WIDTH": 8, "REFERENCE_COUNT": 4},
+  "parameter_constraints": {"BIT_WIDTH": ">=1", "REFERENCE_COUNT": ">=1"},
+  "packing": "reference i is references[i*BIT_WIDTH +: BIT_WIDTH]",
+  "tie_break": "lowest index",
+  "timing": "purely combinational; no clock or reset",
+  "modules": ["Bitwise_Reduction", "Data_Reduction", "Bit_Difference_Counter"]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "add_all",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/add_all.json",
+  "params": {
+    "OPRD_BW": 8,
+    "OPRD_NUM": 5,
+    "OPRD_SIGNED": 0,
+    "LVL_REG": 0
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "Five unsigned 8-bit operands, combinational LVL_REG=0, odd lane propagation; other tree pipeline masks not verified.",
+  "api": {
+    "architecture": "cbb_sc::add_all::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::add_all::Model",
+    "parameters": "add_all_params.h",
+    "packing": "RTL port bindings in tb_add_all_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "sef_sp",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/ecc/sef_sp.v"
+  ],
+  "contract": "contracts/sef_sp.json",
+  "params": {
+    "DEPTH": 5,
+    "DATA_BW": 8,
+    "RDPL_NUM": 2
+  },
+  "status": "verified",
+  "latency": {
+    "org_rvld": "org_ren delayed exactly RDPL_NUM=2 rising edges, even if cfg_mem_ena=0",
+    "correction_capture": "A surviving memory read at final pipeline stage plus mux_rfix captures corrected mux_rdat into one pending correction at the next rising edge"
+  },
+  "verification": {
+    "system_clock_cycles": 1657,
+    "random_cycles": 1600,
+    "seed": "0x3891ab",
+    "sampling": "All nine outputs before and after each rising edge",
+    "result": "PASS: independent M_A completion-event queue / M_P registers and RTL, 0 mismatches",
+    "directed_cases": [
+      "read-valid delay of two edges",
+      "same-address write cancels either memory-read pipeline stage",
+      "same-address write cancels pending correction",
+      "user > correction > patrol arbitration",
+      "patrol first address 1 and DEPTH=5 wrap through zero",
+      "memory gating blocks commands but not status/dequeue/read-valid",
+      "1600 fixed-seed traffic cycles with configuration changes and resets"
+    ]
+  },
+  "limitations": [
+    "Fixed SystemC parameters DEPTH=5, DATA_BW=8, RDPL_NUM=2; not exhaustive RTL parameter coverage.",
+    "mux_rdat/mux_rfix are externally supplied ECC results; this module neither stores memory nor computes ECC.",
+    "User addresses constrained to 0..DEPTH-1 and simultaneous user read/write excluded from this verification."
+  ]
+}

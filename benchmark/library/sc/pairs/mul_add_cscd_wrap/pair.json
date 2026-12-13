@@ -1,0 +1,59 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "mul_add_cscd_wrap",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/mul_add_cscd_wrap.json",
+  "params": {
+    "CDW": 4,
+    "IDW": 4,
+    "VLD_USE": 1,
+    "PRE_ADD_EN": 1,
+    "IN_REG_EN": 1,
+    "P_REG_EN": 1,
+    "CSCD_REG_EN": 1,
+    "CSCD_DW": 12,
+    "CSCD_HEAD": 0,
+    "CSCD_TAIL": 1
+  },
+  "latency": {
+    "data_to_cascade_edges": 3,
+    "coefficient_to_cascade_edges": 2,
+    "cascade_input_to_output_edges": 1
+  },
+  "status": "verified",
+  "verification_scope": "4-bit signed pre-add/multiply, all three pipeline registers, 12-bit non-head cascade. Coefficient is live at multiply stage (not input-registered); vld gates final register only; mid-pipeline reset tested.",
+  "api": {
+    "architecture": "cbb_sc::mul_add_cscd_wrap::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::mul_add_cscd_wrap::Model",
+    "parameters": "mul_add_cscd_wrap_params.h",
+    "packing": "RTL port bindings in tb_mul_add_cscd_wrap_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

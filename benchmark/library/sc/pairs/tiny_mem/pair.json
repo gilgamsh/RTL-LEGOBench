@@ -1,0 +1,36 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "tiny_mem",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/tiny_mem.json",
+  "params": {
+    "DEPTH": 8,
+    "DATA_BW": 8,
+    "OUT_REG_EN": 1
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "DEPTH8 DATA8 OUT_REG_EN1 with common write/read clock; all addresses written before reading; read-before-write collisions, write while reset and read hold/valid tested. Independent clocks and uninitialized reads not claimed.",
+  "api": {
+    "architecture": "cbb_sc::tiny_mem::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::tiny_mem::Model",
+    "parameters": "tiny_mem_params.h",
+    "packing": "RTL port bindings in tb_tiny_mem_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

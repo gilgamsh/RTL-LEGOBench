@@ -1,0 +1,45 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "arb_rr",
+  "modules": [
+    "arb_rr"
+  ],
+  "purpose": "Strict-priority and round-robin arbitration",
+  "rtl": "rtl/tinycbb/arbiter/arb_rr.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arbiter/arb_sp.v",
+    "rtl/tinycbb/arbiter/arb_rr.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module arb_rr #(\nparameter           PORT_NUM                = 8\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput               [PORT_NUM-1:0]          req,        // raw request vector\noutput                                      req_exist,  // logic OR of all reqs\n\ninput                                       sch_en,     // never set sch_en to 1 unless req_exist==1 \noutput              [PORT_NUM-1:0]          gnt,        // immediate grants according to req and gnt_pos\noutput              [PORT_NUM-1:0]          gnt_hld     // locked grants at sch_en==1\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_tinycbb_arbiters.sv",
+    "scope": "all four-port request masks and repeated fairness sequences",
+    "component": "tinycbb_arbiters"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/arb_rr",
+    "architecture": "arb_rr_arch.h",
+    "cycle_accurate": "arb_rr_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "PORT_NUM": 4
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "512 cycles: all-request fairness, sparse random masks, schedule stalls and reset"
+  },
+  "behavior": {
+    "summary": "512 cycles: all-request fairness, sparse random masks, schedule stalls and reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

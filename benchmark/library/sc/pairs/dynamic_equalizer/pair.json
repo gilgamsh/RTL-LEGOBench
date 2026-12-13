@@ -1,0 +1,28 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "dynamic_equalizer",
+  "rtl": [
+    "rtl/dynamic_equalizer.sv",
+    "rtl/error_calc.sv",
+    "rtl/coeff_update.sv"
+  ],
+  "contract": "contracts/dynamic_equalizer_0008.json",
+  "params": {
+    "TAP_NUM": 7,
+    "DATA_WIDTH": 16,
+    "COEFF_WIDTH": 16,
+    "MU": 15,
+    "ACC_WIDTH": "DATA_WIDTH+COEFF_WIDTH+1",
+    "AUX_WIDTH": "DATA_WIDTH+COEFF_WIDTH+1",
+    "ERROR_WIDTH": "DATA_WIDTH+(2*DATA_WIDTH+1)",
+    "CENTER_TAP": "(TAP_NUM-1)/2"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Flattened into one state (delay line + FIR + error_calc + coeff_update). error_calc's `desired_*` ports are declared by the RTL but never read.",
+    "Same coeff_update notes as the coeff_update pair: the four-state guard is not modelled, and the accumulator part select shifts logically."
+  ]
+}

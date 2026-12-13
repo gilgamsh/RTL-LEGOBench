@@ -1,0 +1,16 @@
+{
+  "modules": [
+    "Bit_Difference_Counter", "Data_Reduction", "Bitwise_Reduction"
+  ],
+  "parameters": {
+    "BIT_WIDTH": "positive integer",
+    "DATA_WIDTH": "positive integer",
+    "DATA_COUNT": "positive integer",
+    "BIT_COUNT": "positive integer"
+  },
+  "packing": "element i occupies data_in[i*DATA_WIDTH +: DATA_WIDTH]",
+  "operations": ["AND", "OR", "XOR", "NAND", "NOR", "XNOR"],
+  "hamming_distance_width": "$clog2(BIT_WIDTH+1)",
+  "timing": "purely combinational; no reset",
+  "frozen": true
+}

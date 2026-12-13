@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "merge_sort",
+  "rtl_module": "merge_sorting_engine",
+  "rtl": [
+    "rtl/merge_sort.sv"
+  ],
+  "contract": "contracts/sorter_0026.json",
+  "params": {
+    "N": 8,
+    "WIDTH": 8
+  },
+  "latency": {
+    "start->done": 37
+  },
+  "status": "verified",
+  "notes": [
+    "sorter_0026.json names the module merge_sorting_engine; the frozen RTL file is rtl/merge_sort.sv.",
+    "Bottom-up merge sort: SORT/MERGE alternate with subarray_size 1, 2, 4; the write-back and the base_idx advance happen in the same MERGE cycle that exhausts both sub-arrays.",
+    "l_addr/r_addr/left_end/right_end are computed in a 6-bit (ADDR_WIDTH = clog2(4*N)+1) context and then assigned to integer wires, which is modelled explicitly."
+  ]
+}

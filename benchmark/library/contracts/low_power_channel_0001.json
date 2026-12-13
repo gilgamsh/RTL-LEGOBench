@@ -1,0 +1,1 @@
+{"task_id":"low_power_channel_0001","parameters":{"DEPTH":8,"DATA_W":8},"modules":["sync_fifo","low_power_ctrl"],"semantics":"power-of-two synchronous FIFO with guarded top-level pushes/pops and Q-channel request/flush/accept/activity control","reset":"active-high asynchronous"}

@@ -1,0 +1,29 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "n2o",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/mux/n2o.v",
+    "rtl/tinycbb/convert/bin2gray.v",
+    "rtl/tinycbb/convert/gray2bin.v",
+    "rtl/tinycbb/convert/bin2onehot.v",
+    "rtl/tinycbb/convert/onehot2bin.v"
+  ],
+  "contract": "contracts/n2o.json",
+  "params": {
+    "PNUM": 8,
+    "DWID": 8,
+    "SMODE": "ONEHOT"
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+  "api": {
+    "architecture": "cbb_sc::n2o::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::n2o::Model",
+    "parameters": "n2o_params.h",
+    "packing": "RTL port bindings in tb_n2o_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

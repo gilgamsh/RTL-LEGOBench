@@ -1,0 +1,57 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "pi_nco",
+  "modules": [
+    "pi_nco"
+  ],
+  "purpose": "NCO, proportional accumulator, PI, gain, and registered truncation",
+  "rtl": "rtl/tinycbb/nco/pi_nco.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module pi_nco #(    // proportional and integral NCO\nparameter           IN_DW                   = 10,\nparameter           IN_FW                   = 9,\nparameter           PHS_FW                  = 9,    // must PHS_FW<=NCO_FW\nparameter           NCO_FW                  = 24,   // must NCO_FW<=IN_FW+KI_MAX\nparameter           FREQ_DW                 = 16,   // FREQ_DW<=NCO_FW or FREQ_DW>NCO_FW is both OK\nparameter           PINC_DW                 = 12,   // must PINC_DW<FREQ_DW, and PINC_DW<=NCO_FW+IN_DW-IN_FW-KP_MIN\nparameter           IINC_DW                 = 10,   // must IINC_DW<FREQ_DW, IACC is for freqency offset, it's small\nparameter           IACC_FW                 = 24,   // must NCO_FW<=IACC_FW<=IN_FW+KI_MAX\nparameter           KP_MAX                  = 15,\nparameter           KP_MIN                  = 8,\nparameter           KI_MAX                  = 23,   // generally KI_MAX>=KP_MAX\nparameter           KI_MIN                  = 12,\n\n// the following parameters are calculated automatically\nparameter           OVER_BW                 = (FREQ_DW<=NCO_FW) ? 1 : 1+FREQ_DW-NCO_FW,\nparameter           KPW                     = $clog2(KP_MAX+1), // range [KP_MIN:KP_MAX]\nparameter           KIW                     = $clog2(KI_MAX+1)  // range [KI_MIN:KI_MAX]\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,        // cke for NCO and ACC\n\ninput                                       in_vld,     // refer to cke\ninput       signed  [IN_DW-1:0]             in_err,     // s(  IN_DW,   IN_FW)\noutput              [PHS_FW-1:0]            out_phs,    // u( PHS_FW,  PHS_FW), only fraction bits\noutput              [OVER_BW-1:0]           out_over_1p,   // NCO over, only integer bits\n\ninput               [KPW-1:0]               cfg_kp,     // range [KP_MIN:KP_MAX], gain = 2^(-kp)\ninput               [KIW-1:0]               cfg_ki,     // range [KI_MIN:KI_MAX], gain = 2^(-ki)\n\ninput               [FREQ_DW-1:0]           cfg_freq_word,  // u(FREQ_DW, NCO_FW),  output frequency is F_clk*freq_word/(2^NCO_FW)\n\ninput                                       cfg_ofst_clr,\ninput                                       cfg_ofst_frz,\ninput       signed  [IINC_DW-1:0]           cfg_ofst_ini,   // s(IINC_DW, IINC_FW), initial value\noutput      signed  [IINC_DW-1:0]           sts_ofst_rtv    // s(IINC_DW, IINC_FW), real-time value\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+    "scope": "upstream closed-loop NCO and PI regression",
+    "component": "tinycbb_nco_control"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/pi_nco",
+    "parameters": {
+      "IN_DW": 8,
+      "IN_FW": 7,
+      "PHS_FW": 6,
+      "NCO_FW": 8,
+      "FREQ_DW": 9,
+      "PINC_DW": 8,
+      "IINC_DW": 8,
+      "IACC_FW": 8,
+      "KP_MAX": 2,
+      "KP_MIN": 1,
+      "KI_MAX": 2,
+      "KI_MIN": 1
+    },
+    "scope": "IN8/FW7 PHS6 NCO_FW8 FREQ9 PINC/IINC8 fixed kp=ki1. Corrected signed frequency request clamps below zero to 0 and above 511 to 511. Enabled pipelines, reset, freeze and clear tested.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::pi_nco::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "proportional_to_phase_enabled_edges": 3,
+      "integral_to_phase_enabled_edges": 4
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.in_vld(z[1]),.in_err(x[7:0]),.out_phs(y[5:0]),.out_over_1p(y[7:6]),.cfg_kp(2'd1),.cfg_ki(2'd1),.cfg_freq_word(x[16:8]),.cfg_ofst_clr(z[2]),.cfg_ofst_frz(z[3]),.cfg_ofst_ini(z[15:8]),.sts_ofst_rtv(y[15:8])"
+  },
+  "normalization": "Requested frequency = clamp(cfg_freq_word + signed PI correction, 0, 2**FREQ_DW-1); original upstream negative underflow incorrectly saturated to maximum."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "u_sat",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/unsigned/u_sat.v",
+    "rtl/tinycbb/arith/signed/s_sat.v"
+  ],
+  "contract": "contracts/u_sat.json",
+  "params": {
+    "IW": 6,
+    "OW": 4
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+  "api": {
+    "architecture": "cbb_sc::u_sat::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::u_sat::Model",
+    "parameters": "u_sat_params.h",
+    "packing": "RTL port bindings in tb_u_sat_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

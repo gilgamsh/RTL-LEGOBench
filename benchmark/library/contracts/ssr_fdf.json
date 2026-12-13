@@ -1,0 +1,69 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "ssr_fdf",
+  "modules": [
+    "ssr_fdf"
+  ],
+  "purpose": "CIC and super-sample-rate FIR processing chain",
+  "rtl": "rtl/tinycbb/fir/ssr_fdf.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module ssr_fdf #(\nparameter           PHS_FW                  = 11,\nparameter           NCO_FW                  = 16,   // must NCO_FW >= PHS_FW\nparameter           RDPL                    = 2,    // RAM read pipeline\nparameter           CDW                     = 14,   // coefficient data width\nparameter           CFW                     = 13,   // coefficient fractional width\nparameter           IDW                     = 12,   // input data width\nparameter           IFW                     = 9,    // input fractional width\nparameter           ODW                     = 12,   // output data width\nparameter           OFW                     = 9,    // output fractional width\nparameter           COE_NUM                 = 10,   // COE_NUM>=1\nparameter           IN_REG_EN               = 1'b0,\nparameter           CSCD_LEN_MAX            = 4,    // CSCD_LEN_MAX>=2, cascade length, if too bigger, bad Fmax\nparameter           CSCD_GRP                = COE_NUM/CSCD_LEN_MAX + (((COE_NUM%CSCD_LEN_MAX)==0) ? 0 : 1),\nparameter           CSCD_LEN                = COE_NUM/CSCD_GRP + (((COE_NUM%CSCD_GRP)==0) ? 0 : 1),\nparameter           LVL_NUM                 = (CSCD_GRP<=1) ? 1 : $clog2(CSCD_GRP),\nparameter [LVL_NUM-1:0]     LVL_REG         = {LVL_NUM{1'b0}},  // specify register for each level\n\n// the following parameters are calculated automatically\nparameter           FREQ_DW                 = NCO_FW+1\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       ref_vld,        // reference valid for sample rate\ninput               [FREQ_DW-1:0]           freq_word,      // freq_word is more of less than (2^NCO_FW)\n\noutput              [PHS_FW-1:0]            coe_ram_radr,\noutput                                      coe_ram_ren,\ninput               [COE_NUM*CDW-1:0]       coe_ram_rdat,   // {CN, ...... , C1, C0}, C0 is for latest data\n\noutput                                      smp_fifo_ren,\ninput               [2*IDW-1:0]             smp_fifo_rdat,  // {smp1, smp0}, smp1 is later than smp0\n\noutput                                      out_vld,\noutput      signed  [ODW-1:0]               out_dat\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_ssr_fdf.sv",
+    "scope": "upstream multi-stage FIR regression",
+    "component": "tinycbb_ssr_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/ssr_fdf",
+    "parameters": {
+      "PHS_FW": 6,
+      "NCO_FW": 8,
+      "RDPL": 1,
+      "CDW": 4,
+      "CFW": 0,
+      "IDW": 4,
+      "IFW": 0,
+      "ODW": 8,
+      "OFW": 0,
+      "COE_NUM": 2,
+      "IN_REG_EN": 0,
+      "CSCD_LEN_MAX": 4,
+      "LVL_REG": 0
+    },
+    "scope": "Unity rate freq256/NCO8 PHS6 RDPL1 two signed4 taps [1,2], continuous ref_vld. Independent chronological sample reconstruction checks paired FIFO consumption, request cadence, coefficient address and FIR output startup. Fractional rates, 0/2 sample shifts and RAM stalls not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::ssr_fdf::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "reference_valid_edges": 4,
+      "sample_input_to_output_edges": 3
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.ref_vld(1'b1),.freq_word(9'd256),.coe_ram_radr(y[5:0]),.coe_ram_ren(y[6]),.coe_ram_rdat(8'h21),.smp_fifo_ren(y[7]),.smp_fifo_rdat(x[7:0]),.out_vld(y[8]),.out_dat(y[16:9])"
+  }
+}

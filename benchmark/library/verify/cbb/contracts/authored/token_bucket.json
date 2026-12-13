@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_token_bucket"],
+  "purpose": "Rate-limit requests using a configurable token bucket.",
+  "behavior": [
+    "Each enabled cycle refills tokens up to capacity before considering a request.",
+    "A nonzero-cost request is accepted only when the refilled balance covers its cost.",
+    "An accepted request subtracts its cost from the refilled balance.",
+    "Disable freezes the balance and prevents acceptance."
+  ],
+  "verification": ["capacity saturation", "grant and denial", "variable cost", "disable", "reset"]
+}

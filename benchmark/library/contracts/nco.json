@@ -1,0 +1,47 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "nco",
+  "modules": [
+    "nco"
+  ],
+  "purpose": "NCO, proportional accumulator, PI, gain, and registered truncation",
+  "rtl": "rtl/tinycbb/nco/nco.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module nco #(\nparameter           PHS_FW                  = 11,   // phase fraction width\nparameter           NCO_FW                  = 16,   // ACC fraction width, NCO_FW>=PHS_FW\nparameter           FREQ_DW                 = 16,   // FREQ_DW<=NCO_FW or FREQ_DW>NCO_FW is both OK\nparameter           RND_EN                  = 1'b0, // 1'b0:truncate lower bits directly;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+    "scope": "upstream closed-loop NCO and PI regression",
+    "component": "tinycbb_nco_control"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/nco",
+    "parameters": {
+      "PHS_FW": 6,
+      "NCO_FW": 8,
+      "FREQ_DW": 9,
+      "RND_EN": 0
+    },
+    "scope": "PHS_FW6 NCO_FW8 FREQ_DW9 RND_EN0; overflow is combinational next-sum after the sampled edge, including disabled cycles.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::nco::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.freq_word(x[8:0]),.phase(y[5:0]),.over_1p(y[7:6])"
+  }
+}

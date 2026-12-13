@@ -1,0 +1,28 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "poly_filter",
+  "rtl": [
+    "rtl/poly_filter.sv",
+    "rtl/coeff_ram.sv",
+    "rtl/adder_tree.sv"
+  ],
+  "contract": "contracts/poly_decimator_0001.json",
+  "params": {
+    "M": 4,
+    "TAPS": 8,
+    "COEFF_WIDTH": 16,
+    "DATA_WIDTH": 16,
+    "ACC_WIDTH": "DATA_WIDTH+COEFF_WIDTH+$clog2(TAPS)",
+    "GROWTH": "$clog2(TAPS)",
+    "PHASE_WIDTH": "(M<=1?1:$clog2(M))",
+    "ADDR_WIDTH": "(M*TAPS<=1?1:$clog2(M*TAPS))"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Flattened into one state (stage 0, eight coeff_ram instances, adder_tree, output register).  coeff_ram has no reset, so the coefficient registers keep clocking while arst_n is low, as in the RTL.",
+    "The coeff_ram contents are the RTL's constant default table (coefficient i equals i + 1); the RTL has no write port."
+  ]
+}

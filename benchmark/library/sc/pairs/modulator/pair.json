@@ -1,0 +1,16 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "contract": "contracts/low_power_channel_0001.json",
+  "module": "modulator",
+  "rtl": [
+    "rtl/modulator.sv"
+  ],
+  "params": {
+    "WIDTH": 16
+  },
+  "latency": {
+    "mod_signal": 0
+  },
+  "status": "verified",
+  "notes": "Free-running 16-bit up-counter with a SYNCHRONOUS ACTIVE-HIGH reset; mod_signal is a continuous assign of the counter, so it is visible in the same cycle as the increment. The counter wraps at 0xFFFF."
+}

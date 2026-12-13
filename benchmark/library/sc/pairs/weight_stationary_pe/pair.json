@@ -1,0 +1,18 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "weight_stationary_pe",
+  "rtl": [
+    "rtl/weight_stationary_pe.sv"
+  ],
+  "contract": "contracts/systolic_array_0001.json",
+  "params": {
+    "DATA_WIDTH": 8
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL is unsigned throughout, so both the input_in*weight_reg product and the accumulation wrap modulo 2**DATA_WIDTH."
+  ]
+}

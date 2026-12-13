@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "jpeg_runlength_stage1",
+  "rtl": [
+    "rtl/jpeg_runlength_stage1.sv"
+  ],
+  "contract": "contracts/jpeg_runlength_enc_0001.json",
+  "params": {
+    "COEFF_WIDTH": 12,
+    "SYMBOL_WIDTH": 4,
+    "BLOCK_POS_WIDTH": 6
+  },
+  "latency": {
+    "in->out": 1
+  },
+  "status": "verified",
+  "notes": [
+    "stage1 emits one symbol per enabled edge: DC on go_in, (run,size,amp) for non-zero AC, (15,0,0) for sixteen zeros (ZRL), and (0,0,0) for a partial trailing run (EOB) when the zero run reaches block position 62.",
+    "coefficient_size returns the bit length of the sign-extended magnitude truncated to 4 bits (max 12 for |value| = 2048)."
+  ]
+}

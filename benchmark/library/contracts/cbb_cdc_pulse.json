@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_cdc_pulse",
+  "modules": [
+    "cbb_cdc_pulse"
+  ],
+  "purpose": "Level, pulse, and bundled-data clock-domain crossing",
+  "rtl": "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_cdc_pulse #(\n    parameter SYNC_STAGE = 2\n)(\n     input wire src_clk\n   , input wire src_rstn\n   , input wire dst_clk\n   , input wire dst_rstn\n   , input wire src_pulse\n   ,output wire dst_pulse\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_cdc.sv",
+    "scope": "asynchronous clocks, transfer counts, data capture, and destination reset",
+    "component": "github_cbb_cdc"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_cdc_pulse",
+    "architecture": "cbb_cdc_pulse_arch.h",
+    "cycle_accurate": "cbb_cdc_pulse_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "SYNC_STAGE": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "asynchronous clock ratio 2:3, spaced pulses and simultaneous reset; digital metastability-free model"
+  },
+  "behavior": {
+    "summary": "asynchronous clock ratio 2:3, spaced pulses and simultaneous reset; digital metastability-free model",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here.",
+      "Digital CDC model: metastability and analog timing are not modeled. Test uses independent 2:3 clocks and joint reset; independent reset recovery is not established."
+    ]
+  }
+}

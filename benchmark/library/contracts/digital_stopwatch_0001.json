@@ -1,0 +1,17 @@
+{
+  "module": "dig_stopwatch",
+  "interface": {
+    "clk": "input",
+    "reset": "input active-high asynchronous",
+    "tick_1hz": "input one-cycle enable",
+    "seconds": "output[5:0]",
+    "minutes": "output[5:0]",
+    "hour": "output",
+    "second_pulse": "output",
+    "minute_pulse": "output",
+    "hour_pulse": "output",
+    "beep": "output"
+  },
+  "semantics": "Counts to terminal 1:00:00; rollover pulses last one clock; beep is held from the hour rollover until the following tick",
+  "frozen": true
+}

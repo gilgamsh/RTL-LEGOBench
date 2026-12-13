@@ -1,0 +1,36 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "crc_calc",
+  "modules": [
+    "crc_calc"
+  ],
+  "purpose": "Parameterized combinational CRC update",
+  "rtl": "rtl/tinycbb/gf2/crc_calc.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/gf2/crc_calc.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module crc_calc #(\nparameter           DW                      = 8,\nparameter           TYPE                    = \"CRC_CCITT\",  // \"CRC_16\" \"CRC_32\" \"CRC_4\" \"CRC_7\" \"CRC_8\" \"CRC_12\" \"CRC_32C\"\nparameter           FIRST                   = \"LSB\",        // bit[0] is transmitted first in serial mode\n//parameter           FIRST                   = \"MSB\",        // bit[DW-1]/bit[CW-1] is transmitted first in serial mode\nparameter           CW                      = 16            // set CW according to TYPE\n) ( \ninput               [DW-1:0]                dat_cur,     // current data\ninput               [CW-1:0]                crc_cur,     // current crc\noutput  reg         [CW-1:0]                crc_nxt      // next crc\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_tinycbb_crc.sv",
+    "scope": "standard 123456789 CRC-32 and CRC-CCITT check vectors",
+    "component": "tinycbb_crc"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/crc_calc",
+    "parameters": {
+      "DW": 8,
+      "TYPE": "CRC_CCITT",
+      "FIRST": "LSB",
+      "CW": 16
+    },
+    "scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::crc_calc::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".dat_cur(x[7:0]),.crc_cur(z[15:0]),.crc_nxt(y)"
+  }
+}

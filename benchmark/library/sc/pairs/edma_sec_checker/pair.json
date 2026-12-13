@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "edma_sec_checker",
+  "rtl": [
+    "rtl/edma_sec_checker.sv"
+  ],
+  "contract": "contracts/edma_0008.json",
+  "params": {
+    "AW": 32
+  },
+  "latency": {
+    "violation": 1
+  },
+  "status": "verified",
+  "notes": "Registered security-zone checker with an ASYNCHRONOUS ACTIVE-LOW reset (negedge nreset). A violation is reported when the secure mask is non-zero and either address falls outside the secure window, one cycle after the addresses are presented.",
+  "contract_deviations": [
+    "The RTL module name is edma_sec_checker_edma_0008 while the pair/module index name is edma_sec_checker (from the file name).",
+    "An all-zero secure_mask disables the checker entirely (violation stays low), which is the RTL's `|secure_mask` guard."
+  ]
+}

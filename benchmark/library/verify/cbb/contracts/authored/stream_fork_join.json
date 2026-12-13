@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_stream_fork", "common_stream_join"],
+  "purpose": "Compose ready-valid streams using two-way broadcast and rendezvous operations.",
+  "behavior": [
+    "Fork delivers each accepted input exactly once to each output, independently of branch backpressure.",
+    "Fork holds payload stable until both branches have accepted it.",
+    "Join accepts each side independently and emits one paired output only after both are present.",
+    "Join holds the paired output stable under backpressure."
+  ],
+  "verification": ["asymmetric backpressure", "exactly-once delivery", "independent arrival", "stable stall", "ordering"]
+}

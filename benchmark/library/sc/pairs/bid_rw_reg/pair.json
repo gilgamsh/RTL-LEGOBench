@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "bid_rw_reg",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/regs/bid_rw_reg.v",
+    "rtl/tinycbb/spi/spi_rw_reg.v"
+  ],
+  "contract": "contracts/bid_rw_reg.json",
+  "params": {
+    "DW": 8,
+    "INI": 90
+  },
+  "latency": {
+    "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+  },
+  "status": "verified",
+  "verification_scope": "nonzero reset value, software write priority over hardware write, read/write strobes and hold",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "DW": 8,
+      "INI": 90
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_bid_rw_reg_cycle.cpp",
+    "rtl_cosim": "tb_bid_rw_reg_cosim.sv",
+    "two_instances": true
+  }
+}

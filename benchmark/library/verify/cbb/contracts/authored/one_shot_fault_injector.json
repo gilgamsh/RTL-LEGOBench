@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_one_shot_fault_injector"],
+  "purpose": "Apply one masked data fault to the first access after an arm edge.",
+  "behavior": [
+    "A rising arm request creates one pending injection token.",
+    "The first valid access while armed applies the XOR mask and consumes the token.",
+    "Later accesses pass through unchanged until arm is deasserted and asserted again.",
+    "Injection and acknowledgement pulses identify the consumed access."
+  ],
+  "verification": ["pass through", "single injection", "held arm", "rearm", "reset"]
+}

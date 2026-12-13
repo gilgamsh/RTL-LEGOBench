@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "des_dec",
+  "rtl": [
+    "rtl/des_dec.sv",
+    "rtl/S1.sv",
+    "rtl/S2.sv",
+    "rtl/S3.sv",
+    "rtl/S4.sv",
+    "rtl/S5.sv",
+    "rtl/S6.sv",
+    "rtl/S7.sv",
+    "rtl/S8.sv"
+  ],
+  "contract": "contracts/des_dec.json",
+  "params": {"NBW_DATA": 64, "NBW_KEY": 64},
+  "latency": {"measured_cycles": 15, "contract_cycles": 16},
+  "contract_deviations": [
+    "contract des_dec.json says o_valid is asserted 16 rising edges after an accepted input; the RTL asserts it after 15 (valid_ff[15] is set on the 16th edge, counting the accepting edge as edge 1).",
+    "contract valid_semantics calls the stream 'fully pipelined'; the data stages are gated by i_valid while valid_ff shifts unconditionally, so a bubble desynchronises o_valid from o_data."
+  ],
+  "status": "verified"
+}

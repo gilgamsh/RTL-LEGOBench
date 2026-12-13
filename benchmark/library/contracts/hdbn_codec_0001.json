@@ -1,0 +1,9 @@
+{
+  "modules": ["hdbn_encoder", "hdbn_decoder"],
+  "parameters": {"encoder_type": 3, "pulse_active_state": "1'b1"},
+  "encoder": "HDB3 000V/B00V or HDB2 B0V substitution, AMI polarity, output gate, six enabled-cycle latency",
+  "decoder": "six enabled-cycle latency with simultaneous-pulse, illegal-violation, and excessive-zero error detection",
+  "clock_enable": "all sequential state holds while low",
+  "reset": "active-high asynchronous",
+  "frozen": true
+}

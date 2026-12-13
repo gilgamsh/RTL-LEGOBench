@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_checkpoint_fifo"],
+  "purpose": "Buffer committed data while allowing one speculative write transaction.",
+  "behavior": [
+    "Writes outside a transaction are immediately readable.",
+    "Writes inside a transaction remain hidden until commit.",
+    "Rollback discards every write since the latest begin command.",
+    "Control commands are mutually exclusive and take one cycle with transfers disabled.",
+    "Reads preserve FIFO order across commit and rollback."
+  ],
+  "verification": ["commit", "rollback", "pointer wrap", "hidden speculative data", "ordinary FIFO behavior"]
+}

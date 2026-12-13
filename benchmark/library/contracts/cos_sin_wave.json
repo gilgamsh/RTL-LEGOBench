@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cos_sin_wave",
+  "modules": [
+    "cos_sin_wave"
+  ],
+  "purpose": "NCO lookup, mixer, and dual signed truncation path",
+  "rtl": "rtl/tinycbb/nco/cos_sin_wave.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/nco/cos_sin_map.v",
+    "rtl/tinycbb/nco/cos_sin_tab.v",
+    "rtl/tinycbb/nco/cos_sin_wave.v",
+    "rtl/tinycbb/nco/cos_wave.v",
+    "rtl/tinycbb/nco/mixer.v",
+    "rtl/tinycbb/nco/nco.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module cos_sin_wave #(\nparameter           WAVE_DW                 = 12,\nparameter           WAVE_AM                 = 2047,     // WAVE_AM < 2^(WAVE_DW-1)\nparameter           NEG_SIN                 = 1'b0,     // 1'b0:normal;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_single_tone.sv",
+    "scope": "upstream single-tone signal-path regression",
+    "component": "tinycbb_tone_path"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/cos_sin_wave",
+    "parameters": {
+      "WAVE_DW": 8,
+      "WAVE_AM": 100,
+      "NEG_SIN": 0,
+      "PHS_DW": 6,
+      "NCO_DW": 8
+    },
+    "scope": "WAVE_DW8 AM100 PHS6 NEG_SIN0 NCO8 rounded phase. Independent full-circle midpoint math versus octant LUT pipeline. Preserve two-step RTL real-to-integer rounding; stalls/reset/startup checked.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::cos_sin_wave::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "frequency_to_wave_enabled_edges": 4
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.freq_word(x[7:0]),.cos_dat(y[7:0]),.sin_dat(y[15:8])"
+  }
+}

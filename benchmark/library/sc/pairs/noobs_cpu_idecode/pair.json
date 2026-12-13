@@ -1,0 +1,29 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "noobs_cpu_idecode",
+  "rtl": [
+    "rtl/noobs_cpu_idecode.v",
+    "rtl/noobs_cpu_asserts.v",
+    "rtl/noobs_cpu_defines.vh"
+  ],
+  "contract": null,
+  "params": {
+    "INST_BITS": 8,
+    "ADDR_BITS": 12
+  },
+  "latency": {
+    "measured_cycles": 1,
+    "contract_cycles": null
+  },
+  "contract_deviations": [
+    "No contract file covers this module.",
+    "The USR sub-operation of the machine-control group is NOT co-simulatable: the RTL instantiates ASSERT_NEVER on unimplemented_err, which calls $finish, so any simulation that decodes it terminates. It is excluded from the stimulus and recorded here.",
+    "The immediate path is two cycles: an instruction with bit 4 set enters imm_mode and the NEXT instruction byte is consumed as the immediate, decoded against the registered prev_inst. This applies to JMP/CALL as well as the ALU and LD/ST groups, so those are two-byte instructions.",
+    "Disabling the decoder (idecode_en low) while an immediate is pending leaves imm_mode set, and the following enabled cycle then decodes a NOP opcode on the immediate path, which trips the RTL's own fatal assertion. The decoder must never be disabled mid-immediate.",
+    "exec_src0_reg / exec_src1_reg are NOT cleared on the immediate path (only their rd_en strobes are), so they hold stale register pointers while an immediate is pending.",
+    "halted is sticky and HALT does not update exec_ctrl, so the last control code persists after a halt.",
+    "The return-restore pipeline is driven by RET, not CALL: func_ret_next is asserted when exec_ctrl_next is CPU_OPERATION_RET. Because curr_inst is suppressed by ret_op_restore_ongoing and its two delayed copies, the three instructions fetched after a RET are silently decoded as NOP.",
+    "decode2exec_latch_ret_addr tracks CPU_OPERATION_CALL, while the return pipeline tracks CPU_OPERATION_RET, so the two ret-related outputs are driven by different operations."
+  ],
+  "status": "verified"
+}

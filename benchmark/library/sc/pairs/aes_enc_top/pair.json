@@ -1,0 +1,14 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "aes_enc_top",
+  "rtl": ["rtl/aes_enc_top.sv", "rtl/aes_encrypt.sv", "rtl/sbox.sv"],
+  "contract": "contracts/AES_encryption_decryption_0018.json",
+  "params": {"NBW_KEY": 256, "NBW_DATA": 128, "NBW_MODE": 3, "NBW_CNTR": 32},
+  "latency": {"measured_cycles": 16, "contract_cycles": null},
+  "contract_deviations": [
+    "contracts/AES_encryption_decryption_0018.json declares module `padding_top` with parameters NBW_PADD/NBW_PMOD/W3C_BYTE; it does not describe `aes_enc_top`, even though the file name suggests the AES family. The contract does not cover this module.",
+    "The handshake is `i_start & o_done`, so a block is only accepted on a cycle where o_done is already high; o_done resets high.",
+    "`plaintext_ff` is registered in an always_ff block with no reset, unlike every other wrapper register."
+  ],
+  "status": "verified"
+}

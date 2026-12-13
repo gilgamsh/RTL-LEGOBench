@@ -1,0 +1,38 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "s_gain_nkpo2",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/s_gain_nkpo2.json",
+  "params": {
+    "DW": 8,
+    "K_MIN": 1,
+    "K_MAX": 5
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "DW8 K_MIN1 K_MAX5; cfg_k 0..7 exercises clamp and signed floor shift.",
+  "api": {
+    "architecture": "cbb_sc::s_gain_nkpo2::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::s_gain_nkpo2::Model",
+    "parameters": "s_gain_nkpo2_params.h",
+    "packing": "RTL port bindings in tb_s_gain_nkpo2_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

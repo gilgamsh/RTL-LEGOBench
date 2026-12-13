@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "jpeg_runlength_rzs",
+  "rtl": [
+    "rtl/jpeg_runlength_rzs.sv"
+  ],
+  "contract": "contracts/jpeg_runlength_enc_0001.json",
+  "params": {
+    "COEFF_WIDTH": 12,
+    "SYMBOL_WIDTH": 4
+  },
+  "latency": {
+    "in->out": 1
+  },
+  "status": "verified",
+  "notes": [
+    "rzs is a plain registered stage: ZRL (15,0) and EOB (0,0,0) symbols are passed through unchanged, and den_out=0 marks bubbles."
+  ]
+}

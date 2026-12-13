@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "s_sat_tru",
+  "modules": [
+    "s_sat_tru"
+  ],
+  "purpose": "Multiply, sum, EMA, delay, and truncation primitives",
+  "rtl": "rtl/tinycbb/arith/signed/s_sat_tru.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module s_sat_tru #(     // range [-(2^(IDW-1))/(2^IFW):(2^(IDW-1)-1)/(2^IFW)]\nparameter           IDW                     = 9,    // input data width, (IDW-IFW)>=(ODW-OFW)\nparameter           IFW                     = 5,    // input fractional width,  IFW>=IDW is legal\nparameter           ODW                     = 7,    // output data width\nparameter           OFW                     = 4,    // output fractional width, OFW>=ODW is legal\nparameter           TRU_MODE                = \"CBB_DEFINE\"  // default truncation mode follows cbb_define.v \n//parameter           TRU_MODE                = \"FLOOR\"   // discade fractional bits directly for less area and higher Fmax\n//parameter           TRU_MODE                = \"ROUND\"   // discade or carry according to MSB of fractonal bits for better DC\n) ( \ninput       signed  [IDW-1:0]               id,     // s(IDW, IFW), the MSB is sign\noutput      signed  [ODW-1:0]               od,     // s(ODW, OFW), the MSB is sign\noutput                                      over\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_arith.sv",
+    "scope": "upstream randomized arithmetic regression",
+    "component": "tinycbb_arithmetic_pipeline"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/s_sat_tru",
+    "parameters": {
+      "IDW": 9,
+      "IFW": 5,
+      "ODW": 7,
+      "OFW": 4,
+      "TRU_MODE": "FLOOR"
+    },
+    "scope": "Exhaustive 9-bit input; FLOOR, IDW=9 IFW=5 ODW=7 OFW=4. ROUND and other widths not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::s_sat_tru::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".id(x[8:0]),.od(y[6:0]),.over(y[7])"
+  }
+}

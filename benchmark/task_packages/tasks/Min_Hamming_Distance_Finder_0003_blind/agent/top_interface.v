@@ -1,0 +1,2 @@
+module Adaptive_Binary_Pattern_Classifier #(parameter BIT_WIDTH=8,parameter REFERENCE_COUNT=8,parameter LABEL_WIDTH=4)(input wire [BIT_WIDTH-1:0] input_query,input wire [REFERENCE_COUNT*BIT_WIDTH-1:0] reference_data,input wire [REFERENCE_COUNT*LABEL_WIDTH-1:0] reference_labels,output reg [LABEL_WIDTH-1:0] predicted_label,output wire [$clog2(BIT_WIDTH+1)-1:0] min_distance,output wire [(REFERENCE_COUNT<=1?1:$clog2(REFERENCE_COUNT))-1:0] match_index,output wire [BIT_WIDTH-1:0] bitwise_features,output wire is_input_uniform);
+endmodule

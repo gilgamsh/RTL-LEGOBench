@@ -1,0 +1,1 @@
+module phase_rotation_viterbi #(parameter NBW_IN=8,parameter NBW_OUT=NBW_IN*4)(input logic clk,input logic rst_async_n,input logic signed [NBW_IN-1:0] i_data_i,input logic signed [NBW_IN-1:0] i_data_q,output logic signed [NBW_OUT-1:0] o_data_i,output logic signed [NBW_OUT-1:0] o_data_q); endmodule

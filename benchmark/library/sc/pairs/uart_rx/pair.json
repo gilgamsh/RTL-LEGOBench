@@ -1,0 +1,24 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "uart_rx",
+  "rtl": [
+    "rtl/uart_rx.sv"
+  ],
+  "contract": "contracts/uart_0001.json",
+  "params": {
+    "DATA_WIDTH": 8,
+    "TICKS_PER_BIT": 8,
+    "SAMPLE_OFFSET": 3
+  },
+  "latency": {
+    "o_data_valid": "1 cycle after the final stop-bit sample"
+  },
+  "status": "verified",
+  "notes": "M_A is the frame-level contract view (decode a start/data/parity/stop frame); M_P is the cycle-accurate FSM. The co-simulation compares every output cycle by cycle. Each bit period is 8 baud ticks and the RTL samples at baud-tick offset 3 within the period.",
+  "contract_deviations": [
+    "The contract file is only a module list (no behavioural text), so the RTL is the source of truth.",
+    "parity_err_rg is recomputed on EVERY cycle (not only when a parity bit is present) from the current data_rg/parity_bit_rg; only the BUFF state copies it to o_parity_err.",
+    "data_sample_count_rg is never cleared outside reset: it relies on the 3-bit wrap so the DATA state re-aligns on the following frame.",
+    "In BUFF the output registers are loaded from pre-edge data_rg/parity_bit_rg/frame_err_rg/stop_flag_rg, so the break decision uses the stop_flag_rg of the FIRST stop bit in two-stop mode."
+  ]
+}

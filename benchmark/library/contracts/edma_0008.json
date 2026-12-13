@@ -1,0 +1,12 @@
+{
+  "modules": [
+    "edma_ctrl_edma_0008", "edma_dp_edma_0008",
+    "edma_regs_edma_0008", "edma_sec_checker_edma_0008",
+    "emesh2packet_edma_0008", "packet2emesh_edma_0008",
+    "oh_mux3_edma_0008"
+  ],
+  "parameters": {"AW": 32, "PW": "3*AW+8"},
+  "semantics": "EMESH pass-through and counted manual/2D DMA with backpressure, five-word descriptor fetch, secure masked-address violation, and DMA_ERROR",
+  "reset": "active-low asynchronous",
+  "frozen": true
+}

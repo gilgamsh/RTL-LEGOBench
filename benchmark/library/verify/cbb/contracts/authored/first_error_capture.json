@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_first_error_capture"],
+  "purpose": "Preserve the first error payload until software or control logic clears it.",
+  "behavior": [
+    "The first valid error captures its source and payload and marks the record valid.",
+    "Later errors do not replace the record and increment a saturating repeat counter.",
+    "Clear removes the current record.",
+    "A clear and valid error in the same cycle atomically replace the old record with the new error."
+  ],
+  "verification": ["first capture", "repeat saturation", "clear", "clear-and-replace", "reset"]
+}

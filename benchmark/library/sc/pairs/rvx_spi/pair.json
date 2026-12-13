@@ -1,0 +1,24 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_spi",
+  "rtl_module": "rvx_spi",
+  "rtl": [
+    "rtl/rvx_spi.sv"
+  ],
+  "contract": null,
+  "params": {
+    "SPI_NUM_CHIP_SELECT": 1
+  },
+  "latency": {
+    "request->response": 1
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract exists for the RVX peripheral family; the RTL is the contract.",
+    "Register addresses are byte addresses (CPOL=0x00, CPHA=0x04, CHIP_SELECT=0x08, CLOCK_CONF=0x0C, WDATA=0x10, RDATA=0x14, BUSY=0x18) and a write only takes effect when write_strobe is all ones.",
+    "read_data returns 0xDEADBEEF on every cycle that is not a read of a mapped register (including idle cycles), which both companions reproduce.",
+    "The FSM is a four-state one-hot machine (READY/IDLE/CPOL/CPOL_N); a transfer needs chip_select != 0xFF, then a WDATA write arms tx_start, and the FSM clocks one bit per SCLK period, MSB first.",
+    "tx_start is cleared while the FSM is in CPOL/CPOL_N, so a transfer is not retriggered automatically.",
+    "rx_reg shifts in poci on every rising edge of the sampled SCLK."
+  ]
+}

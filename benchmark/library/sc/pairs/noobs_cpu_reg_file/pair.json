@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "noobs_cpu_reg_file",
+  "rtl": [
+    "rtl/noobs_cpu_defines.vh",
+    "rtl/noobs_cpu_asserts.v",
+    "rtl/noobs_cpu_reg_file.v"
+  ],
+  "contract": "contracts/noobs_cpu.json",
+  "params": {
+    "REG_WIDTH": 8
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL uses the ASSERT_NO_X macro from noobs_cpu_defines.vh without including it, so both `rtl/noobs_cpu_defines.vh` and `rtl/noobs_cpu_asserts.v` are listed in `rtl` (iverilog defines the macros for files that follow on the command line).",
+    "The RTL's read data registers have no reset and capture on every edge including reset; the companion models that."
+  ]
+}

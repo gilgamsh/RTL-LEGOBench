@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "fifo_prefetch",
+  "modules": [
+    "fifo_prefetch"
+  ],
+  "purpose": "Synchronous FIFO status and prefetch controls",
+  "rtl": "rtl/tinycbb/fifo/fifo_prefetch.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/fifo/fifo_prefetch.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module fifo_prefetch #(\nparameter           DATA_BW                 = 9,\nparameter           RDPL_NUM                = 2,            // read operation pipeline steps, include read address and data pipeline\n// rapl:    read address pipeline means pipeline steps from mem_raddr to SRAM, 0 means no DFF between them\n// wapl:    write address pipeline means pipeline steps from mem_waddr to SRAM, 0 means no DFF between them\n// it's required that rapl must equals to wapl at any case.\n// case 1: rapl=wapl=0, normal operation is ok;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_fifo_prefetch_stuff.sv",
+    "scope": "upstream FIFO prefetch stress regression",
+    "component": "tinycbb_fifo_prefetch"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/fifo_prefetch",
+    "architecture": "fifo_prefetch_arch.h",
+    "cycle_accurate": "fifo_prefetch_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "DATA_BW": 8,
+        "RDPL_NUM": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "default RDPL_SHIFT with two stages; bubble filling, hold, raw empty, underflow and exact clock enables/count; mem_rdata pass-through"
+  },
+  "behavior": {
+    "summary": "default RDPL_SHIFT with two stages; bubble filling, hold, raw empty, underflow and exact clock enables/count; mem_rdata pass-through",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

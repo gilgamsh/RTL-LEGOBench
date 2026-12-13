@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "s_sat_tru_reg",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/s_sat_tru_reg.json",
+  "params": {
+    "IDW": 9,
+    "IFW": 5,
+    "ODW": 7,
+    "OFW": 4,
+    "TRU_MODE": "FLOOR"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "Exhaustive 9-bit input FLOOR IDW=9 IFW=5 ODW=7 OFW=4; od holds on disabled edges while over clears (not held).",
+  "api": {
+    "architecture": "cbb_sc::s_sat_tru_reg::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::s_sat_tru_reg::Model",
+    "parameters": "s_sat_tru_reg_params.h",
+    "packing": "RTL port bindings in tb_s_sat_tru_reg_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb_cdc_out_fifo",
+  "rtl": [
+    "rtl/usb_cdc_out_fifo.v"
+  ],
+  "contract": "contracts/usb_cdc_0002.json",
+  "params": {
+    "OUT_MAXPACKETSIZE": 8,
+    "USE_APP_CLK": 0,
+    "APP_CLK_FREQ": 12
+  },
+  "latency": {
+    "app_out_data_o": 0,
+    "app_out_valid_o": 0,
+    "out_empty_o": 0,
+    "out_full_o": 0,
+    "out_nak_o": 0
+  },
+  "status": "verified",
+  "notes": "The RTL declares module `out_fifo`. USE_APP_CLK is pinned to 0, selecting the `u_sync_data` generate branch: the application side is clocked by clk_i, so app_clk_i/app_rstn_i are unused and the pair is single-clock. M_A is the two-queue contract view (EOP-confirmed bytes vs written-but-unconfirmed bytes); M_P transcribes out_first_q, the EOP-confirmed write pointer out_last_q, the raw write pointer out_last_qq and the NAK latch out_nak_q.",
+  "contract_deviations": [
+    "out_full_o compares out_first_q against out_last_qq (the raw write pointer), while out_empty_o compares out_first_q against out_last_q (the EOP-confirmed write pointer). Bytes written by the SIE are therefore invisible to the application until an EOP (out_ready_i high with out_valid_i low) commits them.",
+    "The SIE next-state block is combinational (out_last_d/out_last_dd/out_nak_d) and its result is latched only on a clk_gate_i cycle with out_ready_i high, so out_last_q/out_last_qq/out_nak_q all move together on that handshake.",
+    "out_nak_o latches only on a clk_gate_i cycle with out_ready_i high and out_valid_i high while the FIFO is full; it is cleared by an EOP or by out_err_i, and in both cases the unconfirmed bytes are discarded (out_last_qq rolls back to out_last_q).",
+    "out_fifo_q[out_last_qq] is written on every clk_gate_i cycle regardless of out_ready_i, but the byte only joins the FIFO when the pointer advances."
+  ]
+}

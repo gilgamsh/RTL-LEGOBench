@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "sorting_engine",
+  "rtl": [
+    "rtl/sorting_engine.sv"
+  ],
+  "contract": "contracts/sorter_0016.json",
+  "params": {
+    "WIDTH": 8
+  },
+  "latency": {
+    "start->done": 19
+  },
+  "status": "verified",
+  "notes": [
+    "sorter_0016.json: WIDTH=8, element 0 in the least-significant WIDTH bits, ascending, latency_cycles 20. The RTL measures 19 (IDLE + LOAD + SORT_PAIRS + 4 + 4 + 8 merge cycles, with done registered on the following edge).",
+    "The RTL reset only clears state/done/out_data/merge_count/ptr1/ptr2; the stage0/sorted_pairs/merge4_*/final_sorted arrays keep their values across reset, which the companions reproduce."
+  ],
+  "contract_deviations": [
+    "sorter_0016.json states latency_cycles = 20; the frozen RTL asserts done 19 cycles after the start edge (the contract appears to count the start edge and the done edge inclusively). The RTL is modelled as written."
+  ]
+}

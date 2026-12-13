@@ -1,0 +1,66 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "tpram_wrap",
+  "modules": [
+    "tpram_wrap"
+  ],
+  "purpose": "Two-port memory wrapper",
+  "rtl": "rtl/tinycbb/vendor/tpram_wrap.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module tpram_wrap #(\nparameter           DEPTH                   = 512,\nparameter           DATA_BW                 = 18,\nparameter           RDPL_NUM                = 2,        // Read Data Pipe Line number\nparameter           USER_DEF_TAG            = \"NONE\",\nparameter           ECC_MODE                = \"NONE\",       // no ECC\n//parameter           ECC_MODE                = \"SEC_ONLY\",   // Single Error Correction only, not support Double Error Detection\n//parameter           ECC_MODE                = \"SEC_DED\",    // Single Error-bit Correction and Double Error-bit Detecttion\n\n// the following parameters are calculated automatically\nparameter           ADDR_BW                 = $clog2(DEPTH)\n) ( \ninput                                       rst_wr_n,\ninput                                       clk_wr,\ninput                                       mem_wen,\ninput               [ADDR_BW-1:0]           mem_waddr,\ninput               [DATA_BW-1:0]           mem_wdata,\n\ninput                                       cfg_frc_sbe,    // support at ECC_MODE==\"SEC_ONLY\" or \"SEC_DED\"\n\ninput                                       rst_rd_n,\ninput                                       clk_rd,\ninput                                       mem_ren,\ninput               [RDPL_NUM-1:0]          mem_rdpl_ce,\ninput               [ADDR_BW-1:0]           mem_raddr,\noutput                                      mem_rvld,\noutput              [DATA_BW-1:0]           mem_rdata,\n\noutput                                      alm_ecc_err,    // support at ECC_MODE==\"SEC_ONLY\" or \"SEC_DED\"\noutput                                      alm_ecc_dbe     // support at ECC_MODE==\"SEC_DED\"\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sfifo.sv",
+    "scope": "upstream synchronous FIFO memory regression",
+    "component": "tinycbb_tpram"
+  },
+  "frozen": true,
+  "behavior": [
+    "Writes occur on each write-clock rising edge with mem_wen, regardless of reset. Reset does not clear memory contents.",
+    "Read data advances through RDPL_NUM independently enabled stages. Stage 0 additionally requires mem_ren.",
+    "Read-valid moves under the same enables, except the final valid clears when its clock-enable is low.",
+    "cfg_frc_sbe sets a sticky request; a later write consumes its pre-edge value. A simultaneous new injection request has priority over clearing.",
+    "ECC mode corrects single-bit data errors and reports syndrome errors; NONE bypasses coding and holds both alarms low.",
+    "Memory addresses must be below DEPTH. Read/write collisions at the same address are excluded by the contract."
+  ],
+  "reset_semantics": "Active-low asynchronous reset clears injection request and read-valid registers, but not stored words or data pipeline.",
+  "latency_cycles": "RDPL_NUM read-clock edges with all stages enabled; variable under stalls.",
+  "parameters": {
+    "DEPTH": {
+      "default": 512,
+      "minimum": 2
+    },
+    "DATA_BW": {
+      "default": 18
+    },
+    "RDPL_NUM": {
+      "default": 2,
+      "minimum": 1
+    },
+    "ECC_MODE": [
+      "NONE",
+      "SEC_ONLY",
+      "SEC_DED"
+    ]
+  },
+  "systemc": {
+    "pair": "sc/pairs/tpram_wrap",
+    "validated_parameters": {
+      "DEPTH": 8,
+      "DATA_BW": 32,
+      "RDPL_NUM": 2
+    },
+    "variants": {
+      "ECC_MODE": [
+        "NONE",
+        "SEC_ONLY",
+        "SEC_DED"
+      ]
+    },
+    "scope": "5000 independently scheduled write/read edge samples, memory prefill, reset retains contents, independently gated read stages, single-error injection and correction. FPGA_XILINX behavioral RAM; no cross-clock same-address collision; data/error compared only when read-valid."
+  }
+}

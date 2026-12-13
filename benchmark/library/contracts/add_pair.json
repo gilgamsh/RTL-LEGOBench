@@ -1,0 +1,38 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "add_pair",
+  "modules": [
+    "add_pair"
+  ],
+  "purpose": "Parameterized adder tree",
+  "rtl": "rtl/tinycbb/arith/add_pair.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module add_pair #(\nparameter           OPRD_BW                 = 8,    // bit width of single operand\nparameter           OPRD_NUM                = 16,   // number of operands, must 1<=OPRD_NUM\nparameter           OPRD_SIGNED             = 1'b0,\nparameter           OPRD_REG                = 1'b0,\n\n// the following parameters are calculated automatically\nparameter           PAIR_NUM                = OPRD_NUM/2,\nparameter           ODD_NUM                 = OPRD_NUM%2,\nparameter           SUM_NUM                 = PAIR_NUM+ODD_NUM,\nparameter           SUM_BW                  = OPRD_BW+((OPRD_NUM<=1) ? 0 : 1)\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput                                       vld_in,\ninput               [OPRD_NUM*OPRD_BW-1:0]  oprds,\noutput                                      vld_out,\noutput              [SUM_NUM*SUM_BW-1:0]    sums\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_add_all.sv",
+    "scope": "upstream randomized 128-operand signed and unsigned regression",
+    "component": "tinycbb_add_tree"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/add_pair",
+    "parameters": {
+      "OPRD_BW": 8,
+      "OPRD_NUM": 3,
+      "OPRD_SIGNED": 0,
+      "OPRD_REG": 0
+    },
+    "scope": "OPRD_NUM=3 tests odd unpaired lane, unsigned 8-bit combinational configuration; other configurations not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::add_pair::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.vld_in(z[1]),.oprds(x[23:0]),.sums(y[17:0]),.vld_out(y[18])"
+  }
+}

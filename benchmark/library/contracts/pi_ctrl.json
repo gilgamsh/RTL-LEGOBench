@@ -1,0 +1,54 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "pi_ctrl",
+  "modules": [
+    "pi_ctrl"
+  ],
+  "purpose": "NCO, proportional accumulator, PI, gain, and registered truncation",
+  "rtl": "rtl/tinycbb/pid/pi_ctrl.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module pi_ctrl #(    // proportional and integral accumulator \nparameter           IN_DW                   = 10,\nparameter           IN_FW                   = 9,\nparameter           OUT_FW                  = 24,   // must OUT_FW<=IN_FW+KI_MAX\nparameter           PINC_DW                 = 12,   // must PINC_DW<=OUT_FW+IN_DW-IN_FW-KP_MIN\nparameter           IINC_DW                 = 10,\nparameter           IACC_FW                 = 27,   // must OUT_FW<=IACC_FW<=IN_FW+KI_MAX\nparameter           KP_MAX                  = 15,\nparameter           KP_MIN                  = 8,\nparameter           KI_MAX                  = 23,   // must KI_MAX>=KP_MAX\nparameter           KI_MIN                  = 12,\n\n// the following parameters are calculated automatically\nparameter           OUT_DW                  = MAX_F(IINC_DW, PINC_DW)+1,\nparameter           KPW                     = $clog2(KP_MAX+1), // range [KP_MIN:KP_MAX]\nparameter           KIW                     = $clog2(KI_MAX+1)  // range [KI_MIN:KI_MAX]\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput                                       in_vld,\ninput       signed  [IN_DW-1:0]             in_dat,     // s(  IN_DW,   IN_FW)\noutput  reg                                 out_vld,\noutput      signed  [OUT_DW-1:0]            out_dat,    // s( OUT_DW,  OUT_FW)\n\ninput               [KPW-1:0]               cfg_kp,     // range [KP_MIN:KP_MAX], gain = 2^(-kp)\ninput               [KIW-1:0]               cfg_ki,     // range [KI_MIN:KI_MAX], gain = 2^(-ki)\n\ninput                                       cfg_acc_clr,\ninput                                       cfg_acc_frz,\ninput       signed  [IINC_DW-1:0]           cfg_acc_ini,    // s(IINC_DW, IINC_FW), initial value\noutput      signed  [IINC_DW-1:0]           sts_acc_rtv     // s(IINC_DW, IINC_FW), real-time value\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+    "scope": "upstream closed-loop NCO and PI regression",
+    "component": "tinycbb_nco_control"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/pi_ctrl",
+    "parameters": {
+      "IN_DW": 8,
+      "IN_FW": 2,
+      "OUT_FW": 3,
+      "PINC_DW": 8,
+      "IINC_DW": 8,
+      "IACC_FW": 3,
+      "KP_MAX": 2,
+      "KP_MIN": 1,
+      "KI_MAX": 2,
+      "KI_MIN": 1
+    },
+    "scope": "IN8/FW2 OUT_FW3 PINC8 IINC8 IACC_FW3 kp=ki=1; proportional captures on every cke even in_vld=0, integral consumes delayed valid; saturation/clear/freeze/stalls tested.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::pi_ctrl::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "proportional_enabled_edges": 1,
+      "integral_enabled_edges": 2
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.in_vld(z[1]),.in_dat(x[7:0]),.out_dat(y[8:0]),.out_vld(y[9]),.cfg_kp(2'd1),.cfg_ki(2'd1),.cfg_acc_clr(z[2]),.cfg_acc_frz(z[3]),.cfg_acc_ini(z[15:8]),.sts_acc_rtv(y[17:10])"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "phase_rotation",
+  "rtl": [
+    "rtl/phase_rotation.sv"
+  ],
+  "contract": "contracts/phase_rotation_0010.json",
+  "params": {
+    "NBW_IN_DATA": 8,
+    "NBW_COS": 8,
+    "NBW_MULT": 16,
+    "NBW_SUM": 17,
+    "NBW_OUT_DATA": 17
+  },
+  "latency": {
+    "input_registered_rotation": 1
+  },
+  "status": "verified"
+}

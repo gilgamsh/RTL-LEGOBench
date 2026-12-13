@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "adder_tree_2d",
+  "rtl": [
+    "rtl/adder_tree_2d.sv"
+  ],
+  "contract": "contracts/phase_rotation_0028.json",
+  "params": {
+    "NBW_IN": 8,
+    "NS_IN": 8,
+    "N_LEVELS": 3,
+    "REGS": "8'b00000101"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Parameterized with NS_IN=8 (a power of two) instead of the RTL default 80, so the whole input vector fits one 64-bit stimulus field and every tree node is a two-input sum.  REGS=8'b00000101 exercises both registered and combinational levels."
+  ]
+}

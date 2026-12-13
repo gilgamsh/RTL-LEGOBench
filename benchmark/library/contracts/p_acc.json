@@ -1,0 +1,50 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "p_acc",
+  "modules": [
+    "p_acc"
+  ],
+  "purpose": "NCO, proportional accumulator, PI, gain, and registered truncation",
+  "rtl": "rtl/tinycbb/acc/p_acc.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module p_acc #(   //proportional accumulator \nparameter           IN_DW                   = 10,\nparameter           IN_FW                   = 9,\nparameter           OUT_DW                  = 12,\nparameter           OUT_FW                  = 9,    // must OUT_FW<=ACC_FW\nparameter           ACC_FW                  = 24,   // must ACC_FW<=IN_FW+K_MAX\nparameter           K_MAX                   = 15,   // must K_MAX>=K_MIN\nparameter           K_MIN                   = 8,\n\n// the following parameters are calculated automatically\nparameter           KW                      = $clog2(K_MAX+1) // range [K_MIN:K_MAX]\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput                                       in_vld,\ninput       signed  [IN_DW-1:0]             in_dat,     // s( IN_DW,  IN_FW)\noutput      signed  [OUT_DW-1:0]            out_dat,    // s(OUT_DW, OUT_FW), convert it to unsinged by flop the highest bit\n\ninput               [KW-1:0]                cfg_k,          // range [K_MIN:K_MAX], gain = 2^(-k)\n\ninput                                       cfg_acc_clr,    // clear acc to cfg_ini\ninput                                       cfg_acc_frz,    // freeze acc, but cfg_frz is lower priority than cfg_clr\ninput       signed  [OUT_DW-1:0]            cfg_acc_ini,    // s(OUT_DW, OUT_FW), initial value\noutput      signed  [OUT_DW-1:0]            sts_acc_rtv     // s(OUT_DW, OUT_FW), real-time value\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+    "scope": "upstream closed-loop NCO and PI regression",
+    "component": "tinycbb_nco_control"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/p_acc",
+    "parameters": {
+      "IN_DW": 8,
+      "IN_FW": 2,
+      "OUT_DW": 8,
+      "OUT_FW": 2,
+      "ACC_FW": 3,
+      "K_MAX": 2,
+      "K_MIN": 1
+    },
+    "scope": "IN8/FW2 OUT8/FW2 ACC_FW3 K1..2 fixed cfg_k1; input transaction is delayed one enabled edge before saturated accumulation; clear/freeze/valid/stalls tested.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::p_acc::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "input_to_acc_enabled_edges": 2
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.in_vld(z[1]),.in_dat(x[7:0]),.out_dat(y[7:0]),.cfg_k(2'd1),.cfg_acc_clr(z[2]),.cfg_acc_frz(z[3]),.cfg_acc_ini(z[15:8]),.sts_acc_rtv(y[15:8])"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "bubble_sort",
+  "rtl_module": "bubble_sorting_engine",
+  "rtl": [
+    "rtl/bubble_sort.sv"
+  ],
+  "contract": "contracts/sorter_0026.json",
+  "params": {
+    "N": 8,
+    "WIDTH": 8
+  },
+  "latency": {
+    "start->done": 57
+  },
+  "status": "verified",
+  "notes": [
+    "sorter_0026.json names the module bubble_sorting_engine; the frozen RTL file is rtl/bubble_sort.sv.",
+    "The RTL runs the full N passes unconditionally (i from 0 to N-1), so the latency is fixed at 1 + N*(N-1) + 1 = 57 cycles for N=8 regardless of the input.",
+    "i and j are $clog2(N)-bit and wrap; the DONE transition uses the pre-edge i==N-1 && j==N-2, so the wrap is not observable."
+  ]
+}

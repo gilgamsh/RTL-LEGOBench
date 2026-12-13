@@ -1,0 +1,18 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "error_calc",
+  "rtl": [
+    "rtl/error_calc.sv"
+  ],
+  "contract": null,
+  "params": {
+    "DATA_WIDTH": 16
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "`desired_real`/`desired_imag` are declared by the RTL but never read; they are kept as ports for interface fidelity and do not affect the outputs."
+  ]
+}

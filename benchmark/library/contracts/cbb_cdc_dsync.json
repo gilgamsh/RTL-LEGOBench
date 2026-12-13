@@ -1,0 +1,47 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_cdc_dsync",
+  "modules": [
+    "cbb_cdc_dsync"
+  ],
+  "purpose": "Level, pulse, and bundled-data clock-domain crossing",
+  "rtl": "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_cdc_dsync #(\n    parameter SYNC_STAGE = 2 // f>800Mhz:2;",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_cdc.sv",
+    "scope": "asynchronous clocks, transfer counts, data capture, and destination reset",
+    "component": "github_cbb_cdc"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_cdc_dsync",
+    "architecture": "cbb_cdc_dsync_arch.h",
+    "cycle_accurate": "cbb_cdc_dsync_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "SYNC_STAGE": 2,
+        "DATA_W": 8,
+        "RST_VAL": 0
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "2-stage latency random data and midstream reset; digital CDC model does not model metastability"
+  },
+  "behavior": {
+    "summary": "2-stage latency random data and midstream reset; digital CDC model does not model metastability",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

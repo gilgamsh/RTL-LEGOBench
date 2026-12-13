@@ -1,0 +1,38 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "ds_sat_tru",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/nco/cos_sin_map.v",
+    "rtl/tinycbb/nco/cos_sin_tab.v",
+    "rtl/tinycbb/nco/cos_sin_wave.v",
+    "rtl/tinycbb/nco/cos_wave.v",
+    "rtl/tinycbb/nco/mixer.v",
+    "rtl/tinycbb/nco/nco.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/ds_sat_tru.json",
+  "params": {
+    "IDW": 9,
+    "IFW": 5,
+    "ODW": 7,
+    "OFW": 4,
+    "TRU_MODE": "FLOOR"
+  },
+  "latency": {
+    "cycles": 0
+  },
+  "status": "verified",
+  "verification_scope": "Default widths explicit FLOOR; all real inputs and deterministic imaginary inputs; combined OR overflow checked.",
+  "api": {
+    "architecture": "cbb_sc::ds_sat_tru::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::ds_sat_tru::Model",
+    "parameters": "ds_sat_tru_params.h",
+    "packing": "RTL port bindings in tb_ds_sat_tru_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

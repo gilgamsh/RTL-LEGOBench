@@ -1,0 +1,15 @@
+{
+  "modules": [
+    "brick_sorting_engine", "bubble_sorting_engine",
+    "merge_sorting_engine", "selection_sorting_engine"
+  ],
+  "parameters": {"N": 8, "WIDTH": "positive integer"},
+  "reset": "asynchronous active-high",
+  "packing": "element i occupies in_data[i*WIDTH +: WIDTH]",
+  "ordering": "ascending",
+  "selected_module": "brick_sorting_engine",
+  "selection_basis": "lowest measured latency for N=8",
+  "brick_latency_cycles": 12,
+  "matcher_decision_latency_cycles": 1,
+  "frozen": true
+}

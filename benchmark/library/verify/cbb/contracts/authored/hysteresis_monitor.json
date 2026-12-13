@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_hysteresis_monitor"],
+  "purpose": "Convert noisy unsigned samples into a stable low/high state using separate thresholds.",
+  "behavior": [
+    "A low state becomes high when a valid sample is at or above the high threshold.",
+    "A high state becomes low when a valid sample is at or below the low threshold.",
+    "Samples between thresholds and invalid samples hold state.",
+    "Configuration error is asserted when low threshold exceeds high threshold."
+  ],
+  "verification": ["both transitions", "dead band", "sample-valid gating", "configuration error", "reset state"]
+}

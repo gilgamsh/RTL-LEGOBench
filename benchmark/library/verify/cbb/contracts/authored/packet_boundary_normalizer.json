@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_packet_boundary_normalizer"],
+  "purpose": "Normalize packet-boundary flags on a ready-valid stream while preserving payload ordering.",
+  "behavior": [
+    "A beat observed outside a packet is marked as a packet start if the input start flag is absent.",
+    "A start observed inside an open packet begins a replacement packet and marks that beat aborted.",
+    "An end flag closes the current packet after transfer.",
+    "Payload and normalized flags remain stable during output backpressure."
+  ],
+  "verification": ["missing start", "repeated start", "end closure", "abort propagation", "backpressure"]
+}

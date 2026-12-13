@@ -1,0 +1,12 @@
+{
+  "task_id": "helmholtz_0001",
+  "top_module": "helmholtz_top_module",
+  "frozen_modules": ["helmholtz_resonator", "modulator", "resonator_bank", "soft_clipper"],
+  "ports": {
+    "clk": "input logic", "rst": "input logic", "calibrate": "input logic",
+    "audio_in": "input logic signed [15:0]", "base_freq": "input logic [15:0]",
+    "q_factor": "input logic [7:0]", "mod_enable": "input logic",
+    "cal_done_flags": "output logic [2:0]", "audio_out": "output logic signed [15:0]"
+  },
+  "behavior": {"reset": "synchronous active-high", "clip_min": -20480, "clip_max": 20480}
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_clock_frequency_monitor"],
+  "purpose": "Estimate activity of a sampled clock-like signal over a fixed reference window.",
+  "behavior": [
+    "The monitored input is sampled through two reference-clock stages before edge detection.",
+    "Each enabled window counts observed rising edges and publishes one result at the window boundary.",
+    "The result reports below-range, above-range, or in-range activity against static thresholds.",
+    "Disabling monitoring abandons a partial window without changing the last completed result."
+  ],
+  "verification": ["edge counting", "range flags", "window restart", "disable", "clear"]
+}

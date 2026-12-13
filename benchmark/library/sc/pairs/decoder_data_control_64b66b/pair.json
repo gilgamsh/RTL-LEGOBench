@@ -1,0 +1,27 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "decoder_data_control_64b66b",
+  "rtl": [
+    "rtl/decoder_data_control_64b66b.sv"
+  ],
+  "contract": "contracts/64b66b_codec.json",
+  "params": {
+    "DATA_WIDTH": 64,
+    "CONTROL_WIDTH": 8,
+    "SYNC_WIDTH": 2
+  },
+  "latency": {
+    "decoder_data_out": 1,
+    "decoder_control_out": 1,
+    "sync_error": 1,
+    "decoder_error_out": 1
+  },
+  "status": "verified",
+  "notes": "Synchronous active-high reset; every output is held while decoder_data_valid_in is low. The 66-bit input is presented as three fields (sync, type, payload) because it does not fit in a 64-bit port. The type-field validity table and the per-type payload checks are transcribed from the RTL.",
+  "contract_deviations": [
+    "The contract says the decoder holds all outputs while valid is low, which matches the RTL.",
+    "decoder_error_out is a continuous OR of the type-field error and the wrong-control-payload error, so it reflects both registers of the PREVIOUS clock edge (both are registered in the same always_ff).",
+    "Type 0x1E accepts a payload of all-1E fields or all-zero fields; the type-0x1E data output is 8'hFE per byte only for the all-1E payload, otherwise 8'h07 per byte.",
+    "Types 0x87/0x99/0xAA/0xB4/0xCC/0xD2/0xE1/0xFF zero-extend the received payload into the low end of decoder_data_out, so the byte order is reversed relative to the encoder."
+  ]
+}

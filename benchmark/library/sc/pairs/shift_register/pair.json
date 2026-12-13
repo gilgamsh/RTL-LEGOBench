@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "shift_register",
+  "rtl": [
+    "rtl/shift_register.sv"
+  ],
+  "contract": null,
+  "params": {
+    "TAPS": 8,
+    "DATA_WIDTH": 8
+  },
+  "latency": {
+    "data_out": 0,
+    "data_out_val": 1
+  },
+  "status": "verified",
+  "notes": "The RTL default is TAPS=32/DATA_WIDTH=16; the pair instantiates TAPS=8/DATA_WIDTH=8 so all TAPS outputs pack into one 64-bit co-simulation word and every tap is compared. The companions themselves are parameterized.",
+  "contract_deviations": [
+    "data_out_val is only cleared by reset or by a cycle with load=0; a single load pulse leaves it high for exactly one cycle."
+  ]
+}

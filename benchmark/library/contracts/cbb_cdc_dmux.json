@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_cdc_dmux",
+  "modules": [
+    "cbb_cdc_dmux"
+  ],
+  "purpose": "Level, pulse, and bundled-data clock-domain crossing",
+  "rtl": "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_cdc_dmux #(\n    parameter SYNC_STAGE = 2\n    ,         DATA_W     = 8\n    ,         RST_VAL    = 8'b0\n)(\n     input wire              src_clk  //src_clk\n   , input wire              src_rstn\n   , input wire              dst_clk  //dst_clk\n   , input wire              dst_rstn\n   , input wire              src_vld  //from dff, level\n   , input wire [DATA_W-1:0] src_data //from dff\n   ,output reg               dst_vld  //from dff, pulse\n   ,output reg  [DATA_W-1:0] dst_data\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_cdc.sv",
+    "scope": "asynchronous clocks, transfer counts, data capture, and destination reset",
+    "component": "github_cbb_cdc"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_cdc_dmux",
+    "architecture": "cbb_cdc_dmux_arch.h",
+    "cycle_accurate": "cbb_cdc_dmux_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "SYNC_STAGE": 2,
+        "DATA_W": 8,
+        "RST_VAL": 0
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "asynchronous 2:3 clocks, source data held across valid transfer, rising-valid pulse and level-enabled data capture"
+  },
+  "behavior": {
+    "summary": "asynchronous 2:3 clocks, source data held across valid transfer, rising-valid pulse and level-enabled data capture",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here.",
+      "Digital CDC model: metastability and analog timing are not modeled. Test uses independent 2:3 clocks and joint reset; independent reset recovery is not established."
+    ]
+  }
+}

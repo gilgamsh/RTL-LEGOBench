@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_calendar_scheduler"],
+  "purpose": "Select requesters using a programmable repeating time-slot calendar.",
+  "behavior": [
+    "Each calendar slot stores one requester index.",
+    "Advance moves to the next slot with wraparound.",
+    "Grant is one-hot only when the scheduled requester is currently requesting.",
+    "Configuration writes update one slot and do not change the current slot."
+  ],
+  "verification": ["programming", "slot progression", "wraparound", "request gating", "reset"]
+}

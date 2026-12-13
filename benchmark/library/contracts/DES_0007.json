@@ -1,0 +1,1 @@
+{"module":"des3_dec","interface":{"clk":"input","rst_async_n":"input","i_start":"input","i_data":"input[1:NBW_DATA]","i_key":"input[1:NBW_KEY]","o_done":"output","o_data":"output[1:NBW_DATA]"},"latency_cycles":48,"valid_semantics":"accept only i_start while o_done high; ignore busy inputs; o_done and o_data stable after completion","frozen":true}

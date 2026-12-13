@@ -1,0 +1,9 @@
+{
+  "module": "des_dec",
+  "parameters": {"NBW_DATA": 64, "NBW_KEY": 64},
+  "interface": {"clk":"input", "rst_async_n":"input", "i_valid":"input", "i_data":"input[1:NBW_DATA]", "i_key":"input[1:NBW_KEY]", "o_valid":"output", "o_data":"output[1:NBW_DATA]"},
+  "latency_cycles": 16,
+  "valid_semantics": "fully pipelined stream: each rising edge with i_valid high is accepted; o_valid is asserted exactly 16 rising edges later and consecutive accepted inputs produce consecutive ordered outputs",
+  "reset_semantics": "rst_async_n is active-low asynchronous reset and immediately clears all pipeline-valid state",
+  "frozen": true
+}

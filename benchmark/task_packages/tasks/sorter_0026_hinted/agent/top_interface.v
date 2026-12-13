@@ -1,0 +1,1 @@
+module order_matching_engine #(parameter integer PRICE_WIDTH=16)(input logic clk,input logic rst,input logic start,input logic circuit_breaker,input logic [8*PRICE_WIDTH-1:0] bid_orders,input logic [8*PRICE_WIDTH-1:0] ask_orders,output logic match_valid,output logic [PRICE_WIDTH-1:0] matched_price,output logic done); endmodule

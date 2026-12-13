@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "bin2ohot",
+  "rtl": [
+    "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_bin2temp.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_gray2bin.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_temp2bin.v"
+  ],
+  "contract": "contracts/bin2ohot.json",
+  "params": {
+    "BIN_W": 4
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "verification_scope": "exhaustive 4-bit binary inputs",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "BIN_W": 4
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_bin2ohot_cycle.cpp",
+    "rtl_cosim": "tb_bin2ohot_cosim.sv",
+    "two_instances": true
+  }
+}

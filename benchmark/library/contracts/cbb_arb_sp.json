@@ -1,0 +1,49 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_arb_sp",
+  "modules": [
+    "cbb_arb_sp"
+  ],
+  "purpose": "Strict-priority, round-robin, LRU, QoS round-robin, and mode wrapper",
+  "rtl": "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+    "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_arb_sp #(\n    parameter SP_MODE = 0 //0:low -> high;",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_arbiters.sv",
+    "scope": "exhaustive strict priority plus directed fairness, LRU, QoS, and wrapper checks",
+    "component": "github_cbb_arbiters"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_arb_sp",
+    "architecture": "cbb_arb_sp_arch.h",
+    "cycle_accurate": "cbb_arb_sp_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "REQ_NUM": 4,
+        "SP_MODE": 0
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "all 16 request masks; SP_MODE=0"
+  },
+  "behavior": {
+    "summary": "all 16 request masks; SP_MODE=0",
+    "clocking": {
+      "combinational": 0
+    },
+    "reset": "No reset for combinational logic.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

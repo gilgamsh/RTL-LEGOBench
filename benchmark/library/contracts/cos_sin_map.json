@@ -1,0 +1,43 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cos_sin_map",
+  "modules": [
+    "cos_sin_map"
+  ],
+  "purpose": "NCO lookup, mixer, and dual signed truncation path",
+  "rtl": "rtl/tinycbb/nco/cos_sin_map.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/nco/cos_sin_map.v",
+    "rtl/tinycbb/nco/cos_sin_tab.v",
+    "rtl/tinycbb/nco/cos_sin_wave.v",
+    "rtl/tinycbb/nco/cos_wave.v",
+    "rtl/tinycbb/nco/mixer.v",
+    "rtl/tinycbb/nco/nco.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module cos_sin_map #(\nparameter           NEG_SIN                 = 1'b0,     // 1'b0:normal;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_single_tone.sv",
+    "scope": "upstream single-tone signal-path regression",
+    "component": "tinycbb_tone_path"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/cos_sin_map",
+    "parameters": {
+      "PHS_DW": 6,
+      "NEG_SIN": 0
+    },
+    "scope": "PHS_DW6 NEG_SIN0 all 64 phases across octants; registered enable/reset checked.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::cos_sin_map::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.phase(x[5:0]),.rd_addr(y[5:3]),.rd_swap(y[2]),.rd_cinv(y[1]),.rd_sinv(y[0])"
+  }
+}

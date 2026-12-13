@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "gcd_controlpath_4",
+  "rtl": [
+    "rtl/gcd_controlpath_4.sv"
+  ],
+  "contract": "contracts/gcd_0007.json",
+  "params": {},
+  "latency": {
+    "go->done": "2 (S0 -> {S1,S2,S3}, done registered one edge later)"
+  },
+  "status": "verified"
+}

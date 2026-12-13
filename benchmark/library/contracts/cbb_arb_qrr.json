@@ -1,0 +1,49 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_arb_qrr",
+  "modules": [
+    "cbb_arb_qrr"
+  ],
+  "purpose": "Strict-priority, round-robin, LRU, QoS round-robin, and mode wrapper",
+  "rtl": "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+    "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_arb_qrr #(\n    parameter REQ_NUM  = 4\n    ,         QOS_W    = 3\n)(\n    input wire                     clk\n  , input wire                     rst_n\n  , input wire                     upd   //update grant result\n  , input wire [REQ_NUM      -1:0] req\n  , input wire [REQ_NUM*QOS_W-1:0] qos\n  ,output wire [REQ_NUM      -1:0] grt\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_arbiters.sv",
+    "scope": "exhaustive strict priority plus directed fairness, LRU, QoS, and wrapper checks",
+    "component": "github_cbb_arbiters"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_arb_qrr",
+    "architecture": "cbb_arb_qrr_arch.h",
+    "cycle_accurate": "cbb_arb_qrr_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "REQ_NUM": 4,
+        "QOS_W": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "QOS_W=2 highest QoS first, round-robin ties, stalled updates and reset"
+  },
+  "behavior": {
+    "summary": "QOS_W=2 highest QoS first, round-robin ties, stalled updates and reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

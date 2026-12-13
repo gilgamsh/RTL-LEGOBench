@@ -1,0 +1,48 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "mixer",
+  "modules": [
+    "mixer"
+  ],
+  "purpose": "NCO lookup, mixer, and dual signed truncation path",
+  "rtl": "rtl/tinycbb/nco/mixer.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/nco/cos_sin_map.v",
+    "rtl/tinycbb/nco/cos_sin_tab.v",
+    "rtl/tinycbb/nco/cos_sin_wave.v",
+    "rtl/tinycbb/nco/cos_wave.v",
+    "rtl/tinycbb/nco/mixer.v",
+    "rtl/tinycbb/nco/nco.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module mixer #(\nparameter           DW                      = 8,\nparameter           CW                      = 12,\nparameter           FREQ_DOWN               = 1'b1,     // 1'b1:down(Fo=Fi-Fnco);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_single_tone.sv",
+    "scope": "upstream single-tone signal-path regression",
+    "component": "tinycbb_tone_path"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/mixer",
+    "parameters": {
+      "DW": 4,
+      "CW": 8,
+      "FREQ_DOWN": 1,
+      "PWR_LIMITED": 0,
+      "NCO_DW": 8,
+      "PHS_DW": 6
+    },
+    "scope": "DW4 CW8 downconversion unrestricted power, NCO8 PHS6; signed complex product plus floor saturation against independent full-circle trig pipeline, changing frequency/input, enable/reset.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::mixer::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "data_to_product_enabled_edges": 1,
+      "frequency_to_output_enabled_edges": 5
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.din_i(x[3:0]),.din_q(x[7:4]),.freq_word(x[15:8]),.dout_i(y[3:0]),.dout_q(y[7:4])"
+  }
+}

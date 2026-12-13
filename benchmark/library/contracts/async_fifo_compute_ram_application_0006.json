@@ -1,0 +1,1 @@
+{"module":"async_fifo","parameters":{"p_data_width":32,"p_addr_width":16},"protocol":"dual-clock Gray-pointer FIFO","resets":"active-low per clock domain","frozen":true}

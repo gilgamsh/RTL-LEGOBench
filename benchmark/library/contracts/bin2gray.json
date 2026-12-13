@@ -1,0 +1,39 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "bin2gray",
+  "modules": [
+    "bin2gray"
+  ],
+  "purpose": "Binary, Gray, one-hot, and selected-port conversion",
+  "rtl": "rtl/tinycbb/convert/bin2gray.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/mux/n2o.v",
+    "rtl/tinycbb/convert/bin2gray.v",
+    "rtl/tinycbb/convert/gray2bin.v",
+    "rtl/tinycbb/convert/bin2onehot.v",
+    "rtl/tinycbb/convert/onehot2bin.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module bin2gray #(\nparameter           BW                      = 8,            // bit width\nparameter           REG_EN                  = 1'b1,         // generally, gray must be REGed before synchronization to different clock domain\nparameter           GRY_INI                 = {BW{1'b0}}    // initial value must be a gray code too\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput               [BW-1:0]                i_bin,          // binary\noutput              [BW-1:0]                o_gray          // gray\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_tinycbb_converters.sv",
+    "scope": "all 256 8-bit conversions and all eight mux selections",
+    "component": "tinycbb_converters"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/bin2gray",
+    "parameters": {
+      "BW": 8,
+      "REG_EN": 1
+    },
+    "scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::bin2gray::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.i_bin(x[7:0]),.o_gray(y)"
+  }
+}

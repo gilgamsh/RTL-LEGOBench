@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_linked_queue"],
+  "purpose": "Maintain FIFO ordering for externally supplied unique node identifiers.",
+  "behavior": [
+    "Accepted enqueue operations append an unused in-range node identifier.",
+    "The current head is presented through a ready-valid dequeue interface.",
+    "Duplicate, out-of-range, and capacity-blocked enqueue requests are rejected with a pulse.",
+    "A dequeued head may be re-enqueued in the same cycle without changing occupancy."
+  ],
+  "verification": ["ordering", "duplicate rejection", "capacity", "simultaneous recycle", "pointer wrap independence"]
+}

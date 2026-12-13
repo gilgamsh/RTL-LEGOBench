@@ -1,0 +1,2963 @@
+{
+  "schema": "cbb_promotion/v1",
+  "candidate_manifest_sha256": "aeb9a1e14e3cce8530e29c99ed197e5f65a24c86987d1091608b5348279fc0f4",
+  "candidate_view_hash": "d1c3045d8e6245a8653558ce8337fdf39385e443b8b7bdaf86ee7d479e425510",
+  "summary": {
+    "components": 60,
+    "rtl_modules": 121,
+    "support_modules": 2,
+    "source_files": 126,
+    "functional_tests": 60
+  },
+  "sources": [
+    {
+      "id": "tinycbb",
+      "url": "https://gitee.com/windy-cloudboy/tinycbb",
+      "commit": "f960efe1e60ceb5ca0178509b5eb05d23b02e40e",
+      "license": "MIT",
+      "license_path": "verify/cbb/third_party/tinycbb/LICENSE",
+      "license_sha256": "b063204ff2d61398dcff21c085f7c66792bf09f2587c1018bac084e32370f9db",
+      "import_status": "selected_files_imported",
+      "selection": {
+        "upstream_unique_modules": 120,
+        "previously_present_modules": 10,
+        "verified_modules": 69,
+        "new_verified_modules": 59,
+        "not_imported_unverified_modules": 51
+      },
+      "candidate_license_path": "third_party/tinycbb/LICENSE"
+    },
+    {
+      "id": "hicomposer_authored",
+      "url": null,
+      "commit": null,
+      "license": "MIT",
+      "license_path": "verify/cbb/LICENSE",
+      "license_sha256": "e8d40428715b15bdb300bfa836028b78140bcc1189a5e8bbe6c514c5b973d42e",
+      "import_status": "original_implementation",
+      "selection": {
+        "reusable_modules": 4,
+        "support_modules": 2
+      },
+      "candidate_license_path": "../../../LICENSE"
+    },
+    {
+      "id": "github_cbb",
+      "url": "https://github.com/liuguanjie11/cbb",
+      "commit": "6eea8a04120e34fab8da7336652fe745f9314a09",
+      "license": null,
+      "license_path": null,
+      "license_sha256": null,
+      "import_status": "selected_nonoverlapping_files_imported_under_user_policy",
+      "selection": {
+        "upstream_dut_modules": 19,
+        "skipped_module_name_overlap": [
+          "bin2gray"
+        ],
+        "verified_modules": 18
+      }
+    },
+    {
+      "id": "legacy_clean",
+      "url": null,
+      "commit": null,
+      "license": null,
+      "license_path": null,
+      "license_sha256": null,
+      "import_status": "single_complete_zero_nw_module_imported_under_user_policy",
+      "selection": {
+        "upstream_rtl_files": 176,
+        "strict_clean_files": 9,
+        "strict_clean_module_declarations": 2,
+        "verified_modules": 1,
+        "excluded_incomplete_modules": 1,
+        "excluded_headerless_fragments": 7
+      }
+    },
+    {
+      "id": "hicomposer_generalized",
+      "url": null,
+      "commit": null,
+      "license": "MIT",
+      "license_path": "verify/cbb/LICENSE",
+      "license_sha256": "e8d40428715b15bdb300bfa836028b78140bcc1189a5e8bbe6c514c5b973d42e",
+      "import_status": "independent_specification_first_implementations",
+      "selection": {
+        "reusable_modules": 29,
+        "contracts": 26
+      },
+      "candidate_license_path": "../../../LICENSE"
+    }
+  ],
+  "components": [
+    {
+      "id": "tinycbb_converters",
+      "source_id": "tinycbb",
+      "category": "encoding",
+      "description": "Binary, Gray, one-hot, and selected-port conversion",
+      "modules": [
+        "bin2gray",
+        "gray2bin",
+        "bin2onehot",
+        "onehot2bin",
+        "n2o"
+      ],
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/mux/n2o.v",
+        "rtl/tinycbb/convert/bin2gray.v",
+        "rtl/tinycbb/convert/gray2bin.v",
+        "rtl/tinycbb/convert/bin2onehot.v",
+        "rtl/tinycbb/convert/onehot2bin.v"
+      ],
+      "testbench": "tests/tb_tinycbb_converters.sv",
+      "test_scope": "all 256 8-bit conversions and all eight mux selections",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_arbiters",
+      "source_id": "tinycbb",
+      "category": "arbitration",
+      "description": "Strict-priority and round-robin arbitration",
+      "modules": [
+        "arb_sp",
+        "arb_rr"
+      ],
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arbiter/arb_sp.v",
+        "rtl/tinycbb/arbiter/arb_rr.v"
+      ],
+      "testbench": "tests/tb_tinycbb_arbiters.sv",
+      "test_scope": "all four-port request masks and repeated fairness sequences",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_saturation",
+      "source_id": "tinycbb",
+      "category": "arithmetic",
+      "description": "Signed and unsigned narrowing with saturation",
+      "modules": [
+        "u_sat",
+        "s_sat"
+      ],
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/unsigned/u_sat.v",
+        "rtl/tinycbb/arith/signed/s_sat.v"
+      ],
+      "testbench": "tests/tb_tinycbb_saturation.sv",
+      "test_scope": "all six-bit inputs narrowed to four bits",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_crc",
+      "source_id": "tinycbb",
+      "category": "integrity",
+      "description": "Parameterized combinational CRC update",
+      "modules": [
+        "crc_calc"
+      ],
+      "rtl": [
+        "rtl/tinycbb/gf2/crc_calc.v"
+      ],
+      "testbench": "tests/tb_tinycbb_crc.sv",
+      "test_scope": "standard 123456789 CRC-32 and CRC-CCITT check vectors",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_sync_fifo",
+      "source_id": "hicomposer_authored",
+      "category": "storage",
+      "description": "Parameterized single-clock ready/valid FIFO",
+      "modules": [
+        "common_sync_fifo"
+      ],
+      "rtl": [
+        "rtl/authored/common_sync_fifo.sv"
+      ],
+      "testbench": "tests/tb_common_sync_fifo.sv",
+      "test_scope": "non-power-of-two depth, boundaries, ordering, and 300 randomized cycles",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_rv_register",
+      "source_id": "hicomposer_authored",
+      "category": "streaming",
+      "description": "One-entry ready/valid elastic register",
+      "modules": [
+        "common_rv_register"
+      ],
+      "rtl": [
+        "rtl/authored/common_rv_register.sv"
+      ],
+      "testbench": "tests/tb_common_rv_register.sv",
+      "test_scope": "stall retention, same-cycle replacement, and 300 randomized cycles",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_sdp_ram",
+      "source_id": "hicomposer_authored",
+      "category": "storage",
+      "description": "Synchronous simple dual-port RAM with write-first collision behavior",
+      "modules": [
+        "common_sdp_ram"
+      ],
+      "rtl": [
+        "rtl/authored/common_sdp_ram.sv"
+      ],
+      "testbench": "tests/tb_common_sdp_ram.sv",
+      "test_scope": "non-power-of-two address sweep and same-address read/write collision",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_saturating_counter",
+      "source_id": "hicomposer_authored",
+      "category": "control",
+      "description": "Configurable bounded up/down counter",
+      "modules": [
+        "common_saturating_counter"
+      ],
+      "rtl": [
+        "rtl/authored/common_saturating_counter.sv"
+      ],
+      "testbench": "tests/tb_common_saturating_counter.sv",
+      "test_scope": "upper/lower saturation, simultaneous controls, and clear priority",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_add_tree",
+      "source_id": "tinycbb",
+      "category": "arithmetic",
+      "description": "Parameterized adder tree",
+      "modules": [
+        "add_all",
+        "add_pair"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_add_all.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_add_all",
+      "upstream_regression": true,
+      "test_scope": "upstream randomized 128-operand signed and unsigned regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/add_all.v",
+        "rtl/tinycbb/arith/add_pair.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_weighted_arbiter",
+      "source_id": "tinycbb",
+      "category": "arbitration",
+      "description": "Weighted round-robin arbiter",
+      "modules": [
+        "arb_wrr"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_arb_wrr.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_arb_wrr",
+      "upstream_regression": true,
+      "test_scope": "upstream weighted scheduling regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arbiter/arb_sp.v",
+        "rtl/tinycbb/arbiter/arb_wrr.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_arithmetic_pipeline",
+      "source_id": "tinycbb",
+      "category": "arithmetic",
+      "description": "Multiply, sum, EMA, delay, and truncation primitives",
+      "modules": [
+        "complex_mul",
+        "dly_mem",
+        "s_ema",
+        "s_msum",
+        "s_sat_tru",
+        "tiny_mem",
+        "u_ema",
+        "u_msum",
+        "u_sat_tru"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_arith.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_arith",
+      "upstream_regression": true,
+      "test_scope": "upstream randomized arithmetic regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/signed/complex_mul.v",
+        "rtl/tinycbb/arith/signed/s_ema.v",
+        "rtl/tinycbb/arith/signed/s_msum.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru.v",
+        "rtl/tinycbb/arith/unsigned/u_ema.v",
+        "rtl/tinycbb/arith/unsigned/u_msum.v",
+        "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+        "rtl/tinycbb/dly/dly_mem.v",
+        "rtl/tinycbb/vendor/tiny_mem.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_fifo_prefetch",
+      "source_id": "tinycbb",
+      "category": "storage",
+      "description": "Synchronous FIFO status and prefetch controls",
+      "modules": [
+        "fifo_prefetch",
+        "sfifo_ctrl"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_fifo_prefetch_stuff.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_tiny_sfifo",
+      "upstream_regression": true,
+      "test_scope": "upstream FIFO prefetch stress regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/add_all.v",
+        "rtl/tinycbb/arith/add_pair.v",
+        "rtl/tinycbb/fifo/fifo_prefetch.v",
+        "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_i2c_master",
+      "source_id": "tinycbb",
+      "category": "protocol",
+      "description": "I2C master controller",
+      "modules": [
+        "i2c_mst"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_i2c.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_i2c",
+      "upstream_regression": true,
+      "test_scope": "upstream I2C transaction regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/i2c/i2c_mst.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_nco_control",
+      "source_id": "tinycbb",
+      "category": "signal_processing",
+      "description": "NCO, proportional accumulator, PI, gain, and registered truncation",
+      "modules": [
+        "acc",
+        "nco",
+        "p_acc",
+        "pi_ctrl",
+        "pi_nco",
+        "s_gain_nkpo2",
+        "s_sat_tru_reg",
+        "u_sat_tru_reg"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_pi_nco.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_pi_nco",
+      "upstream_regression": true,
+      "test_scope": "upstream closed-loop NCO and PI regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/acc/acc.v",
+        "rtl/tinycbb/acc/p_acc.v",
+        "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+        "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+        "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+        "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+        "rtl/tinycbb/nco/nco.v",
+        "rtl/tinycbb/nco/pi_nco.v",
+        "rtl/tinycbb/pid/pi_ctrl.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_sec_ded",
+      "source_id": "tinycbb",
+      "category": "integrity",
+      "description": "Single-error correction and double-error detection",
+      "modules": [
+        "sec_ded_dec",
+        "sec_ded_enc",
+        "sec_ded_gep"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sec_ded.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sec_ded",
+      "upstream_regression": true,
+      "test_scope": "upstream exhaustive injected ECC error regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/ecc/sec_ded_dec.v",
+        "rtl/tinycbb/ecc/sec_ded_enc.v",
+        "rtl/tinycbb/ecc/sec_ded_gep.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_sec_only",
+      "source_id": "tinycbb",
+      "category": "integrity",
+      "description": "Single-error correction codec",
+      "modules": [
+        "sec_only_dec",
+        "sec_only_enc",
+        "sec_only_gep"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sec_only.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sec_only",
+      "upstream_regression": true,
+      "test_scope": "upstream exhaustive injected ECC error regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/ecc/sec_only_dec.v",
+        "rtl/tinycbb/ecc/sec_only_enc.v",
+        "rtl/tinycbb/ecc/sec_only_gep.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_ecc_spram",
+      "source_id": "tinycbb",
+      "category": "storage",
+      "description": "ECC-protected single-port memory wrapper",
+      "modules": [
+        "sef_sp",
+        "spram_wrap"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sef_sp.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sef_sp",
+      "upstream_regression": true,
+      "test_scope": "upstream memory read/write and ECC injection regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/ecc/sec_ded_dec.v",
+        "rtl/tinycbb/ecc/sec_ded_enc.v",
+        "rtl/tinycbb/ecc/sec_ded_gep.v",
+        "rtl/tinycbb/ecc/sef_sp.v",
+        "rtl/tinycbb/vendor/spram_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_tpram",
+      "source_id": "tinycbb",
+      "category": "storage",
+      "description": "Two-port memory wrapper",
+      "modules": [
+        "tpram_wrap"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sfifo.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sfifo",
+      "upstream_regression": true,
+      "test_scope": "upstream synchronous FIFO memory regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+        "rtl/tinycbb/vendor/tpram_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_tone_path",
+      "source_id": "tinycbb",
+      "category": "signal_processing",
+      "description": "NCO lookup, mixer, and dual signed truncation path",
+      "modules": [
+        "cos_sin_map",
+        "cos_sin_tab",
+        "cos_sin_wave",
+        "cos_wave",
+        "ds_sat_tru",
+        "mixer"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_single_tone.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_single_tone",
+      "upstream_regression": true,
+      "test_scope": "upstream single-tone signal-path regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/signed/complex_mul.v",
+        "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru.v",
+        "rtl/tinycbb/nco/cos_sin_map.v",
+        "rtl/tinycbb/nco/cos_sin_tab.v",
+        "rtl/tinycbb/nco/cos_sin_wave.v",
+        "rtl/tinycbb/nco/cos_wave.v",
+        "rtl/tinycbb/nco/mixer.v",
+        "rtl/tinycbb/nco/nco.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_spi_register",
+      "source_id": "tinycbb",
+      "category": "protocol",
+      "description": "SPI slave register control primitives",
+      "modules": [
+        "bid_rw_reg",
+        "spi_rw_reg"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_spi.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_spi",
+      "upstream_regression": true,
+      "test_scope": "upstream SPI register transaction regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/regs/bid_rw_reg.v",
+        "rtl/tinycbb/spi/spi_rw_reg.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_ssr_fir",
+      "source_id": "tinycbb",
+      "category": "signal_processing",
+      "description": "CIC and super-sample-rate FIR processing chain",
+      "modules": [
+        "cic_comb",
+        "cic_comb_n",
+        "cic_intg",
+        "cic_intg_n",
+        "lpsg_prbs",
+        "mul_add_cscd_wrap",
+        "pipe_wrap",
+        "ssr_fdf",
+        "sum_of_prdct"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_ssr_fdf.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_ssr_fdf",
+      "upstream_regression": true,
+      "test_scope": "upstream multi-stage FIR regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/acc/acc.v",
+        "rtl/tinycbb/acc/p_acc.v",
+        "rtl/tinycbb/arith/add_all.v",
+        "rtl/tinycbb/arith/add_pair.v",
+        "rtl/tinycbb/arith/signed/s_ema.v",
+        "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+        "rtl/tinycbb/cic/cic_comb.v",
+        "rtl/tinycbb/cic/cic_comb_n.v",
+        "rtl/tinycbb/cic/cic_intg.v",
+        "rtl/tinycbb/cic/cic_intg_n.v",
+        "rtl/tinycbb/dfx/lpsg_prbs.v",
+        "rtl/tinycbb/dly/dly_mem.v",
+        "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+        "rtl/tinycbb/fir/ssr_fdf.v",
+        "rtl/tinycbb/fir/sum_of_prdct.v",
+        "rtl/tinycbb/nco/nco.v",
+        "rtl/tinycbb/pid/pi_ctrl.v",
+        "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+        "rtl/tinycbb/vendor/pipe_wrap.v",
+        "rtl/tinycbb/vendor/tiny_mem.v",
+        "rtl/tinycbb/vendor/tpram_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_symmetric_fir",
+      "source_id": "tinycbb",
+      "category": "signal_processing",
+      "description": "Symmetric-coefficient FIR primitives",
+      "modules": [
+        "fir_pp",
+        "sym_coe_fir"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sym_coe_fir.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sym_coe_fir",
+      "upstream_regression": true,
+      "test_scope": "upstream symmetric FIR regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/add_all.v",
+        "rtl/tinycbb/arith/add_pair.v",
+        "rtl/tinycbb/arith/signed/s_sat_tru.v",
+        "rtl/tinycbb/fir/fir_pp.v",
+        "rtl/tinycbb/fir/sum_of_prdct.v",
+        "rtl/tinycbb/fir/sym_coe_fir.v",
+        "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+        "rtl/tinycbb/vendor/pipe_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_sync_bus",
+      "source_id": "tinycbb",
+      "category": "cdc",
+      "description": "Multi-bit synchronizer and metastability model wrapper",
+      "modules": [
+        "meta_dff_wrap",
+        "sync_bus",
+        "sync_dff"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sync_bus.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sync_bus",
+      "upstream_regression": true,
+      "test_scope": "upstream asynchronous-clock bus transfer regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/async/sync_bus.v",
+        "rtl/tinycbb/async/sync_dff.v",
+        "rtl/tinycbb/vendor/meta_dff_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_sync_pulse",
+      "source_id": "tinycbb",
+      "category": "cdc",
+      "description": "Pulse synchronizer",
+      "modules": [
+        "sync_pls"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sync_pls.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sync_pls",
+      "upstream_regression": true,
+      "test_scope": "upstream asynchronous-clock pulse transfer regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/async/sync_dff.v",
+        "rtl/tinycbb/async/sync_pls.v",
+        "rtl/tinycbb/vendor/meta_dff_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_sync_request",
+      "source_id": "tinycbb",
+      "category": "cdc",
+      "description": "Request synchronizer",
+      "modules": [
+        "sync_req"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_sync_req.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_sync_req",
+      "upstream_regression": true,
+      "test_scope": "upstream asynchronous-clock request transfer regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/async/sync_dff.v",
+        "rtl/tinycbb/async/sync_req.v",
+        "rtl/tinycbb/vendor/meta_dff_wrap.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_async_fifo",
+      "source_id": "tinycbb",
+      "category": "storage",
+      "description": "Dual-clock asynchronous FIFO",
+      "modules": [
+        "afifo_ctrl",
+        "tiny_afifo"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_tiny_afifo_1.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_tiny_afifo",
+      "upstream_regression": true,
+      "test_scope": "upstream dual-clock randomized FIFO regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/add_all.v",
+        "rtl/tinycbb/arith/add_pair.v",
+        "rtl/tinycbb/async/sync_dff.v",
+        "rtl/tinycbb/convert/bin2gray.v",
+        "rtl/tinycbb/convert/gray2bin.v",
+        "rtl/tinycbb/fifo/afifo/afifo_ctrl.v",
+        "rtl/tinycbb/fifo/afifo/tiny_afifo.v",
+        "rtl/tinycbb/fifo/fifo_prefetch.v",
+        "rtl/tinycbb/vendor/meta_dff_wrap.v",
+        "rtl/tinycbb/vendor/tiny_mem.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "tinycbb_sync_fifo",
+      "source_id": "tinycbb",
+      "category": "storage",
+      "description": "Single-clock FIFO wrapper",
+      "modules": [
+        "tiny_sfifo"
+      ],
+      "include_files": [
+        "rtl/tinycbb/func/func_ecc.v",
+        "rtl/tinycbb/func/func_param.v",
+        "rtl/tinycbb/func/func_prbs.v"
+      ],
+      "testbench": "tests/upstream/tinycbb/tc_tiny_sfifo_1.sv",
+      "top": "tc",
+      "pass_marker": "PASS: tc_tiny_sfifo_1",
+      "upstream_regression": true,
+      "test_scope": "upstream randomized synchronous FIFO regression",
+      "rtl": [
+        "rtl/tinycbb/cbb_define.v",
+        "rtl/tinycbb/arith/add_all.v",
+        "rtl/tinycbb/arith/add_pair.v",
+        "rtl/tinycbb/fifo/fifo_prefetch.v",
+        "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+        "rtl/tinycbb/fifo/sfifo/tiny_sfifo.v",
+        "rtl/tinycbb/vendor/tiny_mem.v"
+      ],
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "github_cbb_encoding",
+      "source_id": "github_cbb",
+      "category": "encoding",
+      "description": "Binary, Gray, one-hot, and thermometer conversions",
+      "modules": [
+        "bin2ohot",
+        "cbb_bin2temp",
+        "cbb_gray2bin",
+        "cbb_ohot2bin",
+        "cbb_temp2bin"
+      ],
+      "rtl": [
+        "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+        "rtl/github_cbb/encode_convert/rtl/cbb_bin2temp.v",
+        "rtl/github_cbb/encode_convert/rtl/cbb_gray2bin.v",
+        "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+        "rtl/github_cbb/encode_convert/rtl/cbb_temp2bin.v"
+      ],
+      "testbench": "tests/tb_github_cbb_encoding.sv",
+      "test_scope": "exhaustive four-bit conversion and roundtrip checks",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "github_cbb_arbiters",
+      "source_id": "github_cbb",
+      "category": "arbitration",
+      "description": "Strict-priority, round-robin, LRU, QoS round-robin, and mode wrapper",
+      "modules": [
+        "cbb_arb_sp",
+        "cbb_arb_rr",
+        "cbb_arb_lru",
+        "cbb_arb_qrr",
+        "cbb_arb_wrap"
+      ],
+      "rtl": [
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+        "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v"
+      ],
+      "testbench": "tests/tb_github_cbb_arbiters.sv",
+      "test_scope": "exhaustive strict priority plus directed fairness, LRU, QoS, and wrapper checks",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "github_cbb_cdc",
+      "source_id": "github_cbb",
+      "category": "cdc",
+      "description": "Level, pulse, and bundled-data clock-domain crossing",
+      "modules": [
+        "cbb_cdc_dsync",
+        "cbb_cdc_pulse",
+        "cbb_cdc_dmux"
+      ],
+      "rtl": [
+        "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+        "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+        "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v"
+      ],
+      "testbench": "tests/tb_github_cbb_cdc.sv",
+      "test_scope": "asynchronous clocks, transfer counts, data capture, and destination reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "github_cbb_idpool",
+      "source_id": "github_cbb",
+      "category": "resource_management",
+      "description": "Lowest-free-ID allocator and releaser",
+      "modules": [
+        "cbb_idpool"
+      ],
+      "rtl": [
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+        "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+        "rtl/github_cbb/idpool/rtl/cbb_idpool.v"
+      ],
+      "testbench": "tests/tb_github_cbb_idpool.sv",
+      "test_scope": "full allocation, full indication, release, and lowest-ID reuse",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "github_cbb_mux",
+      "source_id": "github_cbb",
+      "category": "routing",
+      "description": "Binary, one-hot, and arbitrated payload muxes",
+      "modules": [
+        "cbb_busmux",
+        "cbb_binmux",
+        "cbb_arbmux"
+      ],
+      "rtl": [
+        "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+        "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+        "rtl/github_cbb/mux/rtl/cbb_binmux.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+        "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v",
+        "rtl/github_cbb/mux/rtl/cbb_arbmux.v"
+      ],
+      "testbench": "tests/tb_github_cbb_mux.sv",
+      "test_scope": "non-power-of-two selection, one-hot OR, payload grant, stall, and ready routing",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "github_cbb_rs",
+      "source_id": "github_cbb",
+      "category": "streaming",
+      "description": "Bypass, forward, backward, and full ready/valid slices",
+      "modules": [
+        "cbb_rs"
+      ],
+      "rtl": [
+        "rtl/github_cbb/rs/rtl/cbb_rs.v"
+      ],
+      "testbench": "tests/tb_github_cbb_rs.sv",
+      "test_scope": "all four modes with stall retention, replacement, two-entry ordering, and drain",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "legacy_clk_div2",
+      "source_id": "legacy_clean",
+      "category": "clocking",
+      "description": "Resettable divide-by-two clock with output retiming",
+      "modules": [
+        "clk_div2"
+      ],
+      "support_modules": [
+        "COTSTD_INV_WRAP",
+        "COTSTD_SDFFKCN_WRAP"
+      ],
+      "rtl": [
+        "rtl/authored/common_legacy_cells.sv",
+        "rtl/legacy/clk_div2.v"
+      ],
+      "testbench": "tests/tb_legacy_clk_div2.sv",
+      "test_scope": "reset, retiming warm-up, eight consecutive divide-by-two transitions, and reset recovery",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_stream_width_adapter",
+      "source_id": "hicomposer_generalized",
+      "category": "streaming",
+      "description": "Ready-valid narrow-item packing and unpacking",
+      "modules": [
+        "common_stream_packer",
+        "common_stream_unpacker"
+      ],
+      "rtl": [
+        "rtl/authored/common_stream_packer.sv",
+        "rtl/authored/common_stream_unpacker.sv"
+      ],
+      "contract": "contracts/authored/stream_width_adapter.json",
+      "testbench": "tests/tb_common_stream_width_adapter.sv",
+      "test_scope": "variable packet lengths, partial/full words, randomized backpressure, and roundtrip ordering",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_dual_enqueue_fifo",
+      "source_id": "hicomposer_generalized",
+      "category": "storage",
+      "description": "Ordered two-input, one-output FIFO",
+      "modules": [
+        "common_dual_enqueue_fifo"
+      ],
+      "rtl": [
+        "rtl/authored/common_dual_enqueue_fifo.sv"
+      ],
+      "contract": "contracts/authored/dual_enqueue_fifo.json",
+      "testbench": "tests/tb_common_dual_enqueue_fifo.sv",
+      "test_scope": "non-power-of-two depth, simultaneous operations, flow control, and 400-cycle randomized scoreboard",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_checkpoint_fifo",
+      "source_id": "hicomposer_generalized",
+      "category": "storage",
+      "description": "FIFO with one speculative write transaction",
+      "modules": [
+        "common_checkpoint_fifo"
+      ],
+      "rtl": [
+        "rtl/authored/common_checkpoint_fifo.sv"
+      ],
+      "contract": "contracts/authored/checkpoint_fifo.json",
+      "testbench": "tests/tb_common_checkpoint_fifo.sv",
+      "test_scope": "hidden writes, commit, rollback, reads during transaction, and pointer wrap",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_token_bucket",
+      "source_id": "hicomposer_generalized",
+      "category": "traffic_control",
+      "description": "Configurable token-bucket request limiter",
+      "modules": [
+        "common_token_bucket"
+      ],
+      "rtl": [
+        "rtl/authored/common_token_bucket.sv"
+      ],
+      "contract": "contracts/authored/token_bucket.json",
+      "testbench": "tests/tb_common_token_bucket.sv",
+      "test_scope": "refill saturation, grant, denial, variable cost, disable, clear, and reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_packet_monitor",
+      "source_id": "hicomposer_generalized",
+      "category": "monitoring",
+      "description": "Ready-valid packet boundary checker",
+      "modules": [
+        "common_packet_monitor"
+      ],
+      "rtl": [
+        "rtl/authored/common_packet_monitor.sv"
+      ],
+      "contract": "contracts/authored/packet_monitor.json",
+      "testbench": "tests/tb_common_packet_monitor.sv",
+      "test_scope": "legal packets, backpressure, nested starts, stray ends/body beats, and sticky-error priority",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_register_bus",
+      "source_id": "hicomposer_generalized",
+      "category": "control",
+      "description": "One-outstanding ready-valid register endpoint",
+      "modules": [
+        "common_register_bus"
+      ],
+      "rtl": [
+        "rtl/authored/common_register_bus.sv"
+      ],
+      "contract": "contracts/authored/register_bus.json",
+      "testbench": "tests/tb_common_register_bus.sv",
+      "test_scope": "read, byte write, invalid address, response backpressure, and same-cycle replacement",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_sticky_event_bank",
+      "source_id": "hicomposer_generalized",
+      "category": "monitoring",
+      "description": "Set-dominant sticky event capture bank",
+      "modules": [
+        "common_sticky_event_bank"
+      ],
+      "rtl": [
+        "rtl/authored/common_sticky_event_bank.sv"
+      ],
+      "contract": "contracts/authored/sticky_event_bank.json",
+      "testbench": "tests/tb_common_sticky_event_bank.sv",
+      "test_scope": "independent set/clear, set-over-clear priority, and summary output",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_clock_enable_divider",
+      "source_id": "hicomposer_generalized",
+      "category": "clocking",
+      "description": "Integer-period clock-enable pulse generator",
+      "modules": [
+        "common_clock_enable_divider"
+      ],
+      "rtl": [
+        "rtl/authored/common_clock_enable_divider.sv"
+      ],
+      "contract": "contracts/authored/clock_enable_divider.json",
+      "testbench": "tests/tb_common_clock_enable_divider.sv",
+      "test_scope": "period one/five, phase, disable freeze, restart, and reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_watchdog",
+      "source_id": "hicomposer_generalized",
+      "category": "monitoring",
+      "description": "Configurable one-shot watchdog timeout",
+      "modules": [
+        "common_watchdog"
+      ],
+      "rtl": [
+        "rtl/authored/common_watchdog.sv"
+      ],
+      "contract": "contracts/authored/watchdog.json",
+      "testbench": "tests/tb_common_watchdog.sv",
+      "test_scope": "exact expiration edge, one-shot pulse, kick, disable, zero limit, and sticky priority",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_hysteresis_monitor",
+      "source_id": "hicomposer_generalized",
+      "category": "monitoring",
+      "description": "Unsigned threshold monitor with dead band",
+      "modules": [
+        "common_hysteresis_monitor"
+      ],
+      "rtl": [
+        "rtl/authored/common_hysteresis_monitor.sv"
+      ],
+      "contract": "contracts/authored/hysteresis_monitor.json",
+      "testbench": "tests/tb_common_hysteresis_monitor.sv",
+      "test_scope": "both transitions, dead band, valid gating, invalid configuration, and reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_credit_pool",
+      "source_id": "hicomposer_generalized",
+      "category": "flow_control",
+      "description": "Bounded consume/return credit accounting",
+      "modules": [
+        "common_credit_pool"
+      ],
+      "rtl": [
+        "rtl/authored/common_credit_pool.sv"
+      ],
+      "contract": "contracts/authored/credit_pool.json",
+      "testbench": "tests/tb_common_credit_pool.sv",
+      "test_scope": "empty/full boundaries, simultaneous exchange, underflow, overflow, and reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_stream_fork_join",
+      "source_id": "hicomposer_generalized",
+      "category": "streaming",
+      "description": "Two-way ready-valid broadcast and rendezvous",
+      "modules": [
+        "common_stream_fork",
+        "common_stream_join"
+      ],
+      "rtl": [
+        "rtl/authored/common_stream_fork.sv",
+        "rtl/authored/common_stream_join.sv"
+      ],
+      "contract": "contracts/authored/stream_fork_join.json",
+      "testbench": "tests/tb_common_stream_fork_join.sv",
+      "test_scope": "asymmetric branch backpressure, exactly-once delivery, independent arrivals, stable stall, and ordering",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_calendar_scheduler",
+      "source_id": "hicomposer_generalized",
+      "category": "scheduling",
+      "description": "Programmable repeating time-slot scheduler",
+      "modules": [
+        "common_calendar_scheduler"
+      ],
+      "rtl": [
+        "rtl/authored/common_calendar_scheduler.sv"
+      ],
+      "contract": "contracts/authored/calendar_scheduler.json",
+      "testbench": "tests/tb_common_calendar_scheduler.sv",
+      "test_scope": "configuration, request gating, slot progression, wraparound, and reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_address_hazard_tracker",
+      "source_id": "hicomposer_generalized",
+      "category": "resource_management",
+      "description": "Outstanding-address duplicate and hazard tracker",
+      "modules": [
+        "common_address_hazard_tracker"
+      ],
+      "rtl": [
+        "rtl/authored/common_address_hazard_tracker.sv"
+      ],
+      "contract": "contracts/authored/address_hazard_tracker.json",
+      "testbench": "tests/tb_common_address_hazard_tracker.sv",
+      "test_scope": "fill/full, duplicate rejection, query, retire, same-cycle replacement, and retire miss",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_clock_frequency_monitor",
+      "source_id": "hicomposer_generalized",
+      "category": "clocking",
+      "description": "Reference-window clock activity monitor",
+      "modules": [
+        "common_clock_frequency_monitor"
+      ],
+      "rtl": [
+        "rtl/authored/common_clock_frequency_monitor.sv"
+      ],
+      "contract": "contracts/authored/clock_frequency_monitor.json",
+      "testbench": "tests/tb_common_clock_frequency_monitor.sv",
+      "test_scope": "edge count, range classification, window restart, disable, and clear",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_glitchless_clock_mux",
+      "source_id": "hicomposer_generalized",
+      "category": "clocking",
+      "description": "Mutually inhibited two-source clock switch",
+      "modules": [
+        "common_glitchless_clock_mux"
+      ],
+      "rtl": [
+        "rtl/authored/common_glitchless_clock_mux.sv"
+      ],
+      "contract": "contracts/authored/glitchless_clock_mux.json",
+      "testbench": "tests/tb_common_glitchless_clock_mux.sv",
+      "test_scope": "both sources, asynchronous selection, disable, edge origin, and pulse width",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_reset_release_sequencer",
+      "source_id": "hicomposer_generalized",
+      "category": "reset",
+      "description": "Ordered multi-output reset release",
+      "modules": [
+        "common_reset_release_sequencer"
+      ],
+      "rtl": [
+        "rtl/authored/common_reset_release_sequencer.sv"
+      ],
+      "contract": "contracts/authored/reset_release_sequencer.json",
+      "testbench": "tests/tb_common_reset_release_sequencer.sv",
+      "test_scope": "asynchronous assertion, hold time, ordered release, restart, and single output",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_first_error_capture",
+      "source_id": "hicomposer_generalized",
+      "category": "diagnostics",
+      "description": "First-error payload capture with repeat count",
+      "modules": [
+        "common_first_error_capture"
+      ],
+      "rtl": [
+        "rtl/authored/common_first_error_capture.sv"
+      ],
+      "contract": "contracts/authored/first_error_capture.json",
+      "testbench": "tests/tb_common_first_error_capture.sv",
+      "test_scope": "first capture, retention, repeat saturation, clear, and atomic replacement",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_priority_event_reporter",
+      "source_id": "hicomposer_generalized",
+      "category": "diagnostics",
+      "description": "Backpressured priority diagnostic reporter",
+      "modules": [
+        "common_priority_event_reporter"
+      ],
+      "rtl": [
+        "rtl/authored/common_priority_event_reporter.sv"
+      ],
+      "contract": "contracts/authored/priority_event_reporter.json",
+      "testbench": "tests/tb_common_priority_event_reporter.sv",
+      "test_scope": "priority, payload selection, backpressure, replacement, and simultaneous events",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_trigger_capture_buffer",
+      "source_id": "hicomposer_generalized",
+      "category": "diagnostics",
+      "description": "Triggered circular sample history",
+      "modules": [
+        "common_trigger_capture_buffer"
+      ],
+      "rtl": [
+        "rtl/authored/common_trigger_capture_buffer.sv"
+      ],
+      "contract": "contracts/authored/trigger_capture_buffer.json",
+      "testbench": "tests/tb_common_trigger_capture_buffer.sv",
+      "test_scope": "partial history, circular overwrite, trigger inclusion, ordered readout, and rearm",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_one_shot_fault_injector",
+      "source_id": "hicomposer_generalized",
+      "category": "diagnostics",
+      "description": "One-shot masked data fault injection",
+      "modules": [
+        "common_one_shot_fault_injector"
+      ],
+      "rtl": [
+        "rtl/authored/common_one_shot_fault_injector.sv"
+      ],
+      "contract": "contracts/authored/one_shot_fault_injector.json",
+      "testbench": "tests/tb_common_one_shot_fault_injector.sv",
+      "test_scope": "pass through, one-shot injection, held arm, acknowledgement, rearm, and reset",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_memory_initializer",
+      "source_id": "hicomposer_generalized",
+      "category": "memory_control",
+      "description": "Backpressured memory initialization command source",
+      "modules": [
+        "common_memory_initializer"
+      ],
+      "rtl": [
+        "rtl/authored/common_memory_initializer.sv"
+      ],
+      "contract": "contracts/authored/memory_initializer.json",
+      "testbench": "tests/tb_common_memory_initializer.sv",
+      "test_scope": "constant/indexed fill, backpressure, inclusive endpoints, and reversed range",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_group_parity",
+      "source_id": "hicomposer_generalized",
+      "category": "integrity",
+      "description": "Grouped even-parity generation and checking",
+      "modules": [
+        "common_group_parity_encoder",
+        "common_group_parity_checker"
+      ],
+      "rtl": [
+        "rtl/authored/common_group_parity_encoder.sv",
+        "rtl/authored/common_group_parity_checker.sv"
+      ],
+      "contract": "contracts/authored/group_parity.json",
+      "testbench": "tests/tb_common_group_parity.sv",
+      "test_scope": "full/partial groups, clean data, corruption detection, and randomized data",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_linked_queue",
+      "source_id": "hicomposer_generalized",
+      "category": "resource_management",
+      "description": "FIFO ordering for externally supplied unique nodes",
+      "modules": [
+        "common_linked_queue"
+      ],
+      "rtl": [
+        "rtl/authored/common_linked_queue.sv"
+      ],
+      "contract": "contracts/authored/linked_queue.json",
+      "testbench": "tests/tb_common_linked_queue.sv",
+      "test_scope": "ordering, rejection, capacity, simultaneous recycle, and drain",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_queue_depth_bank",
+      "source_id": "hicomposer_generalized",
+      "category": "resource_management",
+      "description": "Multi-queue occupancy and boundary tracker",
+      "modules": [
+        "common_queue_depth_bank"
+      ],
+      "rtl": [
+        "rtl/authored/common_queue_depth_bank.sv"
+      ],
+      "contract": "contracts/authored/queue_depth_bank.json",
+      "testbench": "tests/tb_common_queue_depth_bank.sv",
+      "test_scope": "independent queues, boundaries, blocked operations, exchange, and concurrency",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    },
+    {
+      "id": "common_packet_boundary_normalizer",
+      "source_id": "hicomposer_generalized",
+      "category": "streaming",
+      "description": "Ready-valid packet-boundary normalization",
+      "modules": [
+        "common_packet_boundary_normalizer"
+      ],
+      "rtl": [
+        "rtl/authored/common_packet_boundary_normalizer.sv"
+      ],
+      "contract": "contracts/authored/packet_boundary_normalizer.json",
+      "testbench": "tests/tb_common_packet_boundary_normalizer.sv",
+      "test_scope": "missing/repeated starts, end closure, abort propagation, and backpressure",
+      "gates": {
+        "source_hash": "pass",
+        "source_policy": "pass",
+        "license_state_recorded": "pass",
+        "private_marker_scan": "pass",
+        "iverilog_syntax": "pass",
+        "self_checking_simulation": "pass",
+        "verilator_lint": "pass"
+      }
+    }
+  ],
+  "files": [
+    {
+      "candidate_path": "README.md",
+      "library_path": "verify/cbb/README.md",
+      "sha256": "670879a42c686672e7f7060a6730268a99dca17deb3c26cb6e179eefed6b8ba2"
+    },
+    {
+      "candidate_path": "contracts/authored/address_hazard_tracker.json",
+      "library_path": "verify/cbb/contracts/authored/address_hazard_tracker.json",
+      "sha256": "ca5a21add32538ae7461393191fb649872eac064caa5660c6bb66d919a0a040e"
+    },
+    {
+      "candidate_path": "contracts/authored/calendar_scheduler.json",
+      "library_path": "verify/cbb/contracts/authored/calendar_scheduler.json",
+      "sha256": "ebf7926f20b3c684e586d323628b4d14a1f8455104eef3e0b6c11255e50803d4"
+    },
+    {
+      "candidate_path": "contracts/authored/checkpoint_fifo.json",
+      "library_path": "verify/cbb/contracts/authored/checkpoint_fifo.json",
+      "sha256": "0d7c5745ba26848b7a8b66cfa3a845aa5f35795c8c8ff07c112da8093fe68f76"
+    },
+    {
+      "candidate_path": "contracts/authored/clock_enable_divider.json",
+      "library_path": "verify/cbb/contracts/authored/clock_enable_divider.json",
+      "sha256": "9d237ba7fdc43f77f8a991b608f0e73d272bb6d3e08ef3aca2922e30e9eeb9ec"
+    },
+    {
+      "candidate_path": "contracts/authored/clock_frequency_monitor.json",
+      "library_path": "verify/cbb/contracts/authored/clock_frequency_monitor.json",
+      "sha256": "db448b663991f300aa0a701a654cf2abcea1d0456c55e051b86f984dfc07b762"
+    },
+    {
+      "candidate_path": "contracts/authored/credit_pool.json",
+      "library_path": "verify/cbb/contracts/authored/credit_pool.json",
+      "sha256": "c1cc930475ed9694169201c74f51fb67a3a4ff70acd6f0548b6c344d9cece7c2"
+    },
+    {
+      "candidate_path": "contracts/authored/dual_enqueue_fifo.json",
+      "library_path": "verify/cbb/contracts/authored/dual_enqueue_fifo.json",
+      "sha256": "9aa339bc135bbe99c22c99e4dd45f6e16267ede7d58bdb9a4dacffa045aa8ff1"
+    },
+    {
+      "candidate_path": "contracts/authored/first_error_capture.json",
+      "library_path": "verify/cbb/contracts/authored/first_error_capture.json",
+      "sha256": "f112b10f88e34e184d53c2fe3252002fc3ed9e7364cf4a7a9782eceeab21655a"
+    },
+    {
+      "candidate_path": "contracts/authored/glitchless_clock_mux.json",
+      "library_path": "verify/cbb/contracts/authored/glitchless_clock_mux.json",
+      "sha256": "99cbed137c12f40c54e15e1d7ac4aff6d49e249cd7ee97839b37d4af31d49db2"
+    },
+    {
+      "candidate_path": "contracts/authored/group_parity.json",
+      "library_path": "verify/cbb/contracts/authored/group_parity.json",
+      "sha256": "ef713328ab24cbbe911d7925988f968eaaef435dc6db7dba2bce930e38776737"
+    },
+    {
+      "candidate_path": "contracts/authored/hysteresis_monitor.json",
+      "library_path": "verify/cbb/contracts/authored/hysteresis_monitor.json",
+      "sha256": "69a1ddcc9494895366ce1f9647be321a11e24241074c4a8cc97448d9d183c833"
+    },
+    {
+      "candidate_path": "contracts/authored/linked_queue.json",
+      "library_path": "verify/cbb/contracts/authored/linked_queue.json",
+      "sha256": "ddf9cae0bedee4d3331ed97076eab7d67b049874a8f4d9c4c6c5ff898ce0415f"
+    },
+    {
+      "candidate_path": "contracts/authored/memory_initializer.json",
+      "library_path": "verify/cbb/contracts/authored/memory_initializer.json",
+      "sha256": "3f2263269231c09afbcd989bc4ac872af9b56864ea2406703d6cea67b2f7e3ef"
+    },
+    {
+      "candidate_path": "contracts/authored/one_shot_fault_injector.json",
+      "library_path": "verify/cbb/contracts/authored/one_shot_fault_injector.json",
+      "sha256": "c868998549102724a9ff969cc0f7164c83f5cc24fdd362c5e85ad550e522453a"
+    },
+    {
+      "candidate_path": "contracts/authored/packet_boundary_normalizer.json",
+      "library_path": "verify/cbb/contracts/authored/packet_boundary_normalizer.json",
+      "sha256": "0d02d97dc7577725392e34c2114564c3929e7d7a13183ad8b8b5e9779fd16515"
+    },
+    {
+      "candidate_path": "contracts/authored/packet_monitor.json",
+      "library_path": "verify/cbb/contracts/authored/packet_monitor.json",
+      "sha256": "2bb0fede43f25b928ac3d218f09e3690f3bf0f931b21859d83bb4ca686912532"
+    },
+    {
+      "candidate_path": "contracts/authored/priority_event_reporter.json",
+      "library_path": "verify/cbb/contracts/authored/priority_event_reporter.json",
+      "sha256": "f04b197bdcda5395bae8d72a41de7f7f40514dc981e3663128db6dcc79f09b14"
+    },
+    {
+      "candidate_path": "contracts/authored/queue_depth_bank.json",
+      "library_path": "verify/cbb/contracts/authored/queue_depth_bank.json",
+      "sha256": "9a48faef21336db805fbb474d1f0c925b1cae2698cba99684173f43d0d9f6865"
+    },
+    {
+      "candidate_path": "contracts/authored/register_bus.json",
+      "library_path": "verify/cbb/contracts/authored/register_bus.json",
+      "sha256": "a0f6c2865156b32fe0f96467a730faeaa3610c8115bf3cc02384f88237fc411e"
+    },
+    {
+      "candidate_path": "contracts/authored/reset_release_sequencer.json",
+      "library_path": "verify/cbb/contracts/authored/reset_release_sequencer.json",
+      "sha256": "c7e90986256e6428b37f7413ca7d044e532512fda80bbb97057710989943fdf2"
+    },
+    {
+      "candidate_path": "contracts/authored/sticky_event_bank.json",
+      "library_path": "verify/cbb/contracts/authored/sticky_event_bank.json",
+      "sha256": "903642bb03c1c5b1325dfe2064d58745d21d9594eb07d15fc98f3e9eb53a1a86"
+    },
+    {
+      "candidate_path": "contracts/authored/stream_fork_join.json",
+      "library_path": "verify/cbb/contracts/authored/stream_fork_join.json",
+      "sha256": "db892d6654f3ea39fd49a42a38bd8e4ee7ef65d9ba9309c4a0b2f7c1221308d8"
+    },
+    {
+      "candidate_path": "contracts/authored/stream_width_adapter.json",
+      "library_path": "verify/cbb/contracts/authored/stream_width_adapter.json",
+      "sha256": "d04ef8e5df44f47eb88003d59876dcdb0cf18d7df5f73b233f8b5956d7b4b09b"
+    },
+    {
+      "candidate_path": "contracts/authored/token_bucket.json",
+      "library_path": "verify/cbb/contracts/authored/token_bucket.json",
+      "sha256": "6162753a8775b17e4864f72415a10bf34db3d6a164e675853c25e37478d24cb8"
+    },
+    {
+      "candidate_path": "contracts/authored/trigger_capture_buffer.json",
+      "library_path": "verify/cbb/contracts/authored/trigger_capture_buffer.json",
+      "sha256": "5ee9ac5c5bbfcbf4639dcb3ac72ee644c32ee2bc179d11024bdceaa49b198cf5"
+    },
+    {
+      "candidate_path": "contracts/authored/watchdog.json",
+      "library_path": "verify/cbb/contracts/authored/watchdog.json",
+      "sha256": "bcf93bb2b53cddf64793f4fa8ee99b48534bd5cc28969323def4d5b432b5b3df"
+    },
+    {
+      "candidate_path": "provenance/authored-generalizations.json",
+      "library_path": "verify/cbb/provenance/authored-generalizations.json",
+      "sha256": "fd26b92d8a15994b9a4b45a47e676db8a9afd7535dab0d2d3e9d4fc47f5b564b"
+    },
+    {
+      "candidate_path": "provenance/github-cbb-files.json",
+      "library_path": "verify/cbb/provenance/github-cbb-files.json",
+      "sha256": "96d71d24dcc31d1977f015b524d3ebf751ca8277d26268351e179864b826ecd0"
+    },
+    {
+      "candidate_path": "provenance/legacy-clean-files.json",
+      "library_path": "verify/cbb/provenance/legacy-clean-files.json",
+      "sha256": "4c916d6d06056544888bcd16f7d53976d14a38cbf66424a4ecfe6f4dcdc11520"
+    },
+    {
+      "candidate_path": "provenance/tinycbb-files.json",
+      "library_path": "verify/cbb/provenance/tinycbb-files.json",
+      "sha256": "d61521810f8f75599d08fae0d79e852b793ea3d05516d5ed9010f16214b68cf5"
+    },
+    {
+      "candidate_path": "rtl/authored/common_address_hazard_tracker.sv",
+      "library_path": "rtl/authored/common_address_hazard_tracker.sv",
+      "sha256": "5810472b62fa47d2bc6f28a701245e92664edc275e13408535cdabb43858644a"
+    },
+    {
+      "candidate_path": "rtl/authored/common_calendar_scheduler.sv",
+      "library_path": "rtl/authored/common_calendar_scheduler.sv",
+      "sha256": "9e6de60b824cde0848360db509a107703e8ad371355e99bf4e1a497a0381b02b"
+    },
+    {
+      "candidate_path": "rtl/authored/common_checkpoint_fifo.sv",
+      "library_path": "rtl/authored/common_checkpoint_fifo.sv",
+      "sha256": "8bbddb2724f5a1525b3723dc58999b490ea12bbedbd88db9496eb851fe869804"
+    },
+    {
+      "candidate_path": "rtl/authored/common_clock_enable_divider.sv",
+      "library_path": "rtl/authored/common_clock_enable_divider.sv",
+      "sha256": "54309672f20106e797061e2face3a7b66db33f0d67132d4dbcebec081e91c4fa"
+    },
+    {
+      "candidate_path": "rtl/authored/common_clock_frequency_monitor.sv",
+      "library_path": "rtl/authored/common_clock_frequency_monitor.sv",
+      "sha256": "88e4553ee7755f082c95fe0dc473f1c09470073b82e49cce216b83dc3b292cd1"
+    },
+    {
+      "candidate_path": "rtl/authored/common_credit_pool.sv",
+      "library_path": "rtl/authored/common_credit_pool.sv",
+      "sha256": "418051ffad435b38917cd3ea2389a7c0fb08676e69558b0a35f6885a7cb14921"
+    },
+    {
+      "candidate_path": "rtl/authored/common_dual_enqueue_fifo.sv",
+      "library_path": "rtl/authored/common_dual_enqueue_fifo.sv",
+      "sha256": "912fbb9045db50e73511d822646662968714f84f3658e36c13bcf3901216a0f2"
+    },
+    {
+      "candidate_path": "rtl/authored/common_first_error_capture.sv",
+      "library_path": "rtl/authored/common_first_error_capture.sv",
+      "sha256": "9a72680a3734f41f8cf352aa6396b571ac073fc9e7e27b7b74b9265680b71007"
+    },
+    {
+      "candidate_path": "rtl/authored/common_glitchless_clock_mux.sv",
+      "library_path": "rtl/authored/common_glitchless_clock_mux.sv",
+      "sha256": "6d824e954b7b9e5580f580b3293cdfa9465d55d0d35ffa7ad5a51efc5bcb7289"
+    },
+    {
+      "candidate_path": "rtl/authored/common_group_parity_checker.sv",
+      "library_path": "rtl/authored/common_group_parity_checker.sv",
+      "sha256": "f7a1e0442b671e14e2ba4a1aa5c6c514e32616cb138c3de29b0a3ce5cfb256c0"
+    },
+    {
+      "candidate_path": "rtl/authored/common_group_parity_encoder.sv",
+      "library_path": "rtl/authored/common_group_parity_encoder.sv",
+      "sha256": "cf7e509122a42f8f4928417c650c389259dd4e70acf765f4f05bbb60a46b422a"
+    },
+    {
+      "candidate_path": "rtl/authored/common_hysteresis_monitor.sv",
+      "library_path": "rtl/authored/common_hysteresis_monitor.sv",
+      "sha256": "1287e6a2f6d38cccfd7ff3ba8b1b5762608d5e0dfa0db4fd553c020407fd8275"
+    },
+    {
+      "candidate_path": "rtl/authored/common_legacy_cells.sv",
+      "library_path": "rtl/authored/common_legacy_cells.sv",
+      "sha256": "24d161a8d2f0da69f2c97a08fabc334cb7072e84e98524013dd1a654b0a90cba"
+    },
+    {
+      "candidate_path": "rtl/authored/common_linked_queue.sv",
+      "library_path": "rtl/authored/common_linked_queue.sv",
+      "sha256": "a3fe93219c4617184135b7b70138a6a3f768ef761d5e450d3cf8c43197a93230"
+    },
+    {
+      "candidate_path": "rtl/authored/common_memory_initializer.sv",
+      "library_path": "rtl/authored/common_memory_initializer.sv",
+      "sha256": "f043ba74fa94b0c6cf35f89ad9228e7e48fc5e3d141b8380ce004f67e8b0257a"
+    },
+    {
+      "candidate_path": "rtl/authored/common_one_shot_fault_injector.sv",
+      "library_path": "rtl/authored/common_one_shot_fault_injector.sv",
+      "sha256": "cee57f8bf56c949f35251048241b7fc485f7f8fb5dcaba0322195ea21509339f"
+    },
+    {
+      "candidate_path": "rtl/authored/common_packet_boundary_normalizer.sv",
+      "library_path": "rtl/authored/common_packet_boundary_normalizer.sv",
+      "sha256": "e072402daee53f7576c366c7a70ac14bf25bbc2e28a28bcc5714125437e406d8"
+    },
+    {
+      "candidate_path": "rtl/authored/common_packet_monitor.sv",
+      "library_path": "rtl/authored/common_packet_monitor.sv",
+      "sha256": "4dddde166e7d9e2c7d4280e8b80d64a6d51146bcde53b403a004171555e92ef6"
+    },
+    {
+      "candidate_path": "rtl/authored/common_priority_event_reporter.sv",
+      "library_path": "rtl/authored/common_priority_event_reporter.sv",
+      "sha256": "ebd6d7ef86f0c22bc3112cb649b3d497ab934944d7c5902e25358fd07366d9b0"
+    },
+    {
+      "candidate_path": "rtl/authored/common_queue_depth_bank.sv",
+      "library_path": "rtl/authored/common_queue_depth_bank.sv",
+      "sha256": "c54b4a0597bf64be1a754e400dc1bef5723d5fe6719f40cc225e213474dab7b7"
+    },
+    {
+      "candidate_path": "rtl/authored/common_register_bus.sv",
+      "library_path": "rtl/authored/common_register_bus.sv",
+      "sha256": "0c4a7a53621d101da9c1f81dccf81a2cd7eaa9ed8b47837e667d208a2d034bbf"
+    },
+    {
+      "candidate_path": "rtl/authored/common_reset_release_sequencer.sv",
+      "library_path": "rtl/authored/common_reset_release_sequencer.sv",
+      "sha256": "4a6462ad83511285189acd8f8749f911c507f201a3e25d087e818aecb2bc1b5c"
+    },
+    {
+      "candidate_path": "rtl/authored/common_rv_register.sv",
+      "library_path": "rtl/authored/common_rv_register.sv",
+      "sha256": "460f9886ce26268b3ec4cafd2fb9bfcd0fe573c704cb0cd0c7b8b44e23dc6aa3"
+    },
+    {
+      "candidate_path": "rtl/authored/common_saturating_counter.sv",
+      "library_path": "rtl/authored/common_saturating_counter.sv",
+      "sha256": "db2fd4981dd1fd7f32c428f483c74136c6431d8d78b59129e147ac32434cf89a"
+    },
+    {
+      "candidate_path": "rtl/authored/common_sdp_ram.sv",
+      "library_path": "rtl/authored/common_sdp_ram.sv",
+      "sha256": "9cf84584eb37bfbfe4e50efcee193ba849129ba4efeb953f08541325fb075110"
+    },
+    {
+      "candidate_path": "rtl/authored/common_sticky_event_bank.sv",
+      "library_path": "rtl/authored/common_sticky_event_bank.sv",
+      "sha256": "90186dd6d0f87db3b4aedcc25b9fc6d342cc727b58948c94c0680e1569cb6122"
+    },
+    {
+      "candidate_path": "rtl/authored/common_stream_fork.sv",
+      "library_path": "rtl/authored/common_stream_fork.sv",
+      "sha256": "8a98bbd8f06377a54f120b75a29a79c35d319382a93faac8e396eb9f8d377a10"
+    },
+    {
+      "candidate_path": "rtl/authored/common_stream_join.sv",
+      "library_path": "rtl/authored/common_stream_join.sv",
+      "sha256": "22b6ca2eed04a200bded086af44d7f45a30567822402d2804e3c96c9b79e72c8"
+    },
+    {
+      "candidate_path": "rtl/authored/common_stream_packer.sv",
+      "library_path": "rtl/authored/common_stream_packer.sv",
+      "sha256": "d0809a3fda596a656b25b4b7c111fe898705be2cdf959fa559f5ad767c344748"
+    },
+    {
+      "candidate_path": "rtl/authored/common_stream_unpacker.sv",
+      "library_path": "rtl/authored/common_stream_unpacker.sv",
+      "sha256": "42619fa651fc1c932896bf130d6232b7ead01935ce92e19890b83a7dc7c6137f"
+    },
+    {
+      "candidate_path": "rtl/authored/common_sync_fifo.sv",
+      "library_path": "rtl/authored/common_sync_fifo.sv",
+      "sha256": "5fc09eb769a32e748ac7be3304e3f3eb5c2c94da8d7bd460796a2b856bf237ce"
+    },
+    {
+      "candidate_path": "rtl/authored/common_token_bucket.sv",
+      "library_path": "rtl/authored/common_token_bucket.sv",
+      "sha256": "99fa5fdf430c99ccce0515e1a264cdeea23eab1102d90d4f2d06547d01c3a5a8"
+    },
+    {
+      "candidate_path": "rtl/authored/common_trigger_capture_buffer.sv",
+      "library_path": "rtl/authored/common_trigger_capture_buffer.sv",
+      "sha256": "b8ee6e567351f3e34802eb171e97edf93b483bc0a2dd357b52c6cabd75bc5a61"
+    },
+    {
+      "candidate_path": "rtl/authored/common_watchdog.sv",
+      "library_path": "rtl/authored/common_watchdog.sv",
+      "sha256": "651325ad758332cdacdd0ba1a5db281660408f658cc803b7bf65a07faff66c3a"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+      "library_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+      "sha256": "f6bd40275736e9865615817e5bdf47fef1aec84350eee3722b7695f76a1cd19a"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+      "library_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+      "sha256": "7d57dcff8eb4aa1b0913f4d25e269658905f452e880b2debfe111224064d6c5b"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+      "library_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+      "sha256": "66a07ba0636d5c599b1372af4106f560f160e7352053e10469fb4e47c1fb6d26"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+      "library_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+      "sha256": "6e2d75c5b89352537e5d307acacc2c1b42117bf09edab60fb09454ea9a8fbfde"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v",
+      "library_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v",
+      "sha256": "15e5138eed9648af20dcf5a2cb5807cddac0ae69fef5b5843a6e9fadc3b381a5"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v",
+      "library_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v",
+      "sha256": "c379badcde45caeb4e5740080d31bce71fcf9d7e8f79a6aa093eefcb29dd8615"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+      "library_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+      "sha256": "d5115117d0b74983f6a508afe28f8d919ecaabe9753ed86f7635652c269bc256"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+      "library_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+      "sha256": "d7dd98543de83bb028e91e5ca1bbba718baf36e318a461ef6a57c35157b0b0c3"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+      "library_path": "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+      "sha256": "63bc0f3de288063084291a0d1cbf30e4d14e516e3b551e252da02b4f862b596b"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/encode_convert/rtl/cbb_bin2temp.v",
+      "library_path": "rtl/github_cbb/encode_convert/rtl/cbb_bin2temp.v",
+      "sha256": "dae7e9064e6e9069347203fd23ecc8c3edfe91be4a27ff36a1002707245f6028"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/encode_convert/rtl/cbb_gray2bin.v",
+      "library_path": "rtl/github_cbb/encode_convert/rtl/cbb_gray2bin.v",
+      "sha256": "4ae2929e7bfa1ce8c9af45e40dab5bc6000b8e0bb48abce0b932b382d5f76cf9"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+      "library_path": "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+      "sha256": "5f2f693f331a31b9ad0aa049f09442b2c1f45e0c06914c044b03f2ebe628c672"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/encode_convert/rtl/cbb_temp2bin.v",
+      "library_path": "rtl/github_cbb/encode_convert/rtl/cbb_temp2bin.v",
+      "sha256": "b8f4d9a7928a1f70ff7530550e759740f3fc93fc960d0322a5e17c2f662416d1"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/idpool/rtl/cbb_idpool.v",
+      "library_path": "rtl/github_cbb/idpool/rtl/cbb_idpool.v",
+      "sha256": "eee3fe21550ff52809b343352aa980d7bb6ed3fe466ece114bc8be78642ed4c6"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/mux/rtl/cbb_arbmux.v",
+      "library_path": "rtl/github_cbb/mux/rtl/cbb_arbmux.v",
+      "sha256": "59dfc61ab7b1f2200baf76d4e95de524ce8433054606ef075f7a9554492b4f38"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/mux/rtl/cbb_binmux.v",
+      "library_path": "rtl/github_cbb/mux/rtl/cbb_binmux.v",
+      "sha256": "285946b7de009953e9ee947af818d81f37429cc60ef219054b87c622c1887e45"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+      "library_path": "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+      "sha256": "335d44a3c872384f6433609363454828d2f8fb4abb46828d8bc6f61c191e2395"
+    },
+    {
+      "candidate_path": "rtl/github_cbb/rs/rtl/cbb_rs.v",
+      "library_path": "rtl/github_cbb/rs/rtl/cbb_rs.v",
+      "sha256": "e74aa289bd00bc8374783c76fd36ec4ccc533b7643fbf3dbd0910494a6f8fbd2"
+    },
+    {
+      "candidate_path": "rtl/legacy/clk_div2.v",
+      "library_path": "rtl/legacy/clk_div2.v",
+      "sha256": "15e598731f14426d1f24426dd15f7edf749f40a007659e2fac2876dfc1669af2"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/acc/acc.v",
+      "library_path": "rtl/tinycbb/acc/acc.v",
+      "sha256": "34b4500b614580f5c85c9b985390c4cfcf5caf71a4b0efd20465f083aef2e888"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/acc/p_acc.v",
+      "library_path": "rtl/tinycbb/acc/p_acc.v",
+      "sha256": "7bdb84384512c2b8fd02ed6a0f75fb58af0cb289c6abd0cca8ad65617ec83058"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arbiter/arb_rr.v",
+      "library_path": "rtl/tinycbb/arbiter/arb_rr.v",
+      "sha256": "dc254ff99101aaece79ebc2d54c93f3193c7f422485f1da96c13fb28ac8af172"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arbiter/arb_sp.v",
+      "library_path": "rtl/tinycbb/arbiter/arb_sp.v",
+      "sha256": "3a10b4f9d4945361135a27342c4b518dcbd8c49dbf29125b88205b3e8b35bc54"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arbiter/arb_wrr.v",
+      "library_path": "rtl/tinycbb/arbiter/arb_wrr.v",
+      "sha256": "38c829ab7802afb111d4b809180a6d1c8bf4cb8c2d23bdea33382a7d227d7974"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/add_all.v",
+      "library_path": "rtl/tinycbb/arith/add_all.v",
+      "sha256": "37e26c7376a9042f1a25c72c910ea81eeee6f7688d663abf55b13648b60315ca"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/add_pair.v",
+      "library_path": "rtl/tinycbb/arith/add_pair.v",
+      "sha256": "f059dce75541c8f47f6fb94ae4f154d06f0644401ba655d528b5dbef6d97c8f3"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/complex_mul.v",
+      "library_path": "rtl/tinycbb/arith/signed/complex_mul.v",
+      "sha256": "43fcdad48e6485b54834400c687e6a06efc74c32eb7e2260bcbc7644e49dbebe"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+      "library_path": "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+      "sha256": "66bb623f96712ea6f8bffafa069df3b47f1e094b81754568104f148cb88bbc23"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/s_ema.v",
+      "library_path": "rtl/tinycbb/arith/signed/s_ema.v",
+      "sha256": "8df0b5e8aa81d64fc04509873d305e5b8ee43f181ddaaae317c52e1c606dac9a"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+      "library_path": "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+      "sha256": "e31025c73c083fbec71af8574131e0e06005dadd2be3d0b1334a403fb3a79077"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/s_msum.v",
+      "library_path": "rtl/tinycbb/arith/signed/s_msum.v",
+      "sha256": "7f49c31d3c0293a9a45c1b00aa8da1dd69eb2878761cab965b9d362df90e2dcb"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/s_sat.v",
+      "library_path": "rtl/tinycbb/arith/signed/s_sat.v",
+      "sha256": "f3ff223031f2259602ae4afb563341da5f8c35cf31e8aaa4e53df9a505f17c7f"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/s_sat_tru.v",
+      "library_path": "rtl/tinycbb/arith/signed/s_sat_tru.v",
+      "sha256": "82e1786949ed662f001a5480589c1f87a89149eab5204f680a48c7548332d80c"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+      "library_path": "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+      "sha256": "0cded1cdfaa5bacf32fd24417e0f9003c1a9d3b2caebe6aef289e8d8a9f6f090"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/unsigned/u_ema.v",
+      "library_path": "rtl/tinycbb/arith/unsigned/u_ema.v",
+      "sha256": "d9e87cd499d65d5e5c1b92ba66aaa1acf6d9527d5d56bd248d96ba0c7500822b"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/unsigned/u_msum.v",
+      "library_path": "rtl/tinycbb/arith/unsigned/u_msum.v",
+      "sha256": "c3e463d343177704674bf7b5feb07fa188d017c234701058f52a8dc4b6de9861"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/unsigned/u_sat.v",
+      "library_path": "rtl/tinycbb/arith/unsigned/u_sat.v",
+      "sha256": "9023be9da8398ffa7e321f359e99eeef281653c48e5568b6244372b0360e9125"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+      "library_path": "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+      "sha256": "333ed15fe5c0cbf9ebb83cd1677052a8fd466f6241f92b1b7feffee37abc3bb1"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+      "library_path": "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+      "sha256": "9c1809a5e831ea76a6d0a0aa1e3a3bb84b93c10852052a70496a91f71a8319f1"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/async/sync_bus.v",
+      "library_path": "rtl/tinycbb/async/sync_bus.v",
+      "sha256": "dd5a3f20437913b7a213249976db527c64e9b6692ba41904aed6978469950f41"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/async/sync_dff.v",
+      "library_path": "rtl/tinycbb/async/sync_dff.v",
+      "sha256": "27dc765b9aa75c1e86f5f89c07328addc91c045b19fa662d80ac7b9b8075d9ef"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/async/sync_pls.v",
+      "library_path": "rtl/tinycbb/async/sync_pls.v",
+      "sha256": "1b6d8c97c4b838ec52280d95b7634396c127b1256d6a83cfebe9e9f957f82f88"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/async/sync_req.v",
+      "library_path": "rtl/tinycbb/async/sync_req.v",
+      "sha256": "1cd66d408cf9ec8ae8364e519641cc8e768467c8596af597e511efb6d4ef4436"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/cbb_define.v",
+      "library_path": "rtl/tinycbb/cbb_define.v",
+      "sha256": "0e142059bbd178c54df05457f9332962170beaa271eab8865d7c57b345ffcaf1"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/cic/cic_comb.v",
+      "library_path": "rtl/tinycbb/cic/cic_comb.v",
+      "sha256": "f11c55fc27350ddb54e71b42e6ab1120be7dee6fcb47e0c8ca6e3620f791ad17"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/cic/cic_comb_n.v",
+      "library_path": "rtl/tinycbb/cic/cic_comb_n.v",
+      "sha256": "71bb728e1b72493d2a1cb944c5c6d35c5f2e7c0794143a1b60f3eed375d15e38"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/cic/cic_intg.v",
+      "library_path": "rtl/tinycbb/cic/cic_intg.v",
+      "sha256": "73a340f2f8a4291f7934d39cb2abfe318a23b462022a9a563d9297c6b020d97c"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/cic/cic_intg_n.v",
+      "library_path": "rtl/tinycbb/cic/cic_intg_n.v",
+      "sha256": "83b5acc3439c08e7a2ce0b1bf9c00acb6f09d728d68b141f879edcab27bfbe1e"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/convert/bin2gray.v",
+      "library_path": "rtl/tinycbb/convert/bin2gray.v",
+      "sha256": "bb6cd7132113b4a81d1c413c4315683b4efc29ebd0620fe5414c843d4f92f29b"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/convert/bin2onehot.v",
+      "library_path": "rtl/tinycbb/convert/bin2onehot.v",
+      "sha256": "15eb729e182ad28f88b4d690de1ce2a51a281b5980ef3e4dd214914d17dbb84d"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/convert/gray2bin.v",
+      "library_path": "rtl/tinycbb/convert/gray2bin.v",
+      "sha256": "cde7a6dfdf2b564783071b434e0cc15c1d0b539c7cae8734d17fbc5a15b2696f"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/convert/onehot2bin.v",
+      "library_path": "rtl/tinycbb/convert/onehot2bin.v",
+      "sha256": "c35d7391c290a6d8e4cd5e6942ad7f35b80d6790f0d0cf1558a8903ba2c5f6e5"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/dfx/lpsg_prbs.v",
+      "library_path": "rtl/tinycbb/dfx/lpsg_prbs.v",
+      "sha256": "3cbbe435cd4d4d90bc4bc5838e9523a36f0a47f349425d303ff641f8d8e5c405"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/dly/dly_mem.v",
+      "library_path": "rtl/tinycbb/dly/dly_mem.v",
+      "sha256": "693bda5564b649b34bcdf5fc1f75e86560dce79c73ba8fa8584ea4df11eae17b"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sec_ded_dec.v",
+      "library_path": "rtl/tinycbb/ecc/sec_ded_dec.v",
+      "sha256": "3bd6cff10f89d268aeb6eae8952de64a1eda9e30815d0f34348bc40c5a31eb49"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sec_ded_enc.v",
+      "library_path": "rtl/tinycbb/ecc/sec_ded_enc.v",
+      "sha256": "28af5ff95eed9526ce5a0342cf2ab8d9a1e7efef329260afb7ec85f6aff34e66"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sec_ded_gep.v",
+      "library_path": "rtl/tinycbb/ecc/sec_ded_gep.v",
+      "sha256": "298982f3525e694da99fb0d73d30f4535fb01640a024aeb47a32f38c28207268"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sec_only_dec.v",
+      "library_path": "rtl/tinycbb/ecc/sec_only_dec.v",
+      "sha256": "8ae1a3bd66061543b1b0e83075941b09a8f630dc9f2bfdca30ab6e588639854f"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sec_only_enc.v",
+      "library_path": "rtl/tinycbb/ecc/sec_only_enc.v",
+      "sha256": "9ebba20bb0436b8642fc64b724052b92990859785f5b8e4d7c88170cdeb12d98"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sec_only_gep.v",
+      "library_path": "rtl/tinycbb/ecc/sec_only_gep.v",
+      "sha256": "adb8c43c8a484b20559f2e1dcf4aa9a5812eab60a998157643e45025a79fb025"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/ecc/sef_sp.v",
+      "library_path": "rtl/tinycbb/ecc/sef_sp.v",
+      "sha256": "9a366a209c85dd3b40871216af00b71127e3149709020a699782af9ae336258d"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fifo/afifo/afifo_ctrl.v",
+      "library_path": "rtl/tinycbb/fifo/afifo/afifo_ctrl.v",
+      "sha256": "948aff741b858df2163d905b9a0026fe10bdf08614520653458e1389d65a2f02"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fifo/afifo/tiny_afifo.v",
+      "library_path": "rtl/tinycbb/fifo/afifo/tiny_afifo.v",
+      "sha256": "42252f2c1e4dfa2c948184348cf89cbec0e9154e6b6fdf87c5d93393944472e9"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fifo/fifo_prefetch.v",
+      "library_path": "rtl/tinycbb/fifo/fifo_prefetch.v",
+      "sha256": "90b1f73e3d25e9f9caac202a8d81f3ac386bd3f3193cb1528337fb1d32928483"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+      "library_path": "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+      "sha256": "a8bdba6bafb1c20e0daad48bd4dee9fb793a5e3392810494f2cc5b6c8d10520f"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fifo/sfifo/tiny_sfifo.v",
+      "library_path": "rtl/tinycbb/fifo/sfifo/tiny_sfifo.v",
+      "sha256": "4d3fc64b2de020dc57ea9969bf90f050367d3ebb5ed8c8ca8879f35ce06b2230"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fir/fir_pp.v",
+      "library_path": "rtl/tinycbb/fir/fir_pp.v",
+      "sha256": "c365a6c316c7888da00fded8323c4e4a73db5d07605fe83fb7056f939b1e98e5"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fir/ssr_fdf.v",
+      "library_path": "rtl/tinycbb/fir/ssr_fdf.v",
+      "sha256": "18c041901395ab465f139ca514daf244b1641908514024c267d5584bb504c387"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fir/sum_of_prdct.v",
+      "library_path": "rtl/tinycbb/fir/sum_of_prdct.v",
+      "sha256": "f6d185af2658a56344f465aa211f31b2b237900523df25e897c7f3608b551dbd"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/fir/sym_coe_fir.v",
+      "library_path": "rtl/tinycbb/fir/sym_coe_fir.v",
+      "sha256": "9f5ce3bb37019ab0709ed31423d531fadee3d4acf7a052783ad45a313ee7e155"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/func/func_ecc.v",
+      "library_path": "rtl/tinycbb/func/func_ecc.v",
+      "sha256": "b8a585a3e8c86f11425ccacd67b5730a6899f010755664ab1ea9a5d2a03f516b"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/func/func_param.v",
+      "library_path": "rtl/tinycbb/func/func_param.v",
+      "sha256": "8ea987b8abf0812cc7d189e0a3a7cd2ecdc5d982ea7574b4a031f766f6d4d124"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/func/func_prbs.v",
+      "library_path": "rtl/tinycbb/func/func_prbs.v",
+      "sha256": "1149201f862a22cf383d1707f8be3a80937150a76dcd701e4fcaaf70640ebe43"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/gf2/crc_calc.v",
+      "library_path": "rtl/tinycbb/gf2/crc_calc.v",
+      "sha256": "fa96741b11dd6a4d5933f23f732964db20000efcbc887722d85b4ad118c6f185"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/i2c/i2c_mst.v",
+      "library_path": "rtl/tinycbb/i2c/i2c_mst.v",
+      "sha256": "32547bf5c87d5155c8073fc2e5b26f20c7a265db990ca8e3d2007e8156783c00"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/mux/n2o.v",
+      "library_path": "rtl/tinycbb/mux/n2o.v",
+      "sha256": "abc6d9a823bac0fcc38f88d0ccb709558d499f58c6a1c053af933279af2489a5"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/cos_sin_map.v",
+      "library_path": "rtl/tinycbb/nco/cos_sin_map.v",
+      "sha256": "a4c9f536b50f7d5b10348520cd9ce1559f9ef8897fffdec1ac73f1e86fd16e69"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/cos_sin_tab.v",
+      "library_path": "rtl/tinycbb/nco/cos_sin_tab.v",
+      "sha256": "b978b6f198cb711392aafcc9c92c885e7fe622a6996bb274d8859c4df77b85f3"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/cos_sin_wave.v",
+      "library_path": "rtl/tinycbb/nco/cos_sin_wave.v",
+      "sha256": "321ee5d01f17e619cf8b248631bddad0fbfb3381475f043422eebb43e77390af"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/cos_wave.v",
+      "library_path": "rtl/tinycbb/nco/cos_wave.v",
+      "sha256": "aaaadaac5e21ea70d2dbe99ee8b83d3f0077bcaf045aae15bd9ea1ad5eb57031"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/mixer.v",
+      "library_path": "rtl/tinycbb/nco/mixer.v",
+      "sha256": "0aa5f5e0def1630e9b3cd5cdfedb8e11ec6db9c75d0d6d843fd44008f17b76d5"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/nco.v",
+      "library_path": "rtl/tinycbb/nco/nco.v",
+      "sha256": "977adc52ecdfa35761abddaba7f828536de0f9f590d36c3e9954645a1143406c"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/nco/pi_nco.v",
+      "library_path": "rtl/tinycbb/nco/pi_nco.v",
+      "sha256": "bdb8da463f779a086a02bd3d6902acad6d8d1f9fee38b3c02b6898af22daf440",
+      "library_sha256": "37eb26967e07abc06aa33c1f6d1a78905b1904f9a1762dc63c75b23ef2a0e5a6",
+      "normalization": {
+        "reason": "Signed PI correction below zero must clamp unsigned requested frequency to zero, not wrap and saturate to its maximum. Preserve positive overflow saturation and one-cycle registered narrowing.",
+        "verification": "sc/pairs/pi_nco: corrected mathematical oracle rejects original RTL at vector 18; normalized RTL must pass the same vectors.",
+        "original_preserved": "candidate_path retains the exact upstream source and source sha256."
+      }
+    },
+    {
+      "candidate_path": "rtl/tinycbb/pid/pi_ctrl.v",
+      "library_path": "rtl/tinycbb/pid/pi_ctrl.v",
+      "sha256": "e9668e01099ab989659f3b077e8d462199c4a3417a8e74b716b115dce4148267"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/regs/bid_rw_reg.v",
+      "library_path": "rtl/tinycbb/regs/bid_rw_reg.v",
+      "sha256": "3d5424298ffee174b6f85f320b4e7f2eafa57b8ecb29ab1334c51a4363d9dde2"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/spi/spi_rw_reg.v",
+      "library_path": "rtl/tinycbb/spi/spi_rw_reg.v",
+      "sha256": "1109b84c1e57bc64287a152cbcb40f9a26ada57669a2f960af3f1a38ef425394"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/vendor/meta_dff_wrap.v",
+      "library_path": "rtl/tinycbb/vendor/meta_dff_wrap.v",
+      "sha256": "84577188be673c6bf4df0dade8ee24f82e9d6065ed119027a78d5b0119139590"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+      "library_path": "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+      "sha256": "7b472cde35779e28cf33b6cd160dffef5378325c50801e7d16dc981d671bd19e"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/vendor/pipe_wrap.v",
+      "library_path": "rtl/tinycbb/vendor/pipe_wrap.v",
+      "sha256": "d93f361f3700f2be401caf82d497784a52bc47efcb273f585ce8149d16cedecb"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/vendor/spram_wrap.v",
+      "library_path": "rtl/tinycbb/vendor/spram_wrap.v",
+      "sha256": "f3f4744c036c16e5dcd58c602789d59d0d8543fd89a3b347f8cecbea3246001a"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/vendor/tiny_mem.v",
+      "library_path": "rtl/tinycbb/vendor/tiny_mem.v",
+      "sha256": "c6f247e2d888e3e0ec76f40aa4332352eef0ff9bd44b31568a59987e3ca5aae3"
+    },
+    {
+      "candidate_path": "rtl/tinycbb/vendor/tpram_wrap.v",
+      "library_path": "rtl/tinycbb/vendor/tpram_wrap.v",
+      "sha256": "faf9618f51728c64c6bb7f47b19336e097e505e7f5388f88d5fec09936601919"
+    },
+    {
+      "candidate_path": "tests/support/sim_glb.sv",
+      "library_path": "verify/cbb/tests/support/sim_glb.sv",
+      "sha256": "c5e7916ab0bfbb605891de0f4e605bb8267abfb6415735814da61335fb13b818"
+    },
+    {
+      "candidate_path": "tests/tb_common_address_hazard_tracker.sv",
+      "library_path": "verify/cbb/tests/tb_common_address_hazard_tracker.sv",
+      "sha256": "b2337806da4e51f493ade9edf869e384060baaa3a1ebf208481ea1cfbf888f74"
+    },
+    {
+      "candidate_path": "tests/tb_common_calendar_scheduler.sv",
+      "library_path": "verify/cbb/tests/tb_common_calendar_scheduler.sv",
+      "sha256": "43c12d772aa3ea652fc291468051d68974f682c5d86446f479522bb16e708601"
+    },
+    {
+      "candidate_path": "tests/tb_common_checkpoint_fifo.sv",
+      "library_path": "verify/cbb/tests/tb_common_checkpoint_fifo.sv",
+      "sha256": "66306c2efb8208d846dacf17e2392d26383436de2cd223d3fef3e65b33bc0d59"
+    },
+    {
+      "candidate_path": "tests/tb_common_clock_enable_divider.sv",
+      "library_path": "verify/cbb/tests/tb_common_clock_enable_divider.sv",
+      "sha256": "76c66869a096305fafd479758c3e7d92970884e71ebfc6d6af414267cf91e5b8"
+    },
+    {
+      "candidate_path": "tests/tb_common_clock_frequency_monitor.sv",
+      "library_path": "verify/cbb/tests/tb_common_clock_frequency_monitor.sv",
+      "sha256": "cd782ac76f52b3ee38c9356c26bd0f9086dea800d4c6e8a7ba43fa73c46330ab"
+    },
+    {
+      "candidate_path": "tests/tb_common_credit_pool.sv",
+      "library_path": "verify/cbb/tests/tb_common_credit_pool.sv",
+      "sha256": "17b1f6f10abf1db2dd96d900497d470905e13ad3e73dc530c3319a988a1d0af4"
+    },
+    {
+      "candidate_path": "tests/tb_common_dual_enqueue_fifo.sv",
+      "library_path": "verify/cbb/tests/tb_common_dual_enqueue_fifo.sv",
+      "sha256": "8eb3eed7b718aeb465e3f024330364809388807e8b7453a75f83427bf679ce73"
+    },
+    {
+      "candidate_path": "tests/tb_common_first_error_capture.sv",
+      "library_path": "verify/cbb/tests/tb_common_first_error_capture.sv",
+      "sha256": "85aaf122176924a29fc660d6d3e6ca2514909f8543f9b5ed81f86debe4f270d1"
+    },
+    {
+      "candidate_path": "tests/tb_common_glitchless_clock_mux.sv",
+      "library_path": "verify/cbb/tests/tb_common_glitchless_clock_mux.sv",
+      "sha256": "d5ef5dfb297177287872a14e5e7bd8e08a442e0d6ada4f690480be24f1148ecc"
+    },
+    {
+      "candidate_path": "tests/tb_common_group_parity.sv",
+      "library_path": "verify/cbb/tests/tb_common_group_parity.sv",
+      "sha256": "fc4444ba6761dbdfb659cc914d2ead7ac1c0beae2632b4d4eb0855355597e6b2"
+    },
+    {
+      "candidate_path": "tests/tb_common_hysteresis_monitor.sv",
+      "library_path": "verify/cbb/tests/tb_common_hysteresis_monitor.sv",
+      "sha256": "f0871c1db5c8deac6e7a0c391efea6fafcaf9ee9c86ecbaf5df8fc34acca74de"
+    },
+    {
+      "candidate_path": "tests/tb_common_linked_queue.sv",
+      "library_path": "verify/cbb/tests/tb_common_linked_queue.sv",
+      "sha256": "55b016faccf30f33b9a3fed341027d1f7ad89b2ebca49af2e4d94b7dc1dc500b"
+    },
+    {
+      "candidate_path": "tests/tb_common_memory_initializer.sv",
+      "library_path": "verify/cbb/tests/tb_common_memory_initializer.sv",
+      "sha256": "ecc551d76f56a0c523aaf0b6a4302cf84dd3dea8fc4caa4b9af435cbdd7651ad"
+    },
+    {
+      "candidate_path": "tests/tb_common_one_shot_fault_injector.sv",
+      "library_path": "verify/cbb/tests/tb_common_one_shot_fault_injector.sv",
+      "sha256": "9148e079dfe3b3294776ce06619929fd772c5c7e5f70a11c24507352959782b3"
+    },
+    {
+      "candidate_path": "tests/tb_common_packet_boundary_normalizer.sv",
+      "library_path": "verify/cbb/tests/tb_common_packet_boundary_normalizer.sv",
+      "sha256": "51f1e4a6c818bb3aa746363d5ff069d48341b3e0fbf00341e69ef3b736e44206"
+    },
+    {
+      "candidate_path": "tests/tb_common_packet_monitor.sv",
+      "library_path": "verify/cbb/tests/tb_common_packet_monitor.sv",
+      "sha256": "a28f4a81292ed72dc3814178e6d4fc4a9674d6ebbb26b7d11568814cce6c4316"
+    },
+    {
+      "candidate_path": "tests/tb_common_priority_event_reporter.sv",
+      "library_path": "verify/cbb/tests/tb_common_priority_event_reporter.sv",
+      "sha256": "17f4a17a7ceda8097c8b0a218b9b154f50701af676fcecbed4716d4f39f753e1"
+    },
+    {
+      "candidate_path": "tests/tb_common_queue_depth_bank.sv",
+      "library_path": "verify/cbb/tests/tb_common_queue_depth_bank.sv",
+      "sha256": "4427a9851e6f9592f7a4aefe118520895e335be69087a5ea7725cb91a26fd6bd"
+    },
+    {
+      "candidate_path": "tests/tb_common_register_bus.sv",
+      "library_path": "verify/cbb/tests/tb_common_register_bus.sv",
+      "sha256": "774107980d02e4241a6c56b829f5f6e371d1af4d2e4cffaf33474a88964a2515"
+    },
+    {
+      "candidate_path": "tests/tb_common_reset_release_sequencer.sv",
+      "library_path": "verify/cbb/tests/tb_common_reset_release_sequencer.sv",
+      "sha256": "25ac82e158dc598f7cf8385f4cb5566c1dfbb8d064724dc5295f5374a1b97b68"
+    },
+    {
+      "candidate_path": "tests/tb_common_rv_register.sv",
+      "library_path": "verify/cbb/tests/tb_common_rv_register.sv",
+      "sha256": "5d6dde01f489da1de73cec1fd7f23f7f97d51cfc6e9fdcdca1d95aff352536db"
+    },
+    {
+      "candidate_path": "tests/tb_common_saturating_counter.sv",
+      "library_path": "verify/cbb/tests/tb_common_saturating_counter.sv",
+      "sha256": "e4508304824b6cafcec7a3644fce3727e1bfae917c0ae2a00e459070a2668d0e"
+    },
+    {
+      "candidate_path": "tests/tb_common_sdp_ram.sv",
+      "library_path": "verify/cbb/tests/tb_common_sdp_ram.sv",
+      "sha256": "9a681162764b52216541da1c751a2c3d6407eafe8fac51a277255f10735d4b73"
+    },
+    {
+      "candidate_path": "tests/tb_common_sticky_event_bank.sv",
+      "library_path": "verify/cbb/tests/tb_common_sticky_event_bank.sv",
+      "sha256": "c674518a86a8e62411540569f1fb8ccf266b80eae399b8ce9ef71adb1df64191"
+    },
+    {
+      "candidate_path": "tests/tb_common_stream_fork_join.sv",
+      "library_path": "verify/cbb/tests/tb_common_stream_fork_join.sv",
+      "sha256": "1c4f4bcb0b457b4896287471764d910227c62db24b2ae338cb1ec1ca537fd1c0"
+    },
+    {
+      "candidate_path": "tests/tb_common_stream_width_adapter.sv",
+      "library_path": "verify/cbb/tests/tb_common_stream_width_adapter.sv",
+      "sha256": "a28671562ef2351e76b4db268fb4c3d3e845abb9031259a32e70cb14f849dc60"
+    },
+    {
+      "candidate_path": "tests/tb_common_sync_fifo.sv",
+      "library_path": "verify/cbb/tests/tb_common_sync_fifo.sv",
+      "sha256": "2ff861880929dbd2fb2304d03bfa3c1946da412ee418459bc45ccc82b5ebfea1"
+    },
+    {
+      "candidate_path": "tests/tb_common_token_bucket.sv",
+      "library_path": "verify/cbb/tests/tb_common_token_bucket.sv",
+      "sha256": "2db16c52f8adbd8cb9d5a1edb377e36fa8537e0ccd78e7fb372d84e027a34136"
+    },
+    {
+      "candidate_path": "tests/tb_common_trigger_capture_buffer.sv",
+      "library_path": "verify/cbb/tests/tb_common_trigger_capture_buffer.sv",
+      "sha256": "98383adf35951d54f66e5761d4c3cdba59cc064d0204a1eb42fc413e75c3c7aa"
+    },
+    {
+      "candidate_path": "tests/tb_common_watchdog.sv",
+      "library_path": "verify/cbb/tests/tb_common_watchdog.sv",
+      "sha256": "463a694898df4049161b038e81fd8193fd5e68ed4754950c5aab911d1976cf66"
+    },
+    {
+      "candidate_path": "tests/tb_github_cbb_arbiters.sv",
+      "library_path": "verify/cbb/tests/tb_github_cbb_arbiters.sv",
+      "sha256": "6bb47d72b2194965fef4a8d231c9e5501ae4359c743bb87e52c842bbb28e61ca"
+    },
+    {
+      "candidate_path": "tests/tb_github_cbb_cdc.sv",
+      "library_path": "verify/cbb/tests/tb_github_cbb_cdc.sv",
+      "sha256": "3f8c44604f1a9604169d058efa910b75da4baac92a15aa9982c2bf664c83180d"
+    },
+    {
+      "candidate_path": "tests/tb_github_cbb_encoding.sv",
+      "library_path": "verify/cbb/tests/tb_github_cbb_encoding.sv",
+      "sha256": "3d8fb113666c7eb27d27672a198edf6c2e7cf69e2d80dc0f8ddb8d1483547238"
+    },
+    {
+      "candidate_path": "tests/tb_github_cbb_idpool.sv",
+      "library_path": "verify/cbb/tests/tb_github_cbb_idpool.sv",
+      "sha256": "55373c75a364f3ecb9b4a52a62a3dceae5379b53052c0f7e6f6e309f286e1335"
+    },
+    {
+      "candidate_path": "tests/tb_github_cbb_mux.sv",
+      "library_path": "verify/cbb/tests/tb_github_cbb_mux.sv",
+      "sha256": "1df57982337e52b82a3852eb44b8dd36f589a09fde49b5a09fbb3fd7ec08877e"
+    },
+    {
+      "candidate_path": "tests/tb_github_cbb_rs.sv",
+      "library_path": "verify/cbb/tests/tb_github_cbb_rs.sv",
+      "sha256": "6b638c6b8789d22f2dd87a1f6fb5df2c5cd88f802cc0d928033d304f0ff622ec"
+    },
+    {
+      "candidate_path": "tests/tb_legacy_clk_div2.sv",
+      "library_path": "verify/cbb/tests/tb_legacy_clk_div2.sv",
+      "sha256": "8d61ab599b419d0c6e09e1de8055cabf5a04e24bff124aa72c4dd36118611133"
+    },
+    {
+      "candidate_path": "tests/tb_tinycbb_arbiters.sv",
+      "library_path": "verify/cbb/tests/tb_tinycbb_arbiters.sv",
+      "sha256": "8b2a5daf11555983c23e5cd083a8cad0cda6a28a471187869c9a426b1f6a71f2"
+    },
+    {
+      "candidate_path": "tests/tb_tinycbb_converters.sv",
+      "library_path": "verify/cbb/tests/tb_tinycbb_converters.sv",
+      "sha256": "ddec360b6cc0ef863f7a69448d236a46b091a5bab8623c3bfdd0bb81d9ce9301"
+    },
+    {
+      "candidate_path": "tests/tb_tinycbb_crc.sv",
+      "library_path": "verify/cbb/tests/tb_tinycbb_crc.sv",
+      "sha256": "f4af4e5daa29096be864abe48d4bc15bbdd8d9ac1c418a029382c3bf5f808105"
+    },
+    {
+      "candidate_path": "tests/tb_tinycbb_saturation.sv",
+      "library_path": "verify/cbb/tests/tb_tinycbb_saturation.sv",
+      "sha256": "0f52697b31e62a1d7830c3298c0f92368973fef26c15337280237842d8520c83"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_add_all.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_add_all.sv",
+      "sha256": "758f8159148fd95ef63b741f40f579e3457b506ae3abc55fc8df7abcd6035f7e"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_arb_wrr.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_arb_wrr.sv",
+      "sha256": "05f5afc99c6afb8a9a8ed5a7c5ac71a37981eab885f5d84e9874ac23c0c2ce12"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_arith.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_arith.sv",
+      "sha256": "1c4471c8163f03e16a0980c92967e12405774763eb69a026357dc023781fdbdf"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_fifo_prefetch_stuff.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_fifo_prefetch_stuff.sv",
+      "sha256": "ae33ecdad65097956c055f1caac60b02838c017d6d24773bdea41f2ed24ca232"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_i2c.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_i2c.sv",
+      "sha256": "ca2814d430ec07d533ca41205ed7365f8e8afc35e5cccaa4458b49944a1c125e"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_pi_nco.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+      "sha256": "5890ada388c25cbe70414b2451f3c626dd229451679e7800194db4a2abef27b9"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sec_ded.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sec_ded.sv",
+      "sha256": "a23cfcce73d176d4c29e5757650e24c6406db6ea9038882cd038835e92095c3a"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sec_only.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sec_only.sv",
+      "sha256": "50e34bc67fffc3b1e820667bf77012d3447829f28e3392e5a4f1a6d0bfd7c957"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sef_sp.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sef_sp.sv",
+      "sha256": "90c8aed4538d5575314992428cbf32ae225942f41b69a77262a69dc74a12d24f"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sfifo.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sfifo.sv",
+      "sha256": "16052dc856fdb4711c3eba0e5b326095290e3d5b18e7175deda9b1d5177a606d"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_single_tone.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_single_tone.sv",
+      "sha256": "163a0764feddda8ec949f18809060e1e23b142b127a7b32c9d5aa4cfdb2dc723"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_spi.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_spi.sv",
+      "sha256": "519f48c4fe071ca35fe72fe59294c261b355a6148af29e3231f939140f98ceaa"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_ssr_fdf.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_ssr_fdf.sv",
+      "sha256": "7749fd31a8dfe142b1a9e3bc422d5ba3b741213f8a0a5b89ea2d162689c5b10f"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sym_coe_fir.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sym_coe_fir.sv",
+      "sha256": "ddb49ecd944d44fce7cfa17f0471f96ec16f0fceb48ba1ca23c9335c3abb57ea"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sync_bus.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sync_bus.sv",
+      "sha256": "8dbc152de8a127a92c4ed58a8558df88e0f5cdcc5f9d460c32b7105a1f1876a4"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sync_pls.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sync_pls.sv",
+      "sha256": "dff2cc53f29559c47e9e3f08606c588a0af2270c664cb1d90878ef0467a38b31"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_sync_req.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_sync_req.sv",
+      "sha256": "df5dbd93ea63bdfb902a78fa7a1ef42f042c09898c0565a0eca288611a9868ec"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_tiny_afifo_1.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_tiny_afifo_1.sv",
+      "sha256": "03b2369ef9add8468e49bb379b3bb5721a096f16de4eb351e310e05c4284649d"
+    },
+    {
+      "candidate_path": "tests/upstream/tinycbb/tc_tiny_sfifo_1.sv",
+      "library_path": "verify/cbb/tests/upstream/tinycbb/tc_tiny_sfifo_1.sv",
+      "sha256": "9ba8171af66aedce7cceeb95963589a67f6113fadef5f8a010a6bec19f3f2ed4"
+    },
+    {
+      "candidate_path": "third_party/tinycbb/LICENSE",
+      "library_path": "verify/cbb/third_party/tinycbb/LICENSE",
+      "sha256": "b063204ff2d61398dcff21c085f7c66792bf09f2587c1018bac084e32370f9db"
+    }
+  ]
+}

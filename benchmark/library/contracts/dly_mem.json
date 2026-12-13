@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "dly_mem",
+  "modules": [
+    "dly_mem"
+  ],
+  "purpose": "Multiply, sum, EMA, delay, and truncation primitives",
+  "rtl": "rtl/tinycbb/dly/dly_mem.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module dly_mem #(\nparameter           DW                      = 24,\nparameter           DEPTH                   = 128,\nparameter           MEM_STYLE               = \"TINY_MEM\",   // \"TPRAM\"\nparameter           EARLY_DATA              = \"XXXX\",       // \"ZERO\"\nparameter           ECC_MODE                = \"NONE\",       // no ECC\n//parameter           ECC_MODE                = \"SEC_ONLY\",   // Single Error Correction only, not support Double Error Detection\n//parameter           ECC_MODE                = \"SEC_DED\",    // Single Error-bit Correction and Double Error-bit Detecttion\n\n// the following parameters are calculated automatically\nparameter           MEM_RL                  = ((MEM_STYLE==\"TINY_MEM\") ? 1 : 2),\nparameter           DLY_BW                  = $clog2(DEPTH)\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput               [DW-1:0]                id,     // data before delay\noutput              [DW-1:0]                od,     // actual delay is (cfg_dly+2)*cke + (mem_rd_latency-1)\n\ninput               [DLY_BW-1:0]            cfg_dly // 0<=cfg_dly<=DEPTH-2\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_arith.sv",
+    "scope": "upstream randomized arithmetic regression",
+    "component": "tinycbb_arithmetic_pipeline"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/dly_mem",
+    "parameters": {
+      "DW": 8,
+      "DEPTH": 8,
+      "MEM_STYLE": "TINY_MEM",
+      "EARLY_DATA": "ZERO",
+      "ECC_MODE": "NONE"
+    },
+    "scope": "DW8 DEPTH8 TINY_MEM ECC_NONE cfg_dly1 fixed; output transaction delay 3 enabled edges, startup zeros, stalls, reset. Other delay values/backends not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::dly_mem::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "enabled_edges": 3
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.id(x[7:0]),.cfg_dly(3'd1),.od(y)"
+  }
+}

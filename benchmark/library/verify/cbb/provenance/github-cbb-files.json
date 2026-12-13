@@ -1,0 +1,143 @@
+{
+  "admission_policy": "user_authorized_online_source_without_license",
+  "commit": "6eea8a04120e34fab8da7336652fe745f9314a09",
+  "files": [
+    {
+      "local_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+      "local_sha256": "f6bd40275736e9865615817e5bdf47fef1aec84350eee3722b7695f76a1cd19a",
+      "source_path": "arbiter/rtl/cbb_arb_lru.v",
+      "source_sha256": "f6bd40275736e9865615817e5bdf47fef1aec84350eee3722b7695f76a1cd19a",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+      "local_sha256": "7d57dcff8eb4aa1b0913f4d25e269658905f452e880b2debfe111224064d6c5b",
+      "source_path": "arbiter/rtl/cbb_arb_qrr.v",
+      "source_sha256": "7d57dcff8eb4aa1b0913f4d25e269658905f452e880b2debfe111224064d6c5b",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+      "local_sha256": "66a07ba0636d5c599b1372af4106f560f160e7352053e10469fb4e47c1fb6d26",
+      "source_path": "arbiter/rtl/cbb_arb_rr.v",
+      "source_sha256": "66a07ba0636d5c599b1372af4106f560f160e7352053e10469fb4e47c1fb6d26",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+      "local_sha256": "6e2d75c5b89352537e5d307acacc2c1b42117bf09edab60fb09454ea9a8fbfde",
+      "source_path": "arbiter/rtl/cbb_arb_sp.v",
+      "source_sha256": "6e2d75c5b89352537e5d307acacc2c1b42117bf09edab60fb09454ea9a8fbfde",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v",
+      "local_sha256": "15e5138eed9648af20dcf5a2cb5807cddac0ae69fef5b5843a6e9fadc3b381a5",
+      "source_path": "arbiter/rtl/cbb_arb_wrap.v",
+      "source_sha256": "15e5138eed9648af20dcf5a2cb5807cddac0ae69fef5b5843a6e9fadc3b381a5",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v",
+      "local_sha256": "c379badcde45caeb4e5740080d31bce71fcf9d7e8f79a6aa093eefcb29dd8615",
+      "source_path": "cdc/rtl/cbb_cdc_dmux.v",
+      "source_sha256": "c379badcde45caeb4e5740080d31bce71fcf9d7e8f79a6aa093eefcb29dd8615",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+      "local_sha256": "d5115117d0b74983f6a508afe28f8d919ecaabe9753ed86f7635652c269bc256",
+      "source_path": "cdc/rtl/cbb_cdc_dsync.v",
+      "source_sha256": "d5115117d0b74983f6a508afe28f8d919ecaabe9753ed86f7635652c269bc256",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+      "local_sha256": "d7dd98543de83bb028e91e5ca1bbba718baf36e318a461ef6a57c35157b0b0c3",
+      "source_path": "cdc/rtl/cbb_cdc_pulse.v",
+      "source_sha256": "7824a6ab0d844a8188836e131423c89368447fd16f747276b0f0f81c3eebbc67",
+      "transformations": [
+        "use_destination_reset_in_destination_domain"
+      ]
+    },
+    {
+      "local_path": "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+      "local_sha256": "63bc0f3de288063084291a0d1cbf30e4d14e516e3b551e252da02b4f862b596b",
+      "source_path": "encode_convert/rtl/cbb_bin2ohot.v",
+      "source_sha256": "63bc0f3de288063084291a0d1cbf30e4d14e516e3b551e252da02b4f862b596b",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/encode_convert/rtl/cbb_bin2temp.v",
+      "local_sha256": "dae7e9064e6e9069347203fd23ecc8c3edfe91be4a27ff36a1002707245f6028",
+      "source_path": "encode_convert/rtl/cbb_bin2temp.v",
+      "source_sha256": "dae7e9064e6e9069347203fd23ecc8c3edfe91be4a27ff36a1002707245f6028",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/encode_convert/rtl/cbb_gray2bin.v",
+      "local_sha256": "4ae2929e7bfa1ce8c9af45e40dab5bc6000b8e0bb48abce0b932b382d5f76cf9",
+      "source_path": "encode_convert/rtl/cbb_gray2bin.v",
+      "source_sha256": "4ae2929e7bfa1ce8c9af45e40dab5bc6000b8e0bb48abce0b932b382d5f76cf9",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+      "local_sha256": "5f2f693f331a31b9ad0aa049f09442b2c1f45e0c06914c044b03f2ebe628c672",
+      "source_path": "encode_convert/rtl/cbb_ohot2bin.v",
+      "source_sha256": "5f2f693f331a31b9ad0aa049f09442b2c1f45e0c06914c044b03f2ebe628c672",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/encode_convert/rtl/cbb_temp2bin.v",
+      "local_sha256": "b8f4d9a7928a1f70ff7530550e759740f3fc93fc960d0322a5e17c2f662416d1",
+      "source_path": "encode_convert/rtl/cbb_temp2bin.v",
+      "source_sha256": "b8f4d9a7928a1f70ff7530550e759740f3fc93fc960d0322a5e17c2f662416d1",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/idpool/rtl/cbb_idpool.v",
+      "local_sha256": "eee3fe21550ff52809b343352aa980d7bb6ed3fe466ece114bc8be78642ed4c6",
+      "source_path": "idpool/rtl/cbb_idpool.v",
+      "source_sha256": "eee3fe21550ff52809b343352aa980d7bb6ed3fe466ece114bc8be78642ed4c6",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/mux/rtl/cbb_arbmux.v",
+      "local_sha256": "59dfc61ab7b1f2200baf76d4e95de524ce8433054606ef075f7a9554492b4f38",
+      "source_path": "mux/rtl/cbb_arbmux.v",
+      "source_sha256": "2b373dc01a136f29bd5ad25acc2a4f6d80b4ceb77872a572e085a37018f60b32",
+      "transformations": [
+        "remove_unknown_arbiter_parameter"
+      ]
+    },
+    {
+      "local_path": "rtl/github_cbb/mux/rtl/cbb_binmux.v",
+      "local_sha256": "285946b7de009953e9ee947af818d81f37429cc60ef219054b87c622c1887e45",
+      "source_path": "mux/rtl/cbb_binmux.v",
+      "source_sha256": "197ccf305c70cdacb2f091f847dbd8e5ac8ed67b8390c7db7de8fc395ab46645",
+      "transformations": [
+        "make_non_power_of_two_onehot_width_explicit",
+        "fix_missing_bin2ohot_module_name",
+        "connect_full_width_onehot_result"
+      ]
+    },
+    {
+      "local_path": "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+      "local_sha256": "335d44a3c872384f6433609363454828d2f8fb4abb46828d8bc6f61c191e2395",
+      "source_path": "mux/rtl/cbb_busmux.v",
+      "source_sha256": "335d44a3c872384f6433609363454828d2f8fb4abb46828d8bc6f61c191e2395",
+      "transformations": []
+    },
+    {
+      "local_path": "rtl/github_cbb/rs/rtl/cbb_rs.v",
+      "local_sha256": "e74aa289bd00bc8374783c76fd36ec4ccc533b7643fbf3dbd0910494a6f8fbd2",
+      "source_path": "rs/rtl/cbb_rs.v",
+      "source_sha256": "e74aa289bd00bc8374783c76fd36ec4ccc533b7643fbf3dbd0910494a6f8fbd2",
+      "transformations": []
+    }
+  ],
+  "license": null,
+  "schema": "third_party_import/v1",
+  "source": "https://github.com/liuguanjie11/cbb"
+}

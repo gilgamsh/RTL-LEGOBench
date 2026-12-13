@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "S1",
+  "rtl": [
+    "rtl/S1.sv"
+  ],
+  "contract": null,
+  "params": {
+    "IN_WIDTH": 6,
+    "OUT_WIDTH": 4
+  },
+  "latency": {
+    "in->out": 0,
+    "note": "purely combinational"
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract names S1..S8; they are purely combinational 6-bit to 4-bit lookup tables (64 fully enumerated entries, default 0). M_P is modelled combinationally, so it has no clock port."
+  ]
+}

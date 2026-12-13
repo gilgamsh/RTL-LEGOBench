@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "binary_search_tree_algorithms_0014",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/bst_operations.sv",
+  "snapshot_hash": "49f3ae43df218a05f9eba91af8f288e3efed79714bb3cfc0a1db2febd864d6c1"
+}

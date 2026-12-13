@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "adder_tree",
+  "rtl": [
+    "rtl/adder_tree.sv"
+  ],
+  "contract": "contracts/poly_decimator_0001.json",
+  "params": {
+    "NUM_INPUTS": 8,
+    "DATA_WIDTH": 32,
+    "GROWTH": "$clog2(NUM_INPUTS)",
+    "OUTPUT_WIDTH": "DATA_WIDTH + GROWTH",
+    "LATENCY": "GROWTH + 1"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified"
+}

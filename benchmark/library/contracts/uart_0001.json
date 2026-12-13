@@ -1,0 +1,1 @@
+{"modules":["areset_sync","baud_gen","cdc_sync","uart_rx","uart_tx"],"interface":"uart_top","frozen":true}

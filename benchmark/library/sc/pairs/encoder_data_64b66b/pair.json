@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "encoder_data_64b66b",
+  "rtl": [
+    "rtl/encoder_data_64b66b.sv"
+  ],
+  "contract": "contracts/64b66b_codec.json",
+  "params": {
+    "DATA_WIDTH": 64,
+    "CONTROL_WIDTH": 8,
+    "SYNC_WIDTH": 2
+  },
+  "latency": {
+    "encoder_data_out": 1
+  },
+  "status": "verified",
+  "notes": "Synchronous active-high reset. The data path is registered: sync_word becomes 2'b01 for an all-zero control word (data) and 2'b10 otherwise (control), and encoded_data carries the input only in the data case. The contract's data_sync_header=01 / control_sync_header=10 match the RTL.",
+  "contract_deviations": [
+    "The RTL never emits sync 2'b00 after reset: the first cycle after reset already selects 01 or 10 from the control word."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "bin2ohot",
+  "modules": [
+    "bin2ohot"
+  ],
+  "purpose": "Binary, Gray, one-hot, and thermometer conversions",
+  "rtl": "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_bin2temp.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_gray2bin.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_ohot2bin.v",
+    "rtl/github_cbb/encode_convert/rtl/cbb_temp2bin.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module bin2ohot #(\n    parameter BIN_W = 4\n)(\n     input wire [BIN_W   -1:0] bin\n   ,output wire [2**BIN_W-1:0] ohot\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_encoding.sv",
+    "scope": "exhaustive four-bit conversion and roundtrip checks",
+    "component": "github_cbb_encoding"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/bin2ohot",
+    "architecture": "bin2ohot_arch.h",
+    "cycle_accurate": "bin2ohot_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "BIN_W": 4
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "exhaustive 4-bit binary inputs"
+  },
+  "behavior": {
+    "summary": "exhaustive 4-bit binary inputs",
+    "clocking": {
+      "combinational": 0
+    },
+    "reset": "No reset for combinational logic.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

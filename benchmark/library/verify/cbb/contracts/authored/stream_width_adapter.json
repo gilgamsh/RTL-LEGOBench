@@ -1,0 +1,14 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_stream_packer", "common_stream_unpacker"],
+  "purpose": "Convert a ready-valid stream between narrow items and fixed multi-item words.",
+  "behavior": [
+    "The packer places the first accepted item in the least-significant lane.",
+    "A full word or an accepted item marked last emits one output word.",
+    "Output keep marks populated lanes and output last preserves the packet boundary.",
+    "The unpacker emits populated lanes from least to most significant and asserts last on the final packet lane.",
+    "Both modules hold valid output data stable while backpressured."
+  ],
+  "assumptions": ["Input keep is a nonzero contiguous mask starting at lane zero."],
+  "verification": ["partial and full words", "packet boundaries", "backpressure", "roundtrip ordering"]
+}

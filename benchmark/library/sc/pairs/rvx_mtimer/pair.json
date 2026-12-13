@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_mtimer",
+  "rtl_module": "rvx_mtimer",
+  "rtl": [
+    "rtl/rvx_mtimer.sv"
+  ],
+  "contract": null,
+  "params": {},
+  "latency": {
+    "request->response": 1
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract names the RVX peripheral family; the RTL is the contract.",
+    "mtime only advances while CR.en is set; the low/high halves of mtime and mtimecmp are written independently by word-sized aligned writes.",
+    "Writing mtime[31:0] also captures mtime+1 in the high half (and vice versa), so the increment is not lost across the write.",
+    "irq is a registered comparison of mtime against mtimecmp and holds its value on any cycle that updates mtime or mtimecmp.",
+    "mtimecmp resets to all ones, so irq starts deasserted."
+  ]
+}

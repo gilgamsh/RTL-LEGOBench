@@ -1,0 +1,57 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "afifo_ctrl",
+  "modules": [
+    "afifo_ctrl"
+  ],
+  "purpose": "Dual-clock asynchronous FIFO",
+  "rtl": "rtl/tinycbb/fifo/afifo/afifo_ctrl.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/async/sync_dff.v",
+    "rtl/tinycbb/convert/bin2gray.v",
+    "rtl/tinycbb/convert/gray2bin.v",
+    "rtl/tinycbb/fifo/afifo/afifo_ctrl.v",
+    "rtl/tinycbb/fifo/afifo/tiny_afifo.v",
+    "rtl/tinycbb/fifo/fifo_prefetch.v",
+    "rtl/tinycbb/vendor/meta_dff_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module afifo_ctrl #(\nparameter           DEPTH                   = 32,       // must DEPTH=2*n (n>=1)\nparameter           SYNC_NUM_W2R            = 3,        // normally DEPTH>=(SYNC_NUM*2+4) is required for full speed scene\nparameter           SYNC_NUM_R2W            = 3,\nparameter           GRAY_ADDR_LPL           = 0,        // if RAPL=WAPL=0, let GRAY_ADDR_LPL=0, else 1\n\n// the following parameters are calculated automatically\nparameter           ADDR_BW                 = $clog2(DEPTH),    // address range [0:DEPTH-1]\nparameter           CNT_BW                  = $clog2(DEPTH + 1) // counter range [0:DEPTH]\n) ( \ninput                                       rst_wr_n,\ninput                                       clk_wr,\n\ninput                                       fifo_wen,\noutput                                      fifo_full,\noutput                                      fifo_afull,         // afull==0 means free entry in FIFO is at least 'DEPTH-afull_th'\noutput              [CNT_BW-1:0]            fifo_wcnt,          // wcnt is not include synchronization pipeline number\n\n// RAPL:    read address pipeline means pipeline steps from mem_raddr to SRAM, 0 means no DFF between them\n// WAPL:    write address pipeline means pipeline steps from mem_waddr to SRAM, 0 means no DFF between them\n// it's required that RAPL must equals to WAPL at any case.\n// case 1: RAPL=WAPL=0, normal operation is ok;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_tiny_afifo_1.sv",
+    "scope": "upstream dual-clock randomized FIFO regression",
+    "component": "tinycbb_async_fifo"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/afifo_ctrl",
+    "architecture": "afifo_ctrl_arch.h",
+    "cycle_accurate": "afifo_ctrl_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "DEPTH": 4,
+        "SYNC_NUM_W2R": 2,
+        "SYNC_NUM_R2W": 2,
+        "GRAY_ADDR_LPL": 0
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "DEPTH=4; independent 2:3 clocks, two-stage Gray-pointer crossing vs architectural delayed counters; fill/drain, overflow/underflow, wrap and joint reset"
+  },
+  "behavior": {
+    "summary": "DEPTH=4; independent 2:3 clocks, two-stage Gray-pointer crossing vs architectural delayed counters; fill/drain, overflow/underflow, wrap and joint reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here.",
+      "Digital CDC model: metastability and analog timing are not modeled. Test uses independent 2:3 clocks and joint reset; independent reset recovery is not established."
+    ]
+  }
+}

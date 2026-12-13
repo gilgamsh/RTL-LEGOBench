@@ -1,0 +1,1 @@
+module scrambler_descrambler #(parameter integer POLY_LENGTH=31,parameter integer POLY_TAP=3,parameter integer WIDTH=16,parameter bit CHECK_MODE=0)(input logic clk,input logic rst,input logic bypass_scrambling,input logic [WIDTH-1:0] data_in,input logic valid_in,output logic [WIDTH-1:0] data_out,output logic valid_out,output logic [31:0] bit_count); endmodule

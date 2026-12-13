@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "column_selector",
+  "rtl": ["rtl/column_selector.sv"],
+  "contract": "contracts/event_storing_0001.json",
+  "params": {"NBW_STR": 8, "NBW_COL": 2, "NS_COLS": 4},
+  "latency": {"measured_cycles": 0, "contract_cycles": 0},
+  "contract_deviations": [
+    "The contract's `column_selector` entry declares only parameters and a one-line semantics string; it carries no interface list, latency or error semantics, unlike the des_enc.json style. Usable, but thin.",
+    "The RTL masks i_col_sel to NBW_COL bits implicitly (array index on a 2-bit signal), so selectors 4..7 alias 0..3 rather than being out of range."
+  ],
+  "status": "verified"
+}

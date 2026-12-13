@@ -1,0 +1,17 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "sync_fifo",
+  "rtl": [
+    "rtl/sync_fifo.sv"
+  ],
+  "contract": "contracts/async_fifo_compute_ram_application_0006.json",
+  "params": {
+    "DEPTH": 8,
+    "DATA_W": 8
+  },
+  "latency": {
+    "pop_data_o": 0
+  },
+  "status": "verified",
+  "notes": "pop_data_o is a combinational read of fifo_mem[rd_ptr], so it is visible in the same cycle as the pointer update; full_o/empty_o are combinational pointer comparisons."
+}

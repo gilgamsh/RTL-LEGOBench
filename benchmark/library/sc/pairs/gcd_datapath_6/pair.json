@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "gcd_datapath_6",
+  "rtl": [
+    "rtl/gcd_datapath_6.sv"
+  ],
+  "contract": "contracts/gcd_0007.json",
+  "params": {
+    "WIDTH": 8
+  },
+  "latency": {
+    "comb equal": 0,
+    "OUT latch": "registered at the S1 edge"
+  },
+  "status": "verified",
+  "notes": [
+    "datapath_6 clears OUT and k_ff in S0, unlike datapath_5."
+  ]
+}

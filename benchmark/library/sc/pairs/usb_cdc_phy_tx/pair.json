@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb_cdc_phy_tx",
+  "rtl": [
+    "rtl/usb_cdc_phy_tx.v"
+  ],
+  "contract": null,
+  "params": {
+    "BIT_SAMPLES": 4
+  },
+  "latency": {
+    "dp_tx_o": 0,
+    "tx_ready_o": 0
+  },
+  "status": "verified",
+  "notes": "The RTL declares module `phy_tx` (file usb_cdc_phy_tx.v). BIT_SAMPLES is a harness parameter: the FSM advances only on cycles where clk_gate_i is high, so the pair drives one gate pulse per BIT_SAMPLES cycles (verified at BIT_SAMPLES=4). The tb builds the stimulus on the fly to honour the ready handshake, then dumps it for the RTL co-simulation. M_A is the packet-level line encoder (sync + NRZI/stuffed data + the RTL's five-slot EOP).",
+  "contract_deviations": [
+    "The file is Verilog-2001 (.v) and declares module phy_tx, not usb_cdc_phy_tx.",
+    "tx_ready_o is combinational and its sensitivity list holds the state registers, so it re-evaluates AFTER a gated edge: it reflects the POST-edge state and is asserted one gated step before the byte is latched.",
+    "The EOP spends five bit slots, not two: one flush slot for the emptied data register (whose LSB is 0, so it toggles the line), then SE0, SE0, J and a final J on the cycle that returns to IDLE.",
+    "When tx_valid_i drops in ST_SYNC the FSM returns to ST_IDLE without emitting EOP; EOP is only generated from ST_DATA."
+  ]
+}

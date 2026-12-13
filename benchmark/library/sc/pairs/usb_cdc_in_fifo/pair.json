@@ -1,0 +1,28 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb_cdc_in_fifo",
+  "rtl": [
+    "rtl/usb_cdc_in_fifo.v"
+  ],
+  "contract": "contracts/usb_cdc_0002.json",
+  "params": {
+    "IN_MAXPACKETSIZE": 8,
+    "USE_APP_CLK": 0,
+    "APP_CLK_FREQ": 12
+  },
+  "latency": {
+    "in_data_o": 0,
+    "in_valid_o": 0,
+    "in_full_o": 0,
+    "in_empty_o": 0,
+    "app_in_ready_o": 0
+  },
+  "status": "verified",
+  "notes": "The RTL declares module `in_fifo`. USE_APP_CLK is pinned to 0, selecting the `u_sync_data` generate branch: the application side is clocked by clk_i, so app_clk_i/app_rstn_i are unused and the pair is single-clock. clk_gate_i gates the FIFO pointers and the app-side staging register, but the app handshake itself is NOT gated (it commits on every posedge). M_A is the queue/occupancy contract view; M_P transcribes the four pointers (in_first_q confirmed read, in_first_qq presented read, in_last_q write, in_last_qq presented write) plus the 9-slot memory.",
+  "contract_deviations": [
+    "in_data_o is a combinational read of in_fifo_q[in_first_qq] (the PRESENTED read pointer), and in_valid_o compares the presented pair in_first_qq/in_last_qq, while in_full_o compares the CONFIRMED pair in_first_q/in_last_q. A byte sourced by the SIE therefore keeps in_valid_o high and keeps in_full_o counting it until an ACK (in_ready_i with in_data_ack_i) copies in_first_qq into in_first_q.",
+    "in_last_qq only catches up to in_last_q on an in_ready_i cycle, so bytes written while in_ready_i is low are invisible to in_valid_o until the next in_ready_i.",
+    "in_first_qq advances on every clk_gate_i cycle with in_ready_i high and neither in_req_i nor in_data_ack_i, even if the FIFO is empty; the pair's stimulus honours the contract (in_ready_i only while in_valid_o is high).",
+    "app_in_ready_o is registered (app_in_ready_q) and the app data path is a two-stage staging register (app_in_data_q / app_in_valid_q / app_in_valid_qq), so a byte is only written into the FIFO two app handshakes after it is presented."
+  ]
+}

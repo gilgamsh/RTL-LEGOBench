@@ -1,0 +1,1 @@
+{"task_id":"phase_rotation_0010","parameters":{"NBW_IN":8,"NBW_OUT":"NBW_IN*4"},"reset":"asynchronous active-low","pipeline":"fourth-power phase estimate and one-cycle delayed complex rotation","modules":["power4","phase_lut","saturation","gen_cos_sin_lut","phase_rotation","top_phase_rotation"]}

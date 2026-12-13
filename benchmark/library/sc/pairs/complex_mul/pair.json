@@ -1,0 +1,35 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "complex_mul",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/complex_mul.json",
+  "params": {
+    "AW": 4,
+    "BW": 4
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "Signed AW=BW=4; directed periodic async reset, clock enable stalls and deterministic random quadrants; one enabled edge latency.",
+  "api": {
+    "architecture": "cbb_sc::complex_mul::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::complex_mul::Model",
+    "parameters": "complex_mul_params.h",
+    "packing": "RTL port bindings in tb_complex_mul_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

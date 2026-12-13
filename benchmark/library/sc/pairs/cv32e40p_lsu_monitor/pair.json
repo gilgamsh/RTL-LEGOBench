@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cv32e40p_lsu_monitor",
+  "rtl": [
+    "rtl/cv32e40p_lsu_monitor.sv"
+  ],
+  "contract": "contracts/cv32e40p_0001.json",
+  "params": {
+    "COUNTER_WIDTH": 16,
+    "ATOP_WIDTH": 6
+  },
+  "latency": {
+    "counters": 1
+  },
+  "status": "verified",
+  "notes": "Five 16-bit performance counters, all gated by data_req_ex_i and cleared by an ASYNCHRONOUS ACTIVE-LOW reset. The counters wrap at 0xFFFF.",
+  "contract_deviations": [
+    "The counters only update on a cycle with data_req_ex_i high; a stall is only counted together with a request, so back-pressure with no request is not observed.",
+    "store_count and load_count are mutually exclusive (data_we_ex_i), while misaligned/atomic/stall can increment alongside either."
+  ]
+}

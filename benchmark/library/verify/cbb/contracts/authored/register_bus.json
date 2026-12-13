@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_register_bus"],
+  "purpose": "Provide a one-outstanding ready-valid register access endpoint.",
+  "behavior": [
+    "In-range reads return the current register word.",
+    "In-range writes update only bytes selected by write strobes.",
+    "Out-of-range requests return an error and do not modify storage.",
+    "The response remains stable under backpressure.",
+    "A new request may replace a response accepted in the same cycle."
+  ],
+  "verification": ["read and byte write", "out-of-range error", "response stall", "same-cycle response and request"]
+}

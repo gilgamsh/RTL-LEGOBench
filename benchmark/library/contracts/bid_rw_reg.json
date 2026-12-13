@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "bid_rw_reg",
+  "modules": [
+    "bid_rw_reg"
+  ],
+  "purpose": "SPI slave register control primitives",
+  "rtl": "rtl/tinycbb/regs/bid_rw_reg.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/regs/bid_rw_reg.v",
+    "rtl/tinycbb/spi/spi_rw_reg.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module bid_rw_reg #(\nparameter           DW                      = 1,\nparameter           INI                     = {DW{1'b0}}\n) ( \ninput                                       rst_cfg_n,\ninput                                       clk,\n\ninput                                       cs,\ninput                                       re,\ninput                                       we,\ninput               [DW-1:0]                wd,\n\ninput                                       bwe,    // backward(hardware to software) write enable\ninput               [DW-1:0]                bwd,    // backward(hardware to software) write data\noutput  reg         [DW-1:0]                q,\noutput                                      fwe,    // forward(software to hardware) write enable\noutput                                      fre     // forward(software to hardware) read enable\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_spi.sv",
+    "scope": "upstream SPI register transaction regression",
+    "component": "tinycbb_spi_register"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/bid_rw_reg",
+    "architecture": "bid_rw_reg_arch.h",
+    "cycle_accurate": "bid_rw_reg_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "DW": 8,
+        "INI": 90
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "nonzero reset value, software write priority over hardware write, read/write strobes and hold"
+  },
+  "behavior": {
+    "summary": "nonzero reset value, software write priority over hardware write, read/write strobes and hold",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "binary_search_tree_sort_construct",
+  "rtl": [
+    "rtl/binary_search_tree_sort_construct.sv"
+  ],
+  "contract": "contracts/binary_search_tree_algorithms_0014.json",
+  "params": {
+    "DATA_WIDTH": 12,
+    "ARRAY_SIZE": 5
+  },
+  "latency": {
+    "start->done": "data dependent (build phase plus an in-order traversal)"
+  },
+  "status": "verified",
+  "notes": [
+    "DATA_WIDTH is 12 instead of the contract default 16 so the 5x12 = 60-bit key bus fits in one 64-bit stimulus word; the logic is width independent.",
+    "Builds the BST from the packed input order and then emits the in-order traversal, so sorted_out is the ascending sort of the input.",
+    "IDLE clears the whole tree, the stack and both outputs on every cycle, so sorted_out is only valid on the single done cycle (the following IDLE edge clears it).",
+    "The nested sort FSM only leaves S_INIT when root != INVALID_PTR; with ARRAY_SIZE >= 1 elements always inserted this is reachable."
+  ]
+}

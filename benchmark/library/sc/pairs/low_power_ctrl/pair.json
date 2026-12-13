@@ -1,0 +1,18 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "low_power_ctrl",
+  "rtl": [
+    "rtl/low_power_ctrl.sv"
+  ],
+  "contract": "contracts/low_power_channel_0001.json",
+  "params": {
+    "STATE_WIDTH": 2
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL's `wr_flush_o` is a combinational function of the state register, so the companion drives it from the post-edge state."
+  ]
+}

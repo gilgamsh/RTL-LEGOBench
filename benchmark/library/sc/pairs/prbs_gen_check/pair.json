@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "prbs_gen_check",
+  "rtl": [
+    "rtl/prbs_gen_check.sv"
+  ],
+  "contract": "contracts/prbs_0001.json",
+  "params": {
+    "CHECK_MODE": 0,
+    "POLY_LENGTH": 31,
+    "POLY_TAP": 3,
+    "WIDTH": 16
+  },
+  "latency": {
+    "data_out": 1
+  },
+  "status": "verified",
+  "notes": "Synchronous active-high reset. Both CHECK_MODE settings are instantiated side by side in the co-simulation (two DUTs driven by the same stimulus) so the generator and checker paths are both verified.",
+  "contract_deviations": [
+    "The contract describes data_out in generator mode as the PRBS word. The RTL always registers mismatch_next = feedback ^ data_in, so in CHECK_MODE=0 data_out is the PRBS word XORed with data_in; a clean PRBS stream is only produced when data_in is driven to zero.",
+    "The contract's tap description ('state[POLY_LENGTH-POLY_TAP] xor state[0]') matches the RTL, but the RTL comment says the original ascending [1:POLY_LENGTH] declaration maps tap N to descending bit POLY_LENGTH-N; the pair models the RTL's descending indexing."
+  ]
+}

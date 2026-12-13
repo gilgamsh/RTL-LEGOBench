@@ -1,0 +1,14 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "aes_dec_top",
+  "rtl": ["rtl/aes_dec_top.sv", "rtl/aes_decrypt.sv", "rtl/aes_ke.sv", "rtl/aes_encrypt.sv", "rtl/sbox.sv", "rtl/inv_sbox.sv"],
+  "contract": "contracts/AES_encryption_decryption_0018.json",
+  "params": {"NBW_KEY": 256, "NBW_DATA": 128, "NBW_MODE": 3, "NBW_CNTR": 32},
+  "latency": {"measured_cycles": 31, "contract_cycles": null},
+  "contract_deviations": [
+    "contracts/AES_encryption_decryption_0018.json declares module `padding_top`, not `aes_dec_top`; the contract does not cover this module.",
+    "This is the only library module that instantiates two cipher cores at once. ECB/CBC/PCBC use the `aes_decrypt` core (which needs a 14-edge key-expansion wavefront), while CFB/OFB/CTR use the `aes_encrypt` core, so the completion latency differs by mode.",
+    "The handshake is `i_start & o_done` and i_update_key must be high on the accept cycle, as in aes_enc_top."
+  ],
+  "status": "verified"
+}

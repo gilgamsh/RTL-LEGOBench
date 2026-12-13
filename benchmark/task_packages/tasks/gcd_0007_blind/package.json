@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "gcd_0007",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/crypto_accelerator.sv",
+  "snapshot_hash": "11aca548e0ca5aebd7488758464044c9d4db68eedb3c33d875857ff699fc0889"
+}

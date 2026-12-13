@@ -1,0 +1,25 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb_cdc_phy_rx",
+  "rtl": [
+    "rtl/usb_cdc_phy_rx.v"
+  ],
+  "contract": null,
+  "params": {
+    "BIT_SAMPLES": 4
+  },
+  "latency": {
+    "rx_valid_o": "one sample_clk period after the byte's 8th data bit, published for one clk_gate_i period",
+    "rx_err_o": "one sample_clk period after the error is detected",
+    "rx_ready_o": "same as rx_valid_o/rx_err_o, or one sample_clk period after the EOP's closing J",
+    "dp_pu_o": "one clk_gate_i period after ST_ATTACHED is entered",
+    "bus_reset_o": "one clk_gate_i period after cnt_q[5] trips (32 gated SE0 samples)"
+  },
+  "status": "verified",
+  "notes": "The RTL declares module `phy_rx` (file usb_cdc_phy_rx.v). BIT_SAMPLES is a harness parameter: the pair drives one clk_gate_i pulse per BIT_SAMPLES=4 cycles and one line bit per pulse, i.e. the 12 MHz bit convention used by the usb_cdc_phy_tx pair. The stimulus is prebuilt at bit level and dumped for the RTL co-simulation; it covers reset, the attach timeline (ST_RESET -> ST_DETACHED -> ST_ATTACHED -> ST_ENABLED, 197378 gated steps), two good packets (sync detection, NRZI decode, stuff-bit removal, EOP), four error paths (SE1 mid-data, bad stuffing, single SE0 mid-data, EOP not closed by J), the dribble/0x180 EOP path, bus reset and usb_detach_i. M_A is an independent bit-level USB receiver (sync 00000001, NRZI, stuff removal after six ones, EOP = SE0 SE0 J) that decodes the driven waveform; M_P's byte/EOP/error pulse stream is checked against it, not against M_P itself. The RTL samples the line only after it has been stable for VALID_SAMPLES=BIT_SAMPLES/2 sample periods (sample_clk = sample_cnt_q == 1), so a line transition resets sample_cnt_q; sample_clk and clk_gate_i coincide in this stimulus. ST_RX_SYNC needs six transitions after the entering J->K transition and then a hold while the line is K, which is exactly what the 00000001 sync field provides. The EOP the phy_tx pair emits (SE0 SE0 J) is decoded cleanly by M_A here, so the two frozen PHYs are waveform-compatible.",
+  "contract_deviations": [
+    "The file is Verilog-2001 (.v) and declares module phy_rx, not usb_cdc_phy_rx.",
+    "The stuff-bit run counter is initialised to 1 when ST_RX_DATA is entered, i.e. the sync field's trailing one is counted as part of the run. A packet whose first data bit is one is therefore stuffed after five data ones instead of six; USB 2.0 7.1.10 counts the run over the data stream only. usb_cdc_phy_tx shares this convention (its M_A also counts the sync's one), so the family is self-consistent, and the pair's first packet (first byte 0xFF) covers it; a plain-USB encoder would make this RTL flag rx_err_o instead.",
+    "The module has no rx_ready_i input, so the contract comments' 'rx_data_o shall not change until consumed' handshake cannot be implemented here: rx_valid_o/rx_err_o are cleared one clk_gate_i period later regardless of any consumer, while rx_data_o holds its value until the next byte."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "inv_sbox",
+  "rtl": ["rtl/inv_sbox.sv"],
+  "contract": null,
+  "params": {"WIDTH": 8},
+  "latency": {"measured_cycles": 0, "contract_cycles": null},
+  "contract_deviations": [
+    "No contract file covers this module: contracts/sboxes.json describes the DES modules S1..S8 (6-bit in, 4-bit out), not the AES 8-bit inverse S-box. Recorded as a benchmark coverage gap."
+  ],
+  "status": "verified"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "hdbn_codec_0001",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "9d032a3420c844a8d9479855a9a6375fd791ad6a6cb24edf0f0ff23f1f905d02",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/hdbn_top.sv",
+  "snapshot_hash": "97bd9303238249f91a7d1e5d6adcb19ec13f20445622df559c3cdf6ec532103e"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cbb_rs",
+  "rtl": [
+    "rtl/github_cbb/rs/rtl/cbb_rs.v"
+  ],
+  "contract": "contracts/cbb_rs.json",
+  "params": {
+    "RS_MODE": 2,
+    "PLD_W": 8
+  },
+  "latency": {
+    "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+  },
+  "status": "verified",
+  "verification_scope": "RS_MODE=2 backward skid buffer: capture/hold/drain/bypass and reset",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "RS_MODE": 2,
+      "PLD_W": 8
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_cbb_rs_cycle.cpp",
+    "rtl_cosim": "tb_cbb_rs_cosim.sv",
+    "two_instances": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "complex_mul",
+  "modules": [
+    "complex_mul"
+  ],
+  "purpose": "Multiply, sum, EMA, delay, and truncation primitives",
+  "rtl": "rtl/tinycbb/arith/signed/complex_mul.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module complex_mul #(\nparameter           AW                      = 10,\nparameter           BW                      = 12,\n\n// the following parameters are calculated automatically\nparameter           PW                      = AW+BW+1   // if ar,ai,br,bi is not all negative maximum, PW can be AW+BW\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput       signed  [AW-1:0]                ar,     // real      part of a\ninput       signed  [AW-1:0]                ai,     // imaginary part of a\ninput       signed  [BW-1:0]                br,     // real      part of b\ninput       signed  [BW-1:0]                bi,     // imaginary part of b\n\noutput      signed  [PW-1:0]                pr,     // real      part of p\noutput      signed  [PW-1:0]                pi      // imaginary part of p\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_arith.sv",
+    "scope": "upstream randomized arithmetic regression",
+    "component": "tinycbb_arithmetic_pipeline"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/complex_mul",
+    "parameters": {
+      "AW": 4,
+      "BW": 4
+    },
+    "scope": "Signed AW=BW=4; directed periodic async reset, clock enable stalls and deterministic random quadrants; one enabled edge latency.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::complex_mul::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.ar(x[3:0]),.ai(x[7:4]),.br(x[11:8]),.bi(x[15:12]),.pr(y[8:0]),.pi(y[17:9])"
+  }
+}

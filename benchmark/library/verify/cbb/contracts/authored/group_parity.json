@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_group_parity_encoder", "common_group_parity_checker"],
+  "purpose": "Generate and verify one even-parity bit for each fixed-width data group.",
+  "behavior": [
+    "The data vector is divided into consecutive groups starting at bit zero.",
+    "Each parity bit is the reduction XOR of the valid bits in its group.",
+    "A final partial group is supported when data width is not divisible by group width.",
+    "The checker reports per-group mismatches and their reduction."
+  ],
+  "verification": ["full groups", "partial group", "single-bit corruption", "multiple-group corruption", "random data"]
+}

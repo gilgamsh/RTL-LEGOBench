@@ -1,0 +1,53 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_binmux",
+  "modules": [
+    "cbb_binmux"
+  ],
+  "purpose": "Binary, one-hot, and arbitrated payload muxes",
+  "rtl": "rtl/github_cbb/mux/rtl/cbb_binmux.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/encode_convert/rtl/cbb_bin2ohot.v",
+    "rtl/github_cbb/mux/rtl/cbb_busmux.v",
+    "rtl/github_cbb/mux/rtl/cbb_binmux.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_sp.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_rr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_lru.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_qrr.v",
+    "rtl/github_cbb/arbiter/rtl/cbb_arb_wrap.v",
+    "rtl/github_cbb/mux/rtl/cbb_arbmux.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_binmux #(\n    parameter NUM   = 4\n    ,         SEL_W = 32\n    ,         PLD_W = 32\n)(\n     input wire [SEL_W    -1:0] sel //bin\n   , input wire [NUM*PLD_W-1:0] bus    \n   ,output wire [PLD_W    -1:0] pld\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_mux.sv",
+    "scope": "non-power-of-two selection, one-hot OR, payload grant, stall, and ready routing",
+    "component": "github_cbb_mux"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_binmux",
+    "architecture": "cbb_binmux_arch.h",
+    "cycle_accurate": "cbb_binmux_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "NUM": 3,
+        "SEL_W": 3,
+        "PLD_W": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "exhaustive including invalid selector and ignored high selector bit"
+  },
+  "behavior": {
+    "summary": "exhaustive including invalid selector and ignored high selector bit",
+    "clocking": {
+      "combinational": 0
+    },
+    "reset": "No reset for combinational logic.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

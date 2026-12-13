@@ -1,0 +1,52 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sync_req",
+  "modules": [
+    "sync_req"
+  ],
+  "purpose": "Request synchronizer",
+  "rtl": "rtl/tinycbb/async/sync_req.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/async/sync_dff.v",
+    "rtl/tinycbb/async/sync_req.v",
+    "rtl/tinycbb/vendor/meta_dff_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sync_req #(\nparameter           INFO_BW                 = 18,\nparameter           RESP_BW                 = 18,\nparameter           INFO_INPUT_HOLD         = 1'b1,     // set it 1'b0 for area saving if src_info/src_nfr is REG and stable during src_req==1'b1\nparameter           RESP_INPUT_HOLD         = 1'b1,     // set it 1'b0 for area saving if dst_resp is REG and stable until next dst_ack==1'b1\nparameter           SYNC_NUM_D2S            = 3,\nparameter           SYNC_NUM_S2D            = 3\n) ( \ninput                                       rst_src_n,\ninput                                       clk_src,\n\ninput                                       src_req,    // keep src_req 1'b1 until src_ack==1'b1, and back-to-back is allowed\ninput               [INFO_BW-1:0]           src_info,   // forward information, keep stable when src_req==1'b1\ninput                                       src_nfr,    // 1'b1: need for response;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sync_req.sv",
+    "scope": "upstream asynchronous-clock request transfer regression",
+    "component": "tinycbb_sync_request"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/sync_req",
+    "architecture": "sync_req_arch.h",
+    "cycle_accurate": "sync_req_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "INFO_BW": 8,
+        "RESP_BW": 8,
+        "INFO_INPUT_HOLD": 1,
+        "RESP_INPUT_HOLD": 1,
+        "SYNC_NUM_D2S": 2,
+        "SYNC_NUM_S2D": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "independent 2:3 clocks, held request/response fields, response-required and no-response paths, destination stalls and reset"
+  },
+  "behavior": {
+    "summary": "independent 2:3 clocks, held request/response fields, response-required and no-response paths, destination stalls and reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here.",
+      "Digital CDC model: metastability and analog timing are not modeled. Test uses independent 2:3 clocks and joint reset; independent reset recovery is not established."
+    ]
+  }
+}

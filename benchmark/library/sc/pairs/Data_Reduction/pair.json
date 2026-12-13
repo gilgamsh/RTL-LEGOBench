@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "Data_Reduction",
+  "rtl": [
+    "rtl/Data_Reduction.sv",
+    "rtl/Bitwise_Reduction.sv"
+  ],
+  "contract": null,
+  "params": {
+    "REDUCTION_OP": "3'b000",
+    "DATA_WIDTH": 4,
+    "DATA_COUNT": 4,
+    "TOTAL_INPUT_WIDTH": "DATA_WIDTH * DATA_COUNT"
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Instantiates Bitwise_Reduction once per output bit; the same accumulator/seed and final-inversion quirks apply."
+  ]
+}

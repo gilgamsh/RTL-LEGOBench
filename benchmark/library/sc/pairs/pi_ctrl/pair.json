@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "pi_ctrl",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/pi_ctrl.json",
+  "params": {
+    "IN_DW": 8,
+    "IN_FW": 2,
+    "OUT_FW": 3,
+    "PINC_DW": 8,
+    "IINC_DW": 8,
+    "IACC_FW": 3,
+    "KP_MAX": 2,
+    "KP_MIN": 1,
+    "KI_MAX": 2,
+    "KI_MIN": 1
+  },
+  "latency": {
+    "proportional_enabled_edges": 1,
+    "integral_enabled_edges": 2
+  },
+  "status": "verified",
+  "verification_scope": "IN8/FW2 OUT_FW3 PINC8 IINC8 IACC_FW3 kp=ki=1; proportional captures on every cke even in_vld=0, integral consumes delayed valid; saturation/clear/freeze/stalls tested.",
+  "api": {
+    "architecture": "cbb_sc::pi_ctrl::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::pi_ctrl::Model",
+    "parameters": "pi_ctrl_params.h",
+    "packing": "RTL port bindings in tb_pi_ctrl_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

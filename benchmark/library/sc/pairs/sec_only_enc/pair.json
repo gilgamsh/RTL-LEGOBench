@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "sec_only_enc",
+  "rtl": [
+    "rtl/tinycbb/ecc/sec_only_gep.v",
+    "rtl/tinycbb/ecc/sec_only_enc.v"
+  ],
+  "contract": "contracts/sec_only_enc.json",
+  "params": {
+    "DW": 32,
+    "CW": 6
+  },
+  "latency_cycles": 0,
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "status": "verified",
+  "verification_scope": "Default DW=32; combinational settle; encoder injection priority, clean/single-bit and SEC_DED exhaustive two-bit errors, arbitrary codewords; GEP checks every matrix bit."
+}

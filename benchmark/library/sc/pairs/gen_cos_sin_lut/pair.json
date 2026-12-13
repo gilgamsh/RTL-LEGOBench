@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "gen_cos_sin_lut",
+  "rtl": [
+    "rtl/gen_cos_sin_lut.sv"
+  ],
+  "contract": "contracts/phase_rotation_0010.json",
+  "params": {
+    "NBW_ANG": 7,
+    "NBW_COS": 10
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Combinational 128-entry case statement, transcribed verbatim from the RTL; the table is not recomputed so any RTL rounding is preserved."
+  ]
+}

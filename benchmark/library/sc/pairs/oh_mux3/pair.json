@@ -1,0 +1,18 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "oh_mux3",
+  "rtl": [
+    "rtl/oh_mux3.sv"
+  ],
+  "contract": "contracts/edma_0008.json",
+  "params": {
+    "DW": 8
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL module is named `oh_mux3_edma_0008`; the pair directory is `oh_mux3` after the RTL file stem."
+  ]
+}

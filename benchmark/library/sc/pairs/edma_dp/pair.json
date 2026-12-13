@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "edma_dp",
+  "rtl": [
+    "rtl/edma_dp.sv",
+    "rtl/packet2emesh.sv",
+    "rtl/emesh2packet.sv"
+  ],
+  "contract": "contracts/edma_0008.json",
+  "params": {
+    "AW": 32,
+    "PW": "3*AW+8",
+    "PW_HIGH": "PW-64"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The 104-bit EMESH packet ports are carried as two 64-bit (lo, hi) ports, as in the edma_regs pair.",
+    "`wait_out` is a straight pass-through of `wait_in`, as in the RTL."
+  ]
+}

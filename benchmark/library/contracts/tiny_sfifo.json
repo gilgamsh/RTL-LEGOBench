@@ -1,0 +1,51 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "tiny_sfifo",
+  "modules": [
+    "tiny_sfifo"
+  ],
+  "purpose": "Single-clock FIFO wrapper",
+  "rtl": "rtl/tinycbb/fifo/sfifo/tiny_sfifo.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/fifo/fifo_prefetch.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fifo/sfifo/tiny_sfifo.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module tiny_sfifo #(\nparameter           DEPTH                   = 32,       // must DEPTH>=2\nparameter           DATA_BW                 = 18,\nparameter           OUT_REG_EN              = 1'b1,     // read data is REG, 1'b1 means that real total number of FIFO entry is DEPTH+1\n//parameter           OUT_REG_EN              = 1'b0,   // read data is combinatioanl logic\n\n// the following parameters are calculated automatically\nparameter           ADDR_BW                 = $clog2(DEPTH),    // address range [0:DEPTH-1]\nparameter           CNT_BW                  = $clog2(DEPTH+1)   // fifo_cnt   range [0:DEPTH]\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       fifo_wen,\ninput               [DATA_BW-1:0]           fifo_wdata,\noutput                                      fifo_full,          // full==1 means 'DEPTH+prefetch' data in FIFO and read REG pipeline\noutput                                      fifo_afull,         // afull==0 means free entry in FIFO is at least 'DEPTH-afull_th'\n\ninput                                       fifo_ren,\noutput              [DATA_BW-1:0]           fifo_rdata,         // zero read latency even when REG_OUT_EN==1'b1, rdata is valid before ren==1'b1\noutput                                      fifo_empty,         // 1'b1: fifo_rdata is invalid;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_tiny_sfifo_1.sv",
+    "scope": "upstream randomized synchronous FIFO regression",
+    "component": "tinycbb_sync_fifo"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/tiny_sfifo",
+    "architecture": "tiny_sfifo_arch.h",
+    "cycle_accurate": "tiny_sfifo_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "DEPTH": 4,
+        "DATA_BW": 8,
+        "OUT_REG_EN": 1
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "DEPTH=4 OUT_REG_EN=1, FIFO plus one prefetch entry; queue ordering, fill/drain, wrap, overflow/underflow and reset"
+  },
+  "behavior": {
+    "summary": "DEPTH=4 OUT_REG_EN=1, FIFO plus one prefetch entry; queue ordering, fill/drain, wrap, overflow/underflow and reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "fir_pp",
+  "modules": [
+    "fir_pp"
+  ],
+  "purpose": "Symmetric-coefficient FIR primitives",
+  "rtl": "rtl/tinycbb/fir/fir_pp.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/fir/fir_pp.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/fir/sym_coe_fir.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module fir_pp #(\nparameter           CDW                     = 16,\nparameter           CFW                     = 15,\nparameter           IDW                     = 12,\nparameter           IFW                     = 9,\nparameter           ODW                     = 12,\nparameter           OFW                     = 9,\nparameter           TAP_NUM                 = 15,       // must TAP_NUM>=2\nparameter           COPY_NUM                = 1,        // COPY_NUM>=1, the number of in_dat copy for fan-out\nparameter           VLD_USE                 = 1'b1,\nparameter           IN_REG_EN               = 1'b1,\nparameter           P_REG_EN                = 1'b1\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       in_vld,\ninput               [TAP_NUM*CDW-1:0]       in_coe,     // {CN-1, .... C1, C0}\ninput       signed  [IDW-1:0]               in_dat,\n\noutput                                      out_vld,\noutput      signed  [ODW-1:0]               out_dat\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sym_coe_fir.sv",
+    "scope": "upstream symmetric FIR regression",
+    "component": "tinycbb_symmetric_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/fir_pp",
+    "parameters": {
+      "CDW": 4,
+      "CFW": 0,
+      "IDW": 4,
+      "IFW": 0,
+      "ODW": 8,
+      "OFW": 0,
+      "TAP_NUM": 3,
+      "COPY_NUM": 1,
+      "VLD_USE": 1,
+      "IN_REG_EN": 0,
+      "P_REG_EN": 1
+    },
+    "scope": "TAP3 signed4 input/coefficient, coes {C2=-1,C1=2,C0=1}, continuous valid, IN_REG0 P_REG1; independent FIR convolution checks cascade coefficient ordering and reset fill. Valid gaps/default pipeline not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::fir_pp::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "valid_edges": 3,
+      "tap_history": "coefficient C2 newest, C0 oldest"
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.in_vld(1'b1),.in_coe(12'hf21),.in_dat(x[3:0]),.out_dat(y[7:0]),.out_vld(y[8])"
+  }
+}

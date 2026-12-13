@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "dynamic_equalizer_0008",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "10df87910ee2dd5a2790e031c9a15c78ea4f36d65d5218dd4209681d14eb0c1f",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/equalizer_top.sv",
+  "snapshot_hash": "2ab4ff9f8f117d27a49917676cae1394fa581bc1cc45d25a883b768f70e7baab"
+}

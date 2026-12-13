@@ -1,0 +1,42 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cbb_cdc_dmux",
+  "rtl": [
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dsync.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_pulse.v",
+    "rtl/github_cbb/cdc/rtl/cbb_cdc_dmux.v"
+  ],
+  "contract": "contracts/cbb_cdc_dmux.json",
+  "params": {
+    "SYNC_STAGE": 2,
+    "DATA_W": 8,
+    "RST_VAL": 0
+  },
+  "latency": {
+    "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+  },
+  "status": "verified",
+  "verification_scope": "asynchronous 2:3 clocks, source data held across valid transfer, rising-valid pulse and level-enabled data capture",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "SYNC_STAGE": 2,
+      "DATA_W": 8,
+      "RST_VAL": 0
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_cbb_cdc_dmux_cycle.cpp",
+    "rtl_cosim": "tb_cbb_cdc_dmux_cosim.sv",
+    "two_instances": true
+  }
+}

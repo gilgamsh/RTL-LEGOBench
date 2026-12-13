@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "search_binary_search_tree",
+  "rtl": [
+    "rtl/search_binary_search_tree.sv"
+  ],
+  "contract": "contracts/binary_search_tree_algorithms_0014.json",
+  "params": {
+    "DATA_WIDTH": 12,
+    "ARRAY_SIZE": 5
+  },
+  "latency": {
+    "start->result": "data dependent (one cycle per tree level)"
+  },
+  "status": "verified",
+  "notes": [
+    "DATA_WIDTH is 12 instead of the contract default 16 so the 5x12 = 60-bit key bus fits in one 64-bit stimulus word; the search logic is width independent.",
+    "complete_found and search_invalid are cleared every cycle, so they are one-cycle pulses; a key that is absent from the tree also raises search_invalid (the RTL has no separate not-found flag).",
+    "key_position is the count of occupied slots whose key is strictly smaller (inorder_rank), which is the contract's zero-based in-order rank."
+  ]
+}

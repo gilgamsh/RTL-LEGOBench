@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_gpio",
+  "rtl_module": "rvx_gpio",
+  "rtl": [
+    "rtl/rvx_gpio.sv"
+  ],
+  "contract": null,
+  "params": {
+    "GPIO_WIDTH": 8
+  },
+  "latency": {
+    "request->response": 1
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract names the RVX peripheral family; the RTL is the contract.",
+    "GPIO_WIDTH is 8 rather than the default 1 so the set/clear masks are actually exercised.",
+    "A write only takes effect when it is word-sized (write_strobe all ones) and 4-byte aligned; byte/half writes and unaligned writes are silently dropped.",
+    "read_data only updates on an aligned read_request that hits a mapped register; an unmapped or unaligned read holds the previous value.",
+    "CLR and SET both read back as zero."
+  ]
+}

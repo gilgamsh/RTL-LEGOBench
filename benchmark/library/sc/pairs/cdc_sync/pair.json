@@ -1,0 +1,15 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cdc_sync",
+  "rtl": [
+    "rtl/cdc_sync.sv"
+  ],
+  "contract": null,
+  "params": {
+    "STAGES": 2
+  },
+  "latency": {
+    "STAGES=2": 2
+  },
+  "status": "verified"
+}

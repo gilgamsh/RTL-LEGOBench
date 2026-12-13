@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "coeff_update",
+  "rtl": [
+    "rtl/coeff_update.sv"
+  ],
+  "contract": "contracts/dynamic_equalizer_0008.json",
+  "params": {
+    "TAP_NUM": 7,
+    "DATA_WIDTH": 16,
+    "COEFF_WIDTH": 16,
+    "MU": 15,
+    "AUX_WIDTH": "DATA_WIDTH+COEFF_WIDTH+1",
+    "CENTER_TAP": "(TAP_NUM-1)/2"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL guards the update with `(^acc !== 1'bx)`; that guard is always true for fully driven inputs, so it is not modelled.  `>>> MU` applies to a part select (unsigned), i.e. a logical shift, and is modelled as such."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "s_gain_nkpo2",
+  "modules": [
+    "s_gain_nkpo2"
+  ],
+  "purpose": "NCO, proportional accumulator, PI, gain, and registered truncation",
+  "rtl": "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module s_gain_nkpo2 #(  // gain by negative k power of 2\nparameter           DW                      = 16,   // data width, must DW>K_MIN\nparameter           K_MAX                   = 13,   // Maximum of cfg_k, K_MAX>=1\nparameter           K_MIN                   =  5,   // Minimum of cfg_k\n\n// the following parameters are calculated automatically\nparameter           KW                      = $clog2(K_MAX+1)  // range [K_MIN:K_MAX]\n) ( \ninput       signed  [DW-1:0]                id,\noutput      signed  [DW-K_MIN-1:0]          od,\n\ninput               [KW-1:0]                cfg_k       // range [K_MIN:K_MAX], gain = 2^(-k)\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_pi_nco.sv",
+    "scope": "upstream closed-loop NCO and PI regression",
+    "component": "tinycbb_nco_control"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/s_gain_nkpo2",
+    "parameters": {
+      "DW": 8,
+      "K_MIN": 1,
+      "K_MAX": 5
+    },
+    "scope": "DW8 K_MIN1 K_MAX5; cfg_k 0..7 exercises clamp and signed floor shift.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::s_gain_nkpo2::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".id(x[7:0]),.cfg_k(z[2:0]),.od(y)"
+  }
+}

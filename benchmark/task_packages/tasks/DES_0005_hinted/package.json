@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "DES_0005",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "2a94c96880ecb54369ece99bc5b0414a873940e608214438a8f2251b37d15be6",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/des3_enc.sv",
+  "snapshot_hash": "33e07c801506e61334883a5471c0a6bb88888c470e8c9ad64700dde0845d301a"
+}

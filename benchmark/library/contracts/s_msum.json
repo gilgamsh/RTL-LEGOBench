@@ -1,0 +1,43 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "s_msum",
+  "modules": [
+    "s_msum"
+  ],
+  "purpose": "Multiply, sum, EMA, delay, and truncation primitives",
+  "rtl": "rtl/tinycbb/arith/signed/s_msum.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module s_msum #(\nparameter           DW                      = 16,   // data width\nparameter           N_MAX                   = 8,    // N range[3, N_MAX]\n\n// the following parameters are calculated automatically\nparameter           NW                      = $clog2(N_MAX),\nparameter           AW                      = $clog2(N_MAX-1)\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\ninput                                       cur_vld,\ninput       signed  [DW-1:0]                cur_data,\noutput  reg signed  [DW+NW-1:0]             sum_data,   // avg_data = sum_data*(1/N)\n\ninput                                       cfg_clr,\ninput       signed  [DW+NW-1:0]             cfg_ini,\ninput               [AW-1:0]                cfg_dly     // cfg_dly=N-3 (must N>=3)\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_arith.sv",
+    "scope": "upstream randomized arithmetic regression",
+    "component": "tinycbb_arithmetic_pipeline"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/s_msum",
+    "parameters": {
+      "DW": 8,
+      "N_MAX": 8
+    },
+    "scope": "DW8 N_MAX8 cfg_dly1 (window4), cfg_clr0; independent last-four-sample reference. RTL ignores cur_vld: every cke sample counts. Clear expansion and dynamic delay not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::s_msum::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.cur_vld(z[1]),.cur_data(x[7:0]),.sum_data(y),.cfg_clr(1'b0),.cfg_ini(11'd0),.cfg_dly(3'd1)"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "delete_node_binary_search_tree",
+  "rtl": [
+    "rtl/delete_node_binary_search_tree.sv"
+  ],
+  "contract": "contracts/binary_search_tree_algorithms_0014.json",
+  "params": {
+    "DATA_WIDTH": 12,
+    "ARRAY_SIZE": 5
+  },
+  "latency": {
+    "start->complete_deletion": 1
+  },
+  "status": "verified",
+  "notes": [
+    "DATA_WIDTH is 12 instead of the contract default 16 so the 5x12 = 60-bit key bus fits in one 64-bit stimulus word; the delete logic is width independent.",
+    "The delete relation is combinational (always @*) and is registered only on the `start` edge, so complete_deletion/delete_invalid are one-cycle pulses.",
+    "The RTL drives the unmodified inputs back out when the key is absent, and keeps the modified tree held between pulses.",
+    "The search loop in the combinational block descends at most ARRAY_SIZE levels, so a key deeper than that is reported as absent."
+  ]
+}

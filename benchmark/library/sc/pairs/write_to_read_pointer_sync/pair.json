@@ -1,0 +1,16 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "write_to_read_pointer_sync",
+  "rtl": [
+    "rtl/write_to_read_pointer_sync.sv"
+  ],
+  "contract": "contracts/async_fifo_compute_ram_application_0006.json",
+  "params": {
+    "p_addr_width": 4
+  },
+  "latency": {
+    "o_wr_ptr_sync": 2
+  },
+  "status": "verified",
+  "notes": "Two-stage synchronizer of the (p_addr_width+1)-bit Gray-coded write pointer into the read clock domain; asynchronous active-low reset."
+}

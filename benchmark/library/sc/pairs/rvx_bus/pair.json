@@ -1,0 +1,23 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_bus",
+  "rtl_module": "rvx_bus",
+  "rtl": [
+    "rtl/rvx_bus.sv"
+  ],
+  "contract": null,
+  "params": {
+    "NUM_DEVICES": 2
+  },
+  "latency": {
+    "request->response": 1
+  },
+  "status": "verified",
+  "notes": [
+    "No frozen contract names the RVX peripheral family; the RTL is the contract.",
+    "NUM_DEVICES is 2 rather than the default 1 so the decode and response mux are actually exercised.",
+    "The device select is combinational from the address; a one-cycle selection register (device_sel_save) remembers it so the response can be routed back, which is why the manager sees a one-cycle response latency.",
+    "The manager read/write response outputs default to 1 when no device is selected (they are not zeroed), and manager_read_data defaults to 0.",
+    "The region mask is computed as ~(region_size - 1), so region sizes are assumed to be powers of two; the pair uses 0x1000 and 0x2000."
+  ]
+}

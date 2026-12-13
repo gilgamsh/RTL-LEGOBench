@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "aes_ke",
+  "rtl": ["rtl/aes_ke.sv", "rtl/sbox.sv"],
+  "contract": null,
+  "params": {"NBW_KEY": 256, "NBW_OUT": 1920},
+  "latency": {"measured_cycles": 14, "contract_cycles": null},
+  "contract_deviations": [
+    "No contract file covers this module; contracts/AES_encryption_decryption_0018.json describes `padding_top`, not the key expander.",
+    "The register is rewritten on every edge with no enable, so correctness arrives as a 14-cycle wavefront and the expansion is recomputed continuously; o_done is a one-cycle pulse."
+  ],
+  "status": "verified"
+}

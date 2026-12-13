@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_sticky_event_bank"],
+  "purpose": "Latch event bits until software or control logic clears them.",
+  "behavior": [
+    "Each event bit sets its pending bit.",
+    "Each clear bit clears its pending bit when no event is present.",
+    "An event and clear on the same bit is set-dominant.",
+    "Any pending bit asserts the summary output."
+  ],
+  "verification": ["independent bits", "clear", "set-over-clear priority", "summary output"]
+}

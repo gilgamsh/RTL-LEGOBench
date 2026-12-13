@@ -1,0 +1,35 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cos_sin_map",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/ds_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/nco/cos_sin_map.v",
+    "rtl/tinycbb/nco/cos_sin_tab.v",
+    "rtl/tinycbb/nco/cos_sin_wave.v",
+    "rtl/tinycbb/nco/cos_wave.v",
+    "rtl/tinycbb/nco/mixer.v",
+    "rtl/tinycbb/nco/nco.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/cos_sin_map.json",
+  "params": {
+    "PHS_DW": 6,
+    "NEG_SIN": 0
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "PHS_DW6 NEG_SIN0 all 64 phases across octants; registered enable/reset checked.",
+  "api": {
+    "architecture": "cbb_sc::cos_sin_map::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::cos_sin_map::Model",
+    "parameters": "cos_sin_map_params.h",
+    "packing": "RTL port bindings in tb_cos_sin_map_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

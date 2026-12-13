@@ -1,0 +1,40 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "n2o",
+  "modules": [
+    "n2o"
+  ],
+  "purpose": "Binary, Gray, one-hot, and selected-port conversion",
+  "rtl": "rtl/tinycbb/mux/n2o.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/mux/n2o.v",
+    "rtl/tinycbb/convert/bin2gray.v",
+    "rtl/tinycbb/convert/gray2bin.v",
+    "rtl/tinycbb/convert/bin2onehot.v",
+    "rtl/tinycbb/convert/onehot2bin.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module n2o #(\nparameter           PNUM                    = 8,            // source port number\nparameter           DWID                    = 16,           // data width of one port\nparameter           SMODE                   = \"ONEHOT\",     // sel is onehot signal\n//parameter           SMODE                   = \"BINARY\",     // sel is binary signal\n\n// the following parameters are calculated automatically\nparameter           SWID                    = (SMODE==\"ONEHOT\") ? PNUM         :\n                                              (SMODE==\"BINARY\") ? $clog2(PNUM) :\n                                                                  0              // invalid SMODE\n) ( \ninput               [SWID-1:0]              sel,        // support one-hot and all-zero input when SMODE=\"ONEHOT\"\ninput               [DWID*PNUM-1:0]         np_dat,\noutput              [DWID-1:0]              op_dat\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_tinycbb_converters.sv",
+    "scope": "all 256 8-bit conversions and all eight mux selections",
+    "component": "tinycbb_converters"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/n2o",
+    "parameters": {
+      "PNUM": 8,
+      "DWID": 8,
+      "SMODE": "ONEHOT"
+    },
+    "scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::n2o::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".sel(x[7:0]),.np_dat(z),.op_dat(y)"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_memory_initializer"],
+  "purpose": "Generate a backpressured sequence of memory write commands over an inclusive address range.",
+  "behavior": [
+    "A start request while idle captures the range, data seed, and pattern mode.",
+    "Constant mode writes the seed; indexed mode writes the seed plus the current address.",
+    "Command address and data remain stable until accepted.",
+    "The final accepted command clears busy and emits a one-cycle done pulse; reversed ranges complete without a command."
+  ],
+  "verification": ["constant fill", "indexed fill", "backpressure stability", "inclusive endpoint", "reversed range"]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "awgn",
+  "rtl": [
+    "rtl/awgn.sv"
+  ],
+  "contract": "contracts/dynamic_equalizer_0008.json",
+  "params": {
+    "DATA_WIDTH": 16,
+    "LUT_SIZE": 16
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "`noise_index` is 4 bits and LUT_SIZE is 16, so the index cannot overflow the table."
+  ]
+}

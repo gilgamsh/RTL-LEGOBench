@@ -1,0 +1,47 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sfifo_ctrl",
+  "modules": [
+    "sfifo_ctrl"
+  ],
+  "purpose": "Synchronous FIFO status and prefetch controls",
+  "rtl": "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/fifo/fifo_prefetch.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sfifo_ctrl #(\nparameter           DEPTH                   = 32,       // must DEPTH>=2\n\n// the following parameters are calculated automatically\nparameter           ADDR_BW                 = $clog2(DEPTH),    // address range [0:DEPTH-1]\nparameter           CNT_BW                  = $clog2(DEPTH + 1) // counter range [0:DEPTH]\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       fifo_wen,\noutput                                      fifo_full,\noutput                                      fifo_afull,         // afull==0 means free entry in FIFO is at least 'DEPTH-afull_th'\n\ninput                                       fifo_ren,\noutput                                      fifo_empty,\noutput                                      fifo_aempty,        // aempty==0 means data number in FIFO is at least 'aempty_th' \n\noutput              [CNT_BW-1:0]            fifo_cnt,\n\n// RAPL:    read address pipeline means pipeline steps from mem_raddr to SRAM, 0 means no DFF between them\n// WAPL:    write address pipeline means pipeline steps from mem_waddr to SRAM, 0 means no DFF between them\n// it's required that RAPL must equals to WAPL at any case.\n// case 1: RAPL=WAPL=0, normal operation is ok;",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_fifo_prefetch_stuff.sv",
+    "scope": "upstream FIFO prefetch stress regression",
+    "component": "tinycbb_fifo_prefetch"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/sfifo_ctrl",
+    "architecture": "sfifo_ctrl_arch.h",
+    "cycle_accurate": "sfifo_ctrl_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "DEPTH": 4
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "DEPTH=4 fixed thresholds 2/1; fill/drain/wraparound, simultaneous operations, rejected overflow/underflow and reset"
+  },
+  "behavior": {
+    "summary": "DEPTH=4 fixed thresholds 2/1; fill/drain/wraparound, simultaneous operations, rejected overflow/underflow and reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

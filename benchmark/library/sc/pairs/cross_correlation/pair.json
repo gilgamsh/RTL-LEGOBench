@@ -1,0 +1,27 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "cross_correlation",
+  "rtl": [
+    "rtl/cross_correlation.sv",
+    "rtl/correlate.sv",
+    "rtl/adder_2d_layers.sv",
+    "rtl/adder_tree_2d.sv"
+  ],
+  "contract": "contracts/phase_rotation_0028.json",
+  "params": {
+    "NS_DATA_IN": 5,
+    "NBW_DATA_IN": 2,
+    "NBI_DATA_IN": 1,
+    "NBW_ENERGY": 5,
+    "N_ADDER_LEVELS": "$clog2(NS_DATA_IN)",
+    "NBW_ADDER_TREE_IN": "NBW_DATA_IN+2",
+    "NBW_ADDER_TREE_OUT": "NBW_ADDER_TREE_IN+N_ADDER_LEVELS"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "Parameterized with NS_DATA_IN=5 / NBW_DATA_IN=2 (the RTL defaults) but N_REG_LEVELS is 0 in the RTL, so the trees are purely combinational."
+  ]
+}

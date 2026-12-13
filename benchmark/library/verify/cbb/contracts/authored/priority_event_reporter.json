@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_priority_event_reporter"],
+  "purpose": "Serialize simultaneous diagnostic events into a backpressured report stream.",
+  "behavior": [
+    "An event vector is accepted only when the report register is empty or consumed in the same cycle.",
+    "The highest numbered asserted event wins and its corresponding payload is captured.",
+    "The report remains stable while the consumer is stalled.",
+    "A pulse marks accepted vectors containing more than one event."
+  ],
+  "verification": ["priority", "payload selection", "backpressure", "same-cycle replacement", "multiple-event indication"]
+}

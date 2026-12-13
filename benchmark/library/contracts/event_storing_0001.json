@@ -1,0 +1,13 @@
+{
+  "modules": ["event_storage", "column_selector"],
+  "event_storage": {
+    "parameters": {"NBW_STR": 4, "NS_EVT": 4, "NBW_EVT": 2},
+    "semantics": "one counter per event bit; overflow enabled wraps and disabled saturates; bypass selects i_data"
+  },
+  "column_selector": {
+    "parameters": {"NBW_STR": 8, "NBW_COL": 2, "NS_COLS": 4},
+    "semantics": "MSB-first packed words with i_col_sel selecting the indexed word"
+  },
+  "reset": "event_storage uses active-low asynchronous reset",
+  "frozen": true
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "arb_wrr",
+  "modules": [
+    "arb_wrr"
+  ],
+  "purpose": "Weighted round-robin arbiter",
+  "rtl": "rtl/tinycbb/arbiter/arb_wrr.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arbiter/arb_sp.v",
+    "rtl/tinycbb/arbiter/arb_wrr.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module arb_wrr #(\nparameter           PORT_NUM                = 8,\nparameter           WEIGHT_BW               = 4,        // bit width of single port weight \n\n// the following parameters are calculated automatically\nparameter           ALL_WEIGHT_BW           = PORT_NUM*WEIGHT_BW\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput               [PORT_NUM-1:0]          req,        // raw request vector\noutput                                      req_exist,  // logic OR of all reqs whose cfg_weight>0\n\ninput                                       sch_en,     // never set sch_en to 1 unless req_exist==1 \noutput              [PORT_NUM-1:0]          gnt,        // immediate grants according to req and cnt_weight\noutput              [PORT_NUM-1:0]          gnt_hld,    // locked grants at sch_en==1\n\ninput               [ALL_WEIGHT_BW-1:0]     cfg_weight  // range of single port is [0 : 2^WEIGHT_BW-1]\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_arb_wrr.sv",
+    "scope": "upstream weighted scheduling regression",
+    "component": "tinycbb_weighted_arbiter"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/arb_wrr",
+    "architecture": "arb_wrr_arch.h",
+    "cycle_accurate": "arb_wrr_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "PORT_NUM": 4,
+        "WEIGHT_BW": 2
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "weights [1,2,3,1], delayed charge vs immediate architectural credits; all-request rounds, sparse requests, stalls, reset"
+  },
+  "behavior": {
+    "summary": "weights [1,2,3,1], delayed charge vs immediate architectural credits; all-request rounds, sparse requests, stalls, reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "i2c_mst",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/i2c/i2c_mst.v"
+  ],
+  "contract": "contracts/i2c_mst.json",
+  "params": {
+    "CLK_DIV": 2,
+    "LEN_BW": 4
+  },
+  "status": "verified",
+  "latency": {
+    "trans_ack": "One system-clock pulse after completed STOP; duration depends on CLK_DIV, length and slave clock stretching.",
+    "tx_rdy": "Combinational strobe at full divider event ending address or non-final write byte; supply tx_data for tx_seq before that rising system edge.",
+    "rx_vld": "Combinational strobe at full divider event ending each received byte; sample rx_data/rx_seq at that rising system edge."
+  },
+  "verification": {
+    "transactions": 9,
+    "system_clock_cycles": 2493,
+    "clock_stretch_events": 64,
+    "sampling": "All nine outputs both before and after each system-clock rising edge",
+    "result": "M_A bus transaction oracle PASS; M_P/RTL 0 mismatches",
+    "cases": [
+      "write lengths 1, 2, 3, 15",
+      "read lengths 1, 2, 3, 15",
+      "slave address NAK on read and write",
+      "slave data NAK on write",
+      "master ACK intermediate reads and NAK final read",
+      "request and address/rw/length held until trans_ack",
+      "tx_seq/rx_seq begin at zero and increment per byte",
+      "64 five-system-cycle stretches",
+      "multiple transactions without intervening reset"
+    ]
+  },
+  "limitations": [
+    "Only CLK_DIV=2 and LEN_BW=4 are modeled and verified.",
+    "Legal requests have trans_len in [1,15]; zero length is excluded because RTL counter underflows.",
+    "Digital single-master open-drain bus only; no analog rise-time or metastability proof.",
+    "A detected slave NAK latches failure but does not abort the requested byte sequence."
+  ]
+}

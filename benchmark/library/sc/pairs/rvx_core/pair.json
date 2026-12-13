@@ -1,0 +1,34 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "rvx_core",
+  "rtl": [
+    "rtl/rvx_core.sv"
+  ],
+  "contract": "contracts/rvx_0004.json",
+  "params": {
+    "BOOT_ADDRESS": "0x00000000",
+    "BUS_SLAVE": "rvx_ram, MEMORY_SIZE=8192, registered read_data/read_response/write_response",
+    "ISA": "RV32I",
+    "PRIVILEGE": "M",
+    "CSRS": "mstatus, misa, mie, mtvec, mscratch, mepc, mcause, mtval, mip, mcycle(h), minstret(h), utime"
+  },
+  "latency": {
+    "fetch": 1,
+    "load": 2,
+    "store": 2,
+    "trap_entry": 2,
+    "mret": 2
+  },
+  "contract_deviations": [
+    "The contract is only 'RISC-V Wishbone CPU' plus a memory map, so every behaviour below is taken from the RTL, not from the contract. The pair is validated against RTL behaviour, including where the RTL departs from RV32I.",
+    "mepc after an interrupt is trapping_pc + 4, not trapping_pc. take_trap is a level and mstatus.mie is only cleared on the STATE_TRAP_TAKEN edge, so the hart writes mepc twice: once with the interrupted PC and again, one cycle later, with the PC it has already advanced to. Exceptions are unaffected (their instruction is flushed by then, so take_trap is low again). M_A reproduces this.",
+    "A trapping instruction still retires its rd whenever the RTL's integer_file_write_request is set and load_pending is clear: illegal op / op-imm / jalr / load, and jal or jalr to a misaligned target. The exception is taken *and* the destination register is written.",
+    "An illegal load encoding (funct3 = 011/110/111) writes rd with the bus read data, which for the single-cycle fetch is the instruction word itself.",
+    "Exception code 11 is used both for ECALL and for an external interrupt, so irq_external_response is asserted while the hart services an ecall trap.",
+    "A taken trap costs two cycles and moves the program counter twice: first to pc+4 (program_counter_source is still PC_NEXT while current_state is OPERATING) and only then to trap_address.",
+    "The hart cannot be exercised without a registered bus slave. Against a combinational memory the RTL has a genuine combinational loop (read_data -> instruction -> take_branch -> next_address -> instruction_address -> rw_address -> read_data) and iverilog does not converge. The pair therefore models the hart together with the frozen rvx_ram, and read_data / read_response / write_response are outputs of M_P rather than inputs.",
+    "The bus slave is modelled inside M_P's clocked process on purpose: rvx_ram's registered outputs are latched from the bus value the hart presents at the posedge, and the testbench drives stimulus at negedges, so a slave placed outside the clocked process latches the wrong value for one cycle on every reset release.",
+    "M_A does not model the cycle counters (mcycle, minstret, utime) or their high halves; the stimulus reads them into x0 only, so they never reach the compared architectural state. Everything else in the checkpoint comparison (PC, x1..x31, mstatus, mie, mtvec, mepc, mcause, mtval, mscratch, and the whole 8 KiB memory) is compared."
+  ],
+  "status": "verified"
+}

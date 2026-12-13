@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_packet_monitor"],
+  "purpose": "Check start/end framing on an accepted ready-valid stream.",
+  "behavior": [
+    "Only accepted transfers update framing state.",
+    "Nested starts, stray ends, and unframed body beats produce an error pulse.",
+    "A one-beat packet may assert start and end together.",
+    "Packet-complete pulses only for a legal ending transfer.",
+    "Sticky error is set-dominant over clear."
+  ],
+  "verification": ["legal single and multi-beat packets", "backpressure", "all framing errors", "sticky clear priority"]
+}

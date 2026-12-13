@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "phase_rotation_0028",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/detect_sequence.sv",
+  "snapshot_hash": "cc16da60584596c702f4ac85428aa750932fc45e80c96f38e7d5593c5bb449f4"
+}

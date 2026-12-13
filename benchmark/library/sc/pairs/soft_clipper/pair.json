@@ -1,0 +1,15 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "soft_clipper",
+  "rtl": [
+    "rtl/soft_clipper.sv"
+  ],
+  "contract": null,
+  "params": {
+    "WIDTH": 16
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified"
+}

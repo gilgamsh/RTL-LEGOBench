@@ -1,0 +1,51 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sef_sp",
+  "modules": [
+    "sef_sp"
+  ],
+  "purpose": "Single-port memory user/patrol arbitration and corrected-data writeback scheduling",
+  "rtl": "rtl/tinycbb/ecc/sef_sp.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/ecc/sef_sp.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sef_sp #(\nparameter           DEPTH                   = 8192,\nparameter           DATA_BW                 = 18,\nparameter           RDPL_NUM                = 2,        // Read Data Pipe Line number, MUST >=1\n\n// the following parameters are calculated automatically\nparameter           ADDR_BW                 = $clog2(DEPTH)\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       prd_pls,    // periodical pulse with longer period for patroling\n\n// user side: orignal spram read/write signals\ninput                                       org_wen,\ninput                                       org_ren,\ninput               [ADDR_BW-1:0]           org_addr,\ninput               [DATA_BW-1:0]           org_wdat,\noutput                                      org_rvld,\noutput              [DATA_BW-1:0]           org_rdat,\n\n// memory side: mux patrol, fix and orignal signals\noutput                                      mux_wen,\noutput                                      mux_ren,\noutput              [ADDR_BW-1:0]           mux_addr,\noutput              [DATA_BW-1:0]           mux_wdat,\ninput               [DATA_BW-1:0]           mux_rdat,\ninput                                       mux_rfix,   // detect error and request fixing, it's from ECC module\n\ninput                                       cfg_ptrl_ena,   // patroling could be disabled if normal running covers all memory space\ninput                                       cfg_fix_ena,\ninput                                       cfg_mem_ena,    // if need mem content uncorrupted during restart, software set it to 1'b0 before restart.\n                                                            // if rewriting mem will be always done after restart, tie it to 1'b1.\noutput                                      sts_ptrl_inc,\noutput                                      sts_fix_inc,\noutput              [ADDR_BW-1:0]           sts_fix_addr\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sef_sp.sv",
+    "scope": "upstream memory read/write and ECC injection regression",
+    "component": "tinycbb_ecc_spram",
+    "systemc_pair": "sc/pairs/sef_sp/pair.json",
+    "systemc_result": "PASS: independent M_A completion-event queue / M_P registers and RTL, 0 mismatches",
+    "systemc_cycles": 1657
+  },
+  "frozen": true,
+  "behavior": {
+    "arbitration": "Original user requests take priority over one pending fix; a pending fix takes priority over one pending patrol read. User write data wins mux_wdat selection; otherwise retained corrected data is exposed.",
+    "read_response": "org_rvld is org_ren delayed RDPL_NUM edges, independent of cfg_mem_ena and correction cancellation. org_rdat continuously forwards mux_rdat. Memory read addresses/valid track RDPL_NUM stages for correction selection.",
+    "cancellation": "User write to an in-flight read address invalidates that correction candidate from any registered stage, including the completion edge. It does not suppress original user read-valid. User same-address write also clears an already pending fix.",
+    "fix": "When no fix is pending, cfg_fix_ena and mux_rfix on a surviving read completion capture its address and corrected mux_rdat. Pending fix waits for idle user port, or cancels on same-address user write. A served/canceled fix cannot be replaced by another completion on that same edge. Disabling cfg_fix_ena prevents new capture but does not cancel an existing fix.",
+    "patrol": "When no patrol is pending, enabled prd_pls advances the retained patrol address modulo DEPTH and requests that read. First address after reset is 1. Pending patrol clears on service or a user operation at its address. Pulses while pending are not queued.",
+    "memory_gate": "cfg_mem_ena=0 forces mux_wen/mux_ren low and mux_addr zero only. It does not freeze internal pipelines, pending-request retirement, status pulses, or org_rvld. Therefore sts_fix_inc/sts_ptrl_inc can assert even when no physical memory command is issued.",
+    "status": "sts_fix_addr retains the most recently captured fix address after the request is served/canceled. Status increments denote selected internal service opportunities, not necessarily gated memory transfers.",
+    "reset": "Active-low asynchronous reset clears pipelines, pending requests, retained addresses and corrected data.",
+    "parameter_constraints": [
+      "DEPTH >= 2",
+      "DATA_BW >= 1",
+      "RDPL_NUM >= 1",
+      "0 <= org_addr < DEPTH",
+      "Memory/ECC source aligns corrected data and fix flag with the requested RDPL_NUM latency"
+    ],
+    "systemc_parameters": {
+      "DEPTH": 5,
+      "DATA_BW": 8,
+      "RDPL_NUM": 2
+    },
+    "limitations": [
+      "Fixed SystemC parameters DEPTH=5, DATA_BW=8, RDPL_NUM=2; not exhaustive RTL parameter coverage.",
+      "mux_rdat/mux_rfix are externally supplied ECC results; this module neither stores memory nor computes ECC.",
+      "User addresses constrained to 0..DEPTH-1 and simultaneous user read/write excluded from this verification."
+    ]
+  }
+}

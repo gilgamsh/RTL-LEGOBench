@@ -1,0 +1,12 @@
+{
+  "module": "noobs_cpu",
+  "helpers": ["ifetch", "idecode", "reg_file", "execute"],
+  "interface": {
+    "clk": "input", "reset_": "input", "i_data": "input[7:0]",
+    "i_addr": "output[11:0]", "m_rd_data": "input[7:0]",
+    "m_wr_data": "output[7:0]", "m_addr": "output[11:0]",
+    "m_rd": "output", "m_wr": "output", "m_en": "output"
+  },
+  "semantics": "8-bit four-stage CPU fetch/decode/register-file/execute pipeline; reset_ is active-low synchronous",
+  "frozen": true
+}

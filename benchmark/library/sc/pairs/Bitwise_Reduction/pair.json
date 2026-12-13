@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "Bitwise_Reduction",
+  "rtl": [
+    "rtl/Bitwise_Reduction.sv"
+  ],
+  "contract": null,
+  "params": {
+    "REDUCTION_OP": "3'b000",
+    "BIT_COUNT": 4
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The accumulator seeds from input_bits[0] and the loop starts at i=1, so BIT_COUNT=1 never enters the case statement; NAND/NOR/XNOR invert only the final result."
+  ]
+}

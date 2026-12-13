@@ -1,0 +1,1 @@
+{"modules":["encoder_data_64b66b","encoder_control_64b66b","decoder_data_control_64b66b"],"reset":"active-high synchronous","latency_cycles":1,"decoder_valid":"hold all decoder outputs and error flags while low","data_sync_header":"01","control_sync_header":"10","control_type_fields":["1E","33","78","87","99","AA","B4","CC","D2","E1","FF","2D","4B","55","66"],"frozen":true}

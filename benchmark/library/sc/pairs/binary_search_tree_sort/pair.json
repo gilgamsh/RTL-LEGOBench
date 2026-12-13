@@ -1,0 +1,22 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "binary_search_tree_sort",
+  "rtl": [
+    "rtl/binary_search_tree_sort.sv"
+  ],
+  "contract": "contracts/binary_search_tree_algorithms_0014.json",
+  "params": {
+    "DATA_WIDTH": 12,
+    "ARRAY_SIZE": 5
+  },
+  "latency": {
+    "start->done": "data dependent (in-order traversal of the tree)"
+  },
+  "status": "verified",
+  "notes": [
+    "DATA_WIDTH is 12 instead of the contract default 16 so the 5x12 = 60-bit key bus fits in one 64-bit stimulus word; the traversal is width independent.",
+    "The module consumes a pre-built tree (keys/left_child/right_child/root) and emits the in-order traversal, i.e. the ascending sort of the occupied nodes.",
+    "sorted_out is pre-loaded with INVALID_KEY and holds after done (IDLE does not clear it); done and invalid are one-cycle pulses.",
+    "A pointer outside [0, ARRAY_SIZE) or a stack depth beyond ARRAY_SIZE reports invalid."
+  ]
+}

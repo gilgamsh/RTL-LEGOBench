@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "coeff_ram",
+  "rtl": [
+    "rtl/coeff_ram.sv"
+  ],
+  "contract": "contracts/poly_decimator_0001.json",
+  "params": {
+    "NUM_COEFFS": 32,
+    "DATA_WIDTH": 16,
+    "ADDR_WIDTH": "(NUM_COEFFS<=1?1:$clog2(NUM_COEFFS))"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL has no write port, so mem is a constant table set by its initial block; the companion models the registered read as addr+1."
+  ]
+}

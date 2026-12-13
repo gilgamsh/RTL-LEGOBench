@@ -1,0 +1,65 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sum_of_prdct",
+  "modules": [
+    "sum_of_prdct"
+  ],
+  "purpose": "CIC and super-sample-rate FIR processing chain",
+  "rtl": "rtl/tinycbb/fir/sum_of_prdct.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sum_of_prdct #(     // sum of all products\nparameter           CDW                     = 14,   // coefficient data width\nparameter           CFW                     = 13,   // coefficient fractional width\nparameter           IDW                     = 12,   // input data width\nparameter           IFW                     = 9,    // input fractional width\nparameter           ODW                     = 12,   // output data width\nparameter           OFW                     = 9,    // output fractional width\nparameter           COE_NUM                 = 10,   // COE_NUM>=1\nparameter           IN_REG_EN               = 1'b0,\nparameter           CSCD_LEN_MAX            = 4,    // CSCD_LEN_MAX>=2, cascade length, if too bigger, bad Fmax\nparameter           CSCD_GRP                = COE_NUM/CSCD_LEN_MAX + (((COE_NUM%CSCD_LEN_MAX)==0) ? 0 : 1),\nparameter           CSCD_LEN                = COE_NUM/CSCD_GRP + (((COE_NUM%CSCD_GRP)==0) ? 0 : 1),\nparameter           LVL_NUM                 = (CSCD_GRP<=1) ? 1 : $clog2(CSCD_GRP),\nparameter [LVL_NUM-1:0]     LVL_REG         = {LVL_NUM{1'b0}}   // specify register for each level\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       in_vld,\ninput               [COE_NUM*CDW-1:0]       in_coe, // coefficients, {CN-1, ......, c1, c0}, c0 is far away from center\ninput               [COE_NUM*IDW-1:0]       in_dat, // datas {x(n-N+1), ......  x(n-1), x(n)}, DLY of x(n-1) > x(n)\n\noutput                                      out_vld,\noutput      signed  [ODW-1:0]               out_dat,    // y(n)\noutput                                      over\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_ssr_fdf.sv",
+    "scope": "upstream multi-stage FIR regression",
+    "component": "tinycbb_ssr_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/sum_of_prdct",
+    "parameters": {
+      "CDW": 4,
+      "CFW": 0,
+      "IDW": 4,
+      "IFW": 0,
+      "ODW": 8,
+      "OFW": 0,
+      "COE_NUM": 3,
+      "IN_REG_EN": 0,
+      "CSCD_LEN_MAX": 4,
+      "LVL_REG": 0
+    },
+    "scope": "3 signed 4x4 products, one cascade group, IN_REG0 LVL_REG0, integer 8-bit saturation. Two-edge valid latency and invalid-data hold; other cascade/register configurations not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::sum_of_prdct::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "edges": 2
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.in_vld(z[16]),.in_coe(z[11:0]),.in_dat(x[11:0]),.out_dat(y[7:0]),.out_vld(y[8]),.over(y[9])"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "adder_2d_layers",
+  "rtl": [
+    "rtl/adder_2d_layers.sv",
+    "rtl/adder_tree_2d.sv"
+  ],
+  "contract": "contracts/phase_rotation_0028.json",
+  "params": {
+    "NBW_IN": 8,
+    "NS_IN": 8,
+    "N_LEVELS": 3,
+    "REGS": "8'b00000000",
+    "NBW_ADDER_TREE_OUT": "NBW_IN+N_LEVELS",
+    "NBW_ENERGY": 5
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "REGS=0 so the two adder_tree_2d instances are purely combinational: with registered tree levels the RTL's correlation flop samples the still-undefined level-2 registers on the first cycle, which a 2-state SystemC model cannot reproduce.  Registered-level behaviour is covered by the adder_tree_2d pair.",
+    "The RTL has no reset, so the companion's correlation register is only defined after the first enabled edge; the stimulus asserts i_enable from cycle 0."
+  ]
+}

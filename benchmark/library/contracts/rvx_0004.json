@@ -1,0 +1,20 @@
+{
+  "modules": [
+    "rvx_core", "rvx_bus", "rvx_ram", "rvx_uart",
+    "rvx_mtimer", "rvx_gpio", "rvx_spi"
+  ],
+  "reset": "synchronous active-high",
+  "memory_map": {
+    "ram": "0x00000000",
+    "uart": "0x80000000",
+    "timer": "0x80010000",
+    "gpio": "0x80020000",
+    "spi": "0x80030000"
+  },
+  "semantics": "RISC-V Wishbone CPU, interconnect, RAM, UART, timer, GPIO, and SPI helpers",
+  "source": {
+    "repo": "rvx",
+    "commit": "941d71dd5c96c64379abd8485c4ba6bc70429415"
+  },
+  "frozen": true
+}

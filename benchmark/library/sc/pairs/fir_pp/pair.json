@@ -1,0 +1,44 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "fir_pp",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/fir/fir_pp.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/fir/sym_coe_fir.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/fir_pp.json",
+  "params": {
+    "CDW": 4,
+    "CFW": 0,
+    "IDW": 4,
+    "IFW": 0,
+    "ODW": 8,
+    "OFW": 0,
+    "TAP_NUM": 3,
+    "COPY_NUM": 1,
+    "VLD_USE": 1,
+    "IN_REG_EN": 0,
+    "P_REG_EN": 1
+  },
+  "latency": {
+    "valid_edges": 3,
+    "tap_history": "coefficient C2 newest, C0 oldest"
+  },
+  "status": "verified",
+  "verification_scope": "TAP3 signed4 input/coefficient, coes {C2=-1,C1=2,C0=1}, continuous valid, IN_REG0 P_REG1; independent FIR convolution checks cascade coefficient ordering and reset fill. Valid gaps/default pipeline not verified.",
+  "api": {
+    "architecture": "cbb_sc::fir_pp::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::fir_pp::Model",
+    "parameters": "fir_pp_params.h",
+    "packing": "RTL port bindings in tb_fir_pp_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

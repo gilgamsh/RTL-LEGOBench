@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "hdbn_encoder",
+  "rtl": [
+    "rtl/hdbn_encoder.sv"
+  ],
+  "contract": "contracts/hdbn_codec_0001.json",
+  "params": {
+    "encoder_type": 3,
+    "pulse_active_state": 1,
+    "PIPE_DEPTH": 6,
+    "ZERO_COUNT_WIDTH": "$clog2(encoder_type+2)"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "`clk_in` is the RTL clock port name; the companion exposes it as `clk_in`."
+  ]
+}

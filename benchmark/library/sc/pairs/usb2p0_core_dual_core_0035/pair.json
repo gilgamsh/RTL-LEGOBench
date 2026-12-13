@@ -1,0 +1,37 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb2p0_core_dual_core_0035",
+  "rtl": [
+    "rtl/usb2p0_core_dual_core_0035.v"
+  ],
+  "contract": "contracts/dual_core_0035.json",
+  "params": {
+    "BIT_SAMPLES": 4
+  },
+  "latency": {
+    "xpid": "0: latched at the PID byte's 8th strobe",
+    "xdata": "0: latched at the data byte's 8th strobe",
+    "xdatastrobe": "0: registered flag AND post-edge strobe, a one-cycle pulse at the byte-completing strobe",
+    "xcrc5_ok": "0: residue of the CRC5 LFSR after that byte's last bit",
+    "xcrc16_ok": "0: residue of the CRC16 LFSR after that byte's last bit",
+    "xpacket": "0: combinational (state == ST_DATA), re-evaluated after the edge",
+    "short_idle": "0: combinational (short_idle_counter == 0)",
+    "usb_rst": "0: combinational (usb_reset_detect.cntr == 0)"
+  },
+  "status": "verified",
+  "notes": "The frozen file is a LIBRARY of the avakar/usbcorev USB 1.1 device-core helpers (usb_ep, usb_ep_banked, usb_recv_sm, usb_recv, usb_tx, usb_crc5, usb_crc16, usb_clk_recovery, usb_bit_destuff, usb_sync_detect, usb_reset_detect, multisample3, multisample5, nrzi_decode) with no top-level module named after the file. This pair covers `usb_recv`, the largest self-contained module: it instantiates multisample3, multisample5, usb_clk_recovery, nrzi_decode, usb_bit_destuff, usb_reset_detect, usb_sync_detect, usb_recv_sm, usb_crc5 and usb_crc16, so pair.json.rtl lists the single file (iverilog compiles every module in it). usb_tx is a separate, independent transmit path and is deliberately not covered here. BIT_SAMPLES is a harness parameter (the RTL has none): one USB full-speed bit per 4 clk_48 cycles (48 MHz / 12 MHz), which is what usb_clk_recovery's 4-cycle strobe cadence samples. M_A is the USB 2.0 packet layer: a transmitter (sync, NRZI, stuff bit after six ones, EOP = SE0 SE0 J) that builds the waveform, and an independent bit-level receiver (sync pattern, NRZI decode, de-stuff, PID + complement check, byte assembly, CRC5/CRC16 residue verdicts) that predicts the events from the wire, not from M_P. M_P transcribes usb_recv plus its ten submodules cycle by cycle (including the reset-free multisample/nrzi registers and the async active-low reset), and the co-simulation compares all eight outputs on every cycle. Coverage: power-on reset, a long idle J (short_idle), a token (PID 0x69, address 5, endpoint 2, valid CRC5), a DATA0 packet with a 4-byte payload (valid CRC16), an ACK handshake (PID only, no data bytes), an SE1 stretch, a packet truncated five bits into its first data byte (the partial byte is dropped at the EOP), a PID with a bad complement (ST_DONE until the next SE0), a token with a corrupted CRC5, a DATA1 packet with a corrupted CRC16, and 40 bit times of SE0 (usb_rst after 120 clk_48 cycles).",
+  "contract_deviations": [
+    "The file is Verilog-2001 (.v), is a multi-module library, and declares no module named usb2p0_core_dual_core_0035; the pair drives the RTL module `usb_recv` by name.",
+    "usb_recv has two separate line inputs (rx_j and rx_se0) rather than a single SE0-encoded line: J = (rx_j=1, rx_se0=0), K = (0,0), SE0 = (0,1), SE1 = (1,1). The harness drives them as one bit per BIT_SAMPLES cycles.",
+    "short_idle is not the USB squelch-qualified 2.5 us idle: usb_recv's 3-bit counter asserts short_idle after only 7 clk_48 cycles (146 ns) without se0, without a K (j low) and without xpacket, so it is low only inside packets and SE0.",
+    "usb_reset_detect.cntr resets to 0, not to RESET_SE0_CYCLES, so usb_rst is high for as long as the asynchronous reset is applied; it drops on the first non-SE0 sample and asserts again only after 120 continuous SE0 samples (2.5 us).",
+    "The de-stuff run register (usb_bit_destuff.data) is never cleared per packet: the sync field's trailing one is carried into the PID, so a PID whose first five bits are one is stuffed after five data ones instead of six (USB 2.0 7.1.10 counts the run over the data stream only). M_A's encoder and decoder both implement that frozen convention.",
+    "usb_sync_detect matches (j || se0) == 7'b0101010 with a K on the current sample, i.e. the sync field's seven transitions followed by the hold bit; and the state machine only looks for sync in ST_IDLE. A PID with a bad complement parks the SM in ST_DONE, which ignores everything (including later sync fields) until the next SE0 sample.",
+    "In ST_DATA the se0 test precedes the byte-boundary latch, so a packet whose EOP arrives mid-byte drops the partial byte (the harness's truncated packet covers it), and a byte is latched at its 8th strobe even when the packet's CRC residue is wrong.",
+    "The CRC instances are reset whenever xpacket is low (rst_n = rst_n && xpacket), so usb_crc5/usb_crc16 accumulate only ST_DATA bits and start at the first bit after the PID. xcrc5_ok/xcrc16_ok are latched at EVERY data byte as the residue test of the LFSR state after that byte's last bit (0x0C for CRC5, 0x800D for CRC16); they are therefore 'ok' only at the byte that completes a well-formed CRC field, and they are not per-packet flags.",
+    "multisample3, multisample5 and nrzi_decode have no reset: they keep shifting while rst_n is low (and their registers are x at time 0 in the RTL). M_P models them as reset-free; the harness keeps rst_n low for a whole bit period so the majority filters are settled before the first packet.",
+    "usb_clk_recovery's strobe is a free-running 4-cycle cadence re-armed to 1 by any line transition, so the strobe grid is (last transition + 4) mod 4. With one bit per 4 clk_48 cycles this samples exactly one line bit per strobe, but the first strobe after the reset is offset by one cycle until the first transition re-arms it; the harness starts every packet with the sync field's seven transitions.",
+    "xpid, xdata, xdatastrobe, xcrc5_ok and xcrc16_ok are registered, while xpacket, short_idle and usb_rst are combinational from the post-edge registers (xdatastrobe = the registered flag AND the post-edge strobe, so it lasts a single cycle).",
+    "usb_recv has no PID classification, data-toggle or handshake logic: it reports the raw bytes of every packet it receives (a handshake PID simply produces no data bytes), and the CRC verdicts are the only protocol checks it performs."
+  ]
+}

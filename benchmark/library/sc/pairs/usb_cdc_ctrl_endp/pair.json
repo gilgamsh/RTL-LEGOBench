@@ -1,0 +1,45 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "usb_cdc_ctrl_endp",
+  "rtl": [
+    "rtl/usb_cdc_ctrl_endp.v"
+  ],
+  "contract": "contracts/usb_cdc_0002.json",
+  "params": {
+    "VENDORID": 4660,
+    "PRODUCTID": 43981,
+    "CHANNELS": 2,
+    "CTRL_MAXPACKETSIZE": 8,
+    "IN_BULK_MAXPACKETSIZE": 8,
+    "OUT_BULK_MAXPACKETSIZE": 8
+  },
+  "latency": {
+    "configured_o": 0,
+    "usb_en_o": 0,
+    "addr_o": 0,
+    "stall_o": 0,
+    "in_data_o": 0,
+    "in_zlp_o": 0,
+    "in_valid_o": 0,
+    "in_toggle_reset_o": 0,
+    "out_toggle_reset_o": 0
+  },
+  "status": "verified",
+  "notes": "The RTL declares module `ctrl_endp`; it is standalone logic (no submodule instantiations), so M_P is a direct bit/cycle transcription and pair.json.rtl lists one file. M_A is the USB 2.0 control-transfer contract: it decodes the 8 scripted SETUP bytes, returns the data-stage payload from the parameterised descriptor tables (static constexpr arrays in usb_cdc_ctrl_endp_params.h, built in Verilog concat order and reversed once, exactly like the RTL's localparams), and reports the status-stage commit (SET_ADDRESS -> addr_o, SET_CONFIGURATION -> dev_state_qq/configured_o, CLEAR_FEATURE -> the data-toggle reset). The testbench plays the SIE role with a fully scripted stimulus (one clk_gate_i pulse every 4 cycles) so M_A, M_P and the RTL co-simulation consume the same cycle stream, and checks M_P against M_A plus the hand-written contract expectations. CHANNELS is pinned to 2 because only CHANNELS>1 compiles the STRING-descriptor and Interface-Association paths; the RTL default is 1. Coverage: reset (rstn_i and bus_reset_i), enumeration in DEFAULT, the full 18-byte DEVICE / 141-byte CONFIGURATION / 4-byte and 10-byte STRING descriptors, truncated and saturated wLength, GET_STATUS/GET_CONFIGURATION/GET_INTERFACE, SET_ADDRESS (including address 0), SET_CONFIGURATION (0/1/out-of-range), CLEAR_FEATURE on IN/OUT endpoints, the four ACM requests, the OUT data stage with out_err_i abort, and every documented stall path (malformed bmRequestType, bad bRequest, bad wValue/wIndex/wLength, out-of-range indices, state guards).",
+  "contract_deviations": [
+    "The file is Verilog-2001 (.v) and declares module ctrl_endp, not usb_cdc_ctrl_endp.",
+    "Two reset domains: dev_state_qq is reset by rstn_i only, while every other register is reset by the derived rstn = rstn_i & ~bus_reset_i. bus_reset_i therefore forces dev_state_qq to DEFAULT_STATE (and usb_en_o high) while the whole request pipeline is asynchronously cleared.",
+    "Every register commit needs a clk_gate_i cycle with (in_ready_i | out_ready_i) high; on any other cycle the entire state machine holds. The three abort branches (out_ready_i&out_err_i, out_ready_i&setup_i, the stall condition) move only state_q/byte_cnt_q and hold every other register.",
+    "The abort branches are prioritised: out_err_i -> ST_IDLE (unless already ST_STALL), then setup_i -> ST_SETUP, then the stall condition -> ST_STALL. A SETUP token is therefore only recognised on a cycle with out_ready_i high, and it does not clear the request registers (req_q is re-armed by the bmRequestType byte instead).",
+    "Handshake asymmetries: ST_PRE_IN_STATUS and ST_OUT_DATA cannot be left with out_ready_i (that stalls) and need in_req_i with in_ready_i; ST_IN_STATUS needs in_ready_i with in_data_ack_i; the IN data stage's terminal count needs in_data_ack_i with in_ready_i; ST_OUT_STATUS only advances on out_ready_i with out_valid_i low.",
+    "addr_o and configured_o are the second stage of a 2-deep pipeline (addr_d -> addr_q -> addr_qq, dev_state_d -> dev_state_q -> dev_state_qq) that is only loaded from ST_IN_STATUS, so SET_ADDRESS/SET_CONFIGURATION commit at the end of the status stage and never earlier.",
+    "The IN data stage ends at byte_cnt == max_length_q OR at the descriptor's own length (0x12 DEVICE, CDL CONFIGURATION, 0x04 STRING index 0, SDL STRING index n), so the payload is truncated to min(wLength, descriptor length). At the terminal count in_valid_o is LOW: the last byte is presented one count earlier, so the SIE's ACK lands on a cycle with no data.",
+    "wLength is saturated into BC_WIDTH bits (BC_WIDTH = ceil_log2(1+max(0x12, CDL))); with BC_WIDTH=8 a non-zero wLengthH replaces max_length with 0xFF rather than clamping it.",
+    "State guards: GET_CONFIGURATION, GET_STATUS, CLEAR_FEATURE and SET_CONFIGURATION require dev_state_qq != DEFAULT_STATE and GET_INTERFACE requires == CONFIGURED_STATE, while GET_DESCRIPTOR has no state guard at all. Because POWERED_STATE is also != DEFAULT_STATE, those requests are accepted before the first bus reset; the pair drives a bus_reset_i before enumeration to reach the spec's default state.",
+    "Only CHANNELS>1 supports the STRING descriptor (wValueH=3, index <= CHANNELS) and the Interface-Association / CS_INTERFACE descriptors; with CHANNELS=1 a string request is unsupported. The STRING payload's last character is DESCR_XX[8] + string_index (so index 1 yields \"CDC1\").",
+    "bmRequestType decoding: bit 6 set, bits [4:2] != 0, or the reserved recipient 2'b11 mark the transfer unsupported at the first SETUP byte, before the request is even looked at.",
+    "CLEAR_FEATURE only supports ENDPOINT_HALT (wValue == 0) on an endpoint whose data toggle is tracked (in/out_toggle_endps = the bulk, interrupt and control bits), and its in_toggle_reset_o/out_toggle_reset_o pulse is combinational, lasting only the status-stage cycle. SET_CONFIGURATION instead drives both toggle-reset buses to 0xFFFF during its status stage.",
+    "Abstract Control Model requests are accepted only in CONFIGURED_STATE and only for bRequest 0x20..0x23, and are treated as REQ_DUMMY: wIndex/wLength are never validated, and a class IN request returns wLength zero bytes.",
+    "in_data_o, in_zlp_o, in_valid_o, stall_o, in_toggle_reset_o and out_toggle_reset_o are combinational outputs of the next-state block, so they re-evaluate after a gated edge and follow the post-edge state_q/req_q/byte_cnt_q. GET_CONFIGURATION's data byte is selected from dev_state_qq (ADDRESS -> 0, CONFIGURED -> 1), not dev_state_q."
+  ]
+}

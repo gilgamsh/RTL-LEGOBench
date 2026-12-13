@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_glitchless_clock_mux"],
+  "purpose": "Switch between two free-running clocks while preventing simultaneous clock enables.",
+  "behavior": [
+    "Each source enable changes only while its source clock is low.",
+    "Cross-inhibition prevents both source enables from being asserted together.",
+    "Selection changes may introduce a gap but must not create an output edge unrelated to an input edge.",
+    "Disabling the block stops the output after the active source reaches a safe low phase."
+  ],
+  "verification": ["source zero", "source one", "asynchronous selection", "disable", "minimum pulse width"]
+}

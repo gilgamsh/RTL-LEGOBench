@@ -1,0 +1,17 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "fifo_memory",
+  "rtl": [
+    "rtl/fifo_memory.sv"
+  ],
+  "contract": "contracts/async_fifo_compute_ram_application_0006.json",
+  "params": {
+    "p_data_width": 32,
+    "p_addr_width": 16
+  },
+  "latency": {
+    "read": 1
+  },
+  "status": "verified",
+  "notes": "Dual-clock RAM. The pair ties i_wr_clk and i_rd_clk to the same 10 ns clock, matching how the frozen async_fifo contract uses it. The RTL read register r_rd_data has no reset, so its value is X until the first read completes; the co-simulation starts comparing after the memory preload window (kSkip cycles) and the pair records the compared-cycle count."
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "packet2emesh",
+  "rtl": [
+    "rtl/packet2emesh.sv"
+  ],
+  "contract": "contracts/edma_0008.json",
+  "params": {
+    "AW": 8
+  },
+  "latency": {
+    "all outputs": 0
+  },
+  "status": "verified",
+  "notes": "Pure combinational field unpacker: write_in=packet[0], datamode_in=packet[2:1], ctrlmode_in=packet[7:3], then three AW-wide fields from bit 8. AW=8 is instantiated so the whole 32-bit packet fits in one 64-bit stimulus word; the M_A view is width-parameterized but the co-simulation only covers AW=8.",
+  "contract_deviations": [
+    "The RTL module name is packet2emesh_edma_0008 while the pair/module index name is packet2emesh (from the file name).",
+    "packet_in bits above 8+3*AW are not read, and no field is validated."
+  ]
+}

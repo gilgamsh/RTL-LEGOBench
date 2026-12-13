@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "event_storing_0001",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/event_array.sv",
+  "snapshot_hash": "d9fdbd5d402fcb4e55013fbab5d23a8a56f96f9d5bad0637004fddb054e7f9bb"
+}

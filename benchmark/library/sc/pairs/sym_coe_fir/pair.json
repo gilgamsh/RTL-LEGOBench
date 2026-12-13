@@ -1,0 +1,42 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "sym_coe_fir",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/fir/fir_pp.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/fir/sym_coe_fir.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/sym_coe_fir.json",
+  "params": {
+    "CDW": 4,
+    "CFW": 0,
+    "IDW": 4,
+    "IFW": 0,
+    "ODW": 8,
+    "OFW": 0,
+    "TAP_NUM": 3,
+    "CSCD_LEN_MAX": 4,
+    "COE_ZERO_MAP": 0,
+    "LVL_REG": 0
+  },
+  "latency": {
+    "valid_edges": 3
+  },
+  "status": "verified",
+  "verification_scope": "TAP3 odd symmetric FIR [1,2,1], signed4 input/coefficient, integer8 output, zero-map0 LVL_REG0 and continuous valid. Independent convolution checks center tap not doubled. Gaps/even taps/zero map not verified.",
+  "api": {
+    "architecture": "cbb_sc::sym_coe_fir::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::sym_coe_fir::Model",
+    "parameters": "sym_coe_fir_params.h",
+    "packing": "RTL port bindings in tb_sym_coe_fir_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

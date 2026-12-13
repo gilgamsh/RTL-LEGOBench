@@ -1,0 +1,63 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "lpsg_prbs",
+  "modules": [
+    "lpsg_prbs"
+  ],
+  "purpose": "CIC and super-sample-rate FIR processing chain",
+  "rtl": "rtl/tinycbb/dfx/lpsg_prbs.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module lpsg_prbs #(      // low-pass signal generator by means of PRBS\nparameter           LPSG_DW                 = 12,\nparameter           LVL_BW                  = 4,\nparameter           PRBS_N                  = 23,\nparameter           EMA_K_MAX               = 15,   // Maximum of cfg_ema_k\nparameter           EMA_K_MIN               = 8,    // Minimum of cfg_ema_k\nparameter           GAIN_DW                 = 8,    // total bit-width\nparameter           GAIN_FW                 = 5,    // fractional bit-width\n\n// the following parameters are calculated automatically\nparameter           EMA_KW                  = $clog2(EMA_K_MAX+1)     // cfg_ema_k bit_width\n) ( \ninput                                       rst_n,\ninput                                       clk,\ninput                                       cke,\n\noutput      signed  [LPSG_DW-1:0]           lpsg_dat,\n\ninput               [EMA_KW-1:0]            cfg_ema_k,\ninput               [GAIN_DW-1:0]           cfg_gain    // u(GAIN_DW, GAIN_FW)\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_ssr_fdf.sv",
+    "scope": "upstream multi-stage FIR regression",
+    "component": "tinycbb_ssr_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/lpsg_prbs",
+    "parameters": {
+      "LPSG_DW": 8,
+      "LVL_BW": 2,
+      "PRBS_N": 7,
+      "EMA_K_MAX": 3,
+      "EMA_K_MIN": 1,
+      "GAIN_DW": 4,
+      "GAIN_FW": 1
+    },
+    "scope": "LPSG8 LVL2 PRBS7 EMA k2 K1..3 gain4/FW1; full nonzero 5-stage CIC response checked against independent 76-tap convolution, enable stalls and long reset epochs. Other PRBS polynomials/gain configurations not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::lpsg_prbs::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "symbol_to_output_enabled_edges": 12,
+      "filter": "five 16-sample moving sums"
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.cke(z[0]),.cfg_ema_k(2'd2),.cfg_gain(4'd4),.lpsg_dat(y)"
+  }
+}

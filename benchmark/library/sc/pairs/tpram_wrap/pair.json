@@ -1,0 +1,35 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "tpram_wrap",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v",
+    "rtl/tinycbb/ecc/sec_only_gep.v",
+    "rtl/tinycbb/ecc/sec_only_enc.v",
+    "rtl/tinycbb/ecc/sec_only_dec.v",
+    "rtl/tinycbb/ecc/sec_ded_gep.v",
+    "rtl/tinycbb/ecc/sec_ded_enc.v",
+    "rtl/tinycbb/ecc/sec_ded_dec.v"
+  ],
+  "contract": "contracts/tpram_wrap.json",
+  "params": {
+    "DEPTH": 8,
+    "DATA_BW": 32,
+    "RDPL_NUM": 2
+  },
+  "verification_variants": {
+    "ECC_MODE": [
+      "NONE",
+      "SEC_ONLY",
+      "SEC_DED"
+    ]
+  },
+  "latency": {
+    "unstalled_read": 2
+  },
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "status": "verified",
+  "verification_scope": "5000 independently scheduled write/read edge samples, memory prefill, reset retains contents, independently gated read stages, single-error injection and correction. FPGA_XILINX behavioral RAM; no cross-clock same-address collision; data/error compared only when read-valid."
+}

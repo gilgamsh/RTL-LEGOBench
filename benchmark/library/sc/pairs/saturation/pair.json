@@ -1,0 +1,19 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "saturation",
+  "rtl": [
+    "rtl/saturation.sv"
+  ],
+  "contract": null,
+  "params": {
+    "NBW_IN": 8,
+    "NBW_OUT": 6
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL has no generate branch for NB_TRIM == 0; the pair parameterizes NBW_IN=8/NBW_OUT=6 (NB_TRIM=2)."
+  ]
+}

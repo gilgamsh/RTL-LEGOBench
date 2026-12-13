@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "low_power_channel_0001",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/low_power_channel.sv",
+  "snapshot_hash": "521d5db53548df9ca31e35429ade571dcb5eab2181e656ab8fa7e92e585d31d6"
+}

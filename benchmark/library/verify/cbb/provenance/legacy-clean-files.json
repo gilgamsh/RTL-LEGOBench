@@ -1,0 +1,15 @@
+{
+  "admission_policy": "user_authorized_legacy_source_with_zero_nw_tokens",
+  "files": [
+    {
+      "local_path": "rtl/legacy/clk_div2.v",
+      "local_sha256": "15e598731f14426d1f24426dd15f7edf749f40a007659e2fac2876dfc1669af2",
+      "source_path": "crg/clk_div2/clk_div2.v",
+      "source_sha256": "15e598731f14426d1f24426dd15f7edf749f40a007659e2fac2876dfc1669af2",
+      "transformations": []
+    }
+  ],
+  "license": null,
+  "schema": "legacy_clean_import/v1",
+  "source_root_id": "cbb_code_gen_fix"
+}

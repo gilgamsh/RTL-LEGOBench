@@ -1,0 +1,20 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "areset_sync",
+  "rtl": [
+    "rtl/areset_sync.sv"
+  ],
+  "contract": null,
+  "params": {
+    "STAGES": 2,
+    "RST_POL": 0
+  },
+  "latency": {
+    "STAGES=2": 2
+  },
+  "status": "verified",
+  "notes": "RST_POL is a compile-time constant of the frozen RTL; the pair instantiates RST_POL=0, so the async arm is negedge(i_rst_async).",
+  "contract_deviations": [
+    "areset_sync is parameter-WIDTH sensitive: the RTL concatenates {sync_ff[STAGES-2:0], ~RST_POL}, so passing RST_POL as a 32-bit value (e.g. .RST_POL(0)) makes ~RST_POL 32 bits wide and leaks 1s into sync_ff[STAGES-1] instead of truncating. Both companions and the co-simulation instantiate the RTL's declared 1-bit width (RST_POL = 1'b0)."
+  ]
+}

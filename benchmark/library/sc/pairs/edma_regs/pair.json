@@ -1,0 +1,24 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "edma_regs",
+  "rtl": [
+    "rtl/edma_regs.sv",
+    "rtl/packet2emesh.sv"
+  ],
+  "contract": "contracts/edma_0008.json",
+  "params": {
+    "AW": 32,
+    "PW": "3*AW+8",
+    "PW_HIGH": "PW-64"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The 104-bit EMESH packet port (PW = 3*AW+8) is carried as two 64-bit ports (`reg_packet_in_lo`/`_hi`, `reg_packet_out_lo`/`_hi`, `fetch_packet_lo`/`_hi`) because the SystemC companion's ports are 64 bits; the bit layout is unchanged.",
+    "AW=32 selects the RTL's `address_regs_32` generate branch, so the `address_regs_wide` (AW>32) branch is not exercised.",
+    "The RTL hardwires `ctrlmode = 5'd0` and `irq = 1'b0`; the companion reproduces that.",
+    "The RTL comment on `manualmode` says it is inverted, but the assignment exposes config_reg[3] un-inverted; the companion models the assignment."
+  ]
+}

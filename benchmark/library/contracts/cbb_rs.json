@@ -1,0 +1,44 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "cbb_rs",
+  "modules": [
+    "cbb_rs"
+  ],
+  "purpose": "Bypass, forward, backward, and full ready/valid slices",
+  "rtl": "rtl/github_cbb/rs/rtl/cbb_rs.v",
+  "rtl_dependencies": [
+    "rtl/github_cbb/rs/rtl/cbb_rs.v"
+  ],
+  "source_id": "github_cbb",
+  "interface_declaration": "module cbb_rs #(\n    parameter RS_MODE = 0 //0:bypass 1:forward 2:backward 3:full\n    ,         PLD_W   = 8\n)(\n     input wire             clk\n   , input wire             rst_n\n   , input wire             vld_s\n   ,output wire             rdy_s\n   , input wire [PLD_W-1:0] pld_s\n   ,output wire             vld_m\n   , input wire             rdy_m\n   ,output wire [PLD_W-1:0] pld_m\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_github_cbb_rs.sv",
+    "scope": "all four modes with stall retention, replacement, two-entry ordering, and drain",
+    "component": "github_cbb_rs"
+  },
+  "frozen": true,
+  "systemc_companions": {
+    "directory": "sc/pairs/cbb_rs",
+    "architecture": "cbb_rs_arch.h",
+    "cycle_accurate": "cbb_rs_cycle.h",
+    "parameter_support": {
+      "kind": "fixed_specialization",
+      "supported": {
+        "RS_MODE": 2,
+        "PLD_W": 8
+      },
+      "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+    },
+    "verification_scope": "RS_MODE=2 backward skid buffer: capture/hold/drain/bypass and reset"
+  },
+  "behavior": {
+    "summary": "RS_MODE=2 backward skid buffer: capture/hold/drain/bypass and reset",
+    "clocking": {
+      "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+    },
+    "reset": "Active-low asynchronous reset for clocked state; combinational outputs remain functions of current inputs.",
+    "limitations": [
+      "Companions specialize the parameters listed in systemc_companions; other RTL configurations are not verified here."
+    ]
+  }
+}

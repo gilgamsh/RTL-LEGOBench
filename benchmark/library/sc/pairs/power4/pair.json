@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "power4",
+  "rtl": [
+    "rtl/power4.sv"
+  ],
+  "contract": "contracts/phase_rotation_0010.json",
+  "params": {
+    "NBW_IN": 8,
+    "NBW_OUT": "NBW_IN*4",
+    "NBW_SQUARE": "2*NBW_IN",
+    "NBW_FOURTH": "2*NBW_SQUARE"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL declares data_i2/data_q2 as NBW_SQUARE = 2*NBW_IN bits, so the intermediate square is truncated before being squared again; modelled as written."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "usb_cdc_0002",
+  "variant": "blind",
+  "agent_root": "agent",
+  "context_empty": true,
+  "context_hash": null,
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/usb_cdc.v",
+  "snapshot_hash": "d83e90c3fdf9236d74b87152c6b1488e9bcf5334d0aef2e7b7b1153b8508e364"
+}

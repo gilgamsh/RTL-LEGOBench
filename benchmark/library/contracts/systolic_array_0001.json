@@ -1,0 +1,10 @@
+{
+  "module": "weight_stationary_pe",
+  "parameters": {"DATA_WIDTH": 8},
+  "parameter_constraints": {"DATA_WIDTH": ">=1"},
+  "reset": "asynchronous active-high; clears stationary weight, propagated input, and partial sum",
+  "weight_load": "capture weight on a rising edge with load_weight high",
+  "valid": "with valid high, register input_out=input_in and psum_out=psum_in+input_in*weight_reg; otherwise hold",
+  "arithmetic": "unsigned modulo 2**DATA_WIDTH",
+  "frozen": true
+}

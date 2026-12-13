@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "Bit_Difference_Counter",
+  "rtl": [
+    "rtl/Bit_Difference_Counter.sv",
+    "rtl/Data_Reduction.sv",
+    "rtl/Bitwise_Reduction.sv"
+  ],
+  "contract": null,
+  "params": {
+    "BIT_WIDTH": 3,
+    "COUNT_WIDTH": "$clog2(BIT_WIDTH + 1)"
+  },
+  "latency": {
+    "combinational": 0
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL accumulates into a COUNT_WIDTH-bit register, so the Hamming distance wraps modulo 2**COUNT_WIDTH; modelled as written."
+  ]
+}

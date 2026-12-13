@@ -1,0 +1,55 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "afifo_ctrl",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/async/sync_dff.v",
+    "rtl/tinycbb/convert/bin2gray.v",
+    "rtl/tinycbb/convert/gray2bin.v",
+    "rtl/tinycbb/fifo/afifo/afifo_ctrl.v",
+    "rtl/tinycbb/fifo/afifo/tiny_afifo.v",
+    "rtl/tinycbb/fifo/fifo_prefetch.v",
+    "rtl/tinycbb/vendor/meta_dff_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "contract": "contracts/afifo_ctrl.json",
+  "params": {
+    "DEPTH": 4,
+    "SYNC_NUM_W2R": 2,
+    "SYNC_NUM_R2W": 2,
+    "GRAY_ADDR_LPL": 0
+  },
+  "latency": {
+    "convention": "outputs sampled after rising edge; architecture step consumes one cycle"
+  },
+  "status": "verified",
+  "verification_scope": "DEPTH=4; independent 2:3 clocks, two-stage Gray-pointer crossing vs architectural delayed counters; fill/drain, overflow/underflow, wrap and joint reset",
+  "include_dirs": [
+    "rtl/tinycbb",
+    "rtl/tinycbb/func"
+  ],
+  "iverilog_flags": [
+    "-DMETA_CELL_SIM"
+  ],
+  "parameter_support": {
+    "kind": "fixed_specialization",
+    "supported": {
+      "DEPTH": 4,
+      "SYNC_NUM_W2R": 2,
+      "SYNC_NUM_R2W": 2,
+      "GRAY_ADDR_LPL": 0
+    },
+    "other_configurations": "Not covered by these companions; RTL parameterization remains available."
+  },
+  "model_layers": {
+    "M_A": "untimed independent per-instance functional/transaction state",
+    "M_P": "SystemC signal-level event model, no calls to M_A"
+  },
+  "verification": {
+    "systemc": "tb_afifo_ctrl_cycle.cpp",
+    "rtl_cosim": "tb_afifo_ctrl_cosim.sv",
+    "two_instances": true
+  }
+}

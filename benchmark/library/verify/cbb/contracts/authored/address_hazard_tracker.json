@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_address_hazard_tracker"],
+  "purpose": "Track a bounded set of outstanding addresses and reject duplicate issues.",
+  "behavior": [
+    "An issue is accepted only when capacity exists and the address is not already outstanding after same-cycle retirement.",
+    "Retirement removes one matching outstanding address.",
+    "A same-address retirement and issue may replace the entry in one cycle.",
+    "Query reports whether an address is currently outstanding.",
+    "Retiring an absent address produces a miss pulse."
+  ],
+  "verification": ["fill and full", "duplicate rejection", "query", "retire", "same-cycle replacement", "retire miss"]
+}

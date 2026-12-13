@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "helmholtz_resonator",
+  "rtl": [
+    "rtl/helmholtz_resonator.sv"
+  ],
+  "contract": "contracts/helmholtz_0001.json",
+  "params": {
+    "WIDTH": 16,
+    "FRAC_BITS": 8,
+    "CAL_TOLERANCE": 10
+  },
+  "latency": {
+    "reset_to_calibrating": 1,
+    "calibrating_to_done": "until within CAL_TOLERANCE"
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL's resonator arithmetic is modelled with the assignment context width, so the fb*coeff_b and x*coeff_a products truncate to WIDTH bits before the arithmetic shift, as iverilog and the LRM context rules give."
+  ]
+}

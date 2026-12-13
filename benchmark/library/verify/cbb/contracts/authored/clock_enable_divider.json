@@ -1,0 +1,13 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_clock_enable_divider"],
+  "purpose": "Generate a one-cycle clock-enable pulse at a fixed integer period without creating a derived clock.",
+  "behavior": [
+    "Each enabled input cycle advances the phase.",
+    "Tick is asserted for one cycle whenever the configured period completes.",
+    "Disable freezes phase and forces tick low.",
+    "Restart clears phase and tick with priority over enable.",
+    "A period of one produces a tick on every enabled cycle."
+  ],
+  "verification": ["period one", "period five", "disable freeze", "restart", "reset"]
+}

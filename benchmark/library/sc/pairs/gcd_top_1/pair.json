@@ -1,0 +1,17 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "gcd_top_1",
+  "rtl": [
+    "rtl/gcd_top_1.sv",
+    "rtl/gcd_controlpath_3.sv",
+    "rtl/gcd_datapath_6.sv"
+  ],
+  "contract": "contracts/gcd_0007.json",
+  "params": {
+    "WIDTH": 8
+  },
+  "latency": {
+    "go->done": "2..4*WIDTH+8 (binary GCD, data dependent)"
+  },
+  "status": "verified"
+}

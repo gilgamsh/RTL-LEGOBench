@@ -1,0 +1,36 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "u_sat",
+  "modules": [
+    "u_sat"
+  ],
+  "purpose": "Signed and unsigned narrowing with saturation",
+  "rtl": "rtl/tinycbb/arith/unsigned/u_sat.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/unsigned/u_sat.v",
+    "rtl/tinycbb/arith/signed/s_sat.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module u_sat#(\nparameter           IW                      = 9,    // IW>=OW\nparameter           OW                      = 8\n) ( \ninput               [IW-1:0]                id,\noutput              [OW-1:0]                od\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/tb_tinycbb_saturation.sv",
+    "scope": "all six-bit inputs narrowed to four bits",
+    "component": "tinycbb_saturation"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/u_sat",
+    "parameters": {
+      "IW": 6,
+      "OW": 4
+    },
+    "scope": "Fixed parameter specialization; deterministic input sweep. Other parameters not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::u_sat::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 0
+    },
+    "port_bindings": ".id(x[5:0]),.od(y)"
+  }
+}

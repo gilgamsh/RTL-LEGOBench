@@ -1,0 +1,50 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "sym_coe_fir",
+  "modules": [
+    "sym_coe_fir"
+  ],
+  "purpose": "Symmetric-coefficient FIR primitives",
+  "rtl": "rtl/tinycbb/fir/sym_coe_fir.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/fir/fir_pp.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/fir/sym_coe_fir.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module sym_coe_fir #(\nparameter           CDW                     = 16,   // coe data width\nparameter           CFW                     = 15,   // coe fraction width\nparameter           IDW                     = 12,   // input data width\nparameter           IFW                     = 9,    // input fraction width\nparameter           ODW                     = 12,   // output data width\nparameter           OFW                     = 9,    // output fraction width\nparameter           TAP_NUM                 = 15,   // must TAP_NUM>=2\n\n// the following parameters are calculated automatically\nparameter           COE_NUM                 = TAP_NUM/2 + TAP_NUM%2,\n\n// the following parameters specified by user\nparameter           CSCD_LEN_MAX            = 4,    // CSCD_LEN_MAX>=2, cascade length, if too bigger, bad Fmax\nparameter [COE_NUM-1:0]     COE_ZERO_MAP    = {COE_NUM{1'b0}},  // for saving area, each bit for a COE\n\n// the following parameters are calculated automatically\nparameter           COE_ZERO_NUM            = bit_sum_f(COE_ZERO_MAP),\nparameter           PRDCT_NUM               = COE_NUM-COE_ZERO_NUM,\nparameter           CSCD_GRP                = PRDCT_NUM/CSCD_LEN_MAX + (((PRDCT_NUM%CSCD_LEN_MAX)==0) ? 0 : 1),\nparameter           CSCD_LEN                = PRDCT_NUM/CSCD_GRP + (((PRDCT_NUM%CSCD_GRP)==0) ? 0 : 1),\nparameter           LVL_NUM                 = (CSCD_GRP<=1) ? 1 : $clog2(CSCD_GRP),\n\n// the following parameters specified by user\nparameter [LVL_NUM-1:0]     LVL_REG         = {LVL_NUM{1'b0}}   // specify register for each level\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       in_vld,\ninput               [COE_NUM*CDW-1:0]       in_coe,     // {CM-1, .... C1, C0}, M=COE_NUM\ninput       signed  [IDW-1:0]               in_dat,\n\noutput                                      out_vld,\noutput      signed  [ODW-1:0]               out_dat \n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_sym_coe_fir.sv",
+    "scope": "upstream symmetric FIR regression",
+    "component": "tinycbb_symmetric_fir"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/sym_coe_fir",
+    "parameters": {
+      "CDW": 4,
+      "CFW": 0,
+      "IDW": 4,
+      "IFW": 0,
+      "ODW": 8,
+      "OFW": 0,
+      "TAP_NUM": 3,
+      "CSCD_LEN_MAX": 4,
+      "COE_ZERO_MAP": 0,
+      "LVL_REG": 0
+    },
+    "scope": "TAP3 odd symmetric FIR [1,2,1], signed4 input/coefficient, integer8 output, zero-map0 LVL_REG0 and continuous valid. Independent convolution checks center tap not doubled. Gaps/even taps/zero map not verified.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::sym_coe_fir::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "valid_edges": 3
+    },
+    "port_bindings": ".clk(clk),.rst_n(rst),.in_vld(1'b1),.in_coe(8'h21),.in_dat(x[3:0]),.out_dat(y[7:0]),.out_vld(y[8])"
+  }
+}

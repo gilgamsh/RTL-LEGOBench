@@ -1,0 +1,12 @@
+{
+  "schema": "cbb_contract/v1",
+  "modules": ["common_queue_depth_bank"],
+  "purpose": "Track occupancy and boundary status for multiple logical queues.",
+  "behavior": [
+    "Independent increment and decrement requests update the selected queue counters.",
+    "A same-queue simultaneous increment and decrement exchange leaves occupancy unchanged, including at boundaries.",
+    "Ready outputs prevent overflow and underflow for non-exchange operations.",
+    "Flattened levels and per-queue empty/full flags expose all queue states."
+  ],
+  "verification": ["independent queues", "empty/full", "blocked operations", "same-queue exchange", "different-queue concurrency"]
+}

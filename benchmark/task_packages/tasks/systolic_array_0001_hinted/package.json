@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "systolic_array_0001",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "c769ec42d41d855caab8ca4b129d6b7b3413b08cc4f453edc914996c2a88caff",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/systolic_array.sv",
+  "snapshot_hash": "8e61f3eb4b3c0630e97ecc55dc2220850bf2afc2eec85e3eef9c9530bef89c57"
+}

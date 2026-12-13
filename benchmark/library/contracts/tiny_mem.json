@@ -1,0 +1,44 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "tiny_mem",
+  "modules": [
+    "tiny_mem"
+  ],
+  "purpose": "Multiply, sum, EMA, delay, and truncation primitives",
+  "rtl": "rtl/tinycbb/vendor/tiny_mem.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/arith/signed/complex_mul.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_msum.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_ema.v",
+    "rtl/tinycbb/arith/unsigned/u_msum.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/vendor/tiny_mem.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module tiny_mem #(\nparameter           DEPTH                   = 16,\nparameter           DATA_BW                 = 18,\nparameter           OUT_REG_EN              = 1'b1,     // read data is REG, total depth is DEPTH+1\n//parameter           OUT_REG_EN              = 1'b0,   // read data is combinatioanl logic\n\n// the following parameters are calculated automatically\nparameter           ADDR_BW                 = $clog2(DEPTH)\n) ( \ninput                                       rst_wr_n,\ninput                                       clk_wr,\ninput                                       mem_wen,\ninput               [ADDR_BW-1:0]           mem_waddr,\ninput               [DATA_BW-1:0]           mem_wdata,\n\ninput                                       rst_rd_n,\ninput                                       clk_rd,\ninput                                       mem_ren,\ninput               [ADDR_BW-1:0]           mem_raddr,\noutput                                      mem_rvld,\noutput              [DATA_BW-1:0]           mem_rdata\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_arith.sv",
+    "scope": "upstream randomized arithmetic regression",
+    "component": "tinycbb_arithmetic_pipeline"
+  },
+  "frozen": true,
+  "systemc": {
+    "pair": "sc/pairs/tiny_mem",
+    "parameters": {
+      "DEPTH": 8,
+      "DATA_BW": 8,
+      "OUT_REG_EN": 1
+    },
+    "scope": "DEPTH8 DATA8 OUT_REG_EN1 with common write/read clock; all addresses written before reading; read-before-write collisions, write while reset and read hold/valid tested. Independent clocks and uninitialized reads not claimed.",
+    "status": "verified",
+    "architecture": "Per-instance transaction reference in cbb_sc::tiny_mem::Arch; independent SystemC event model in same namespace.",
+    "latency": {
+      "cycles": 1
+    },
+    "port_bindings": ".clk_wr(clk),.rst_wr_n(rst),.mem_wen(x[16]),.mem_waddr(x[10:8]),.mem_wdata(x[7:0]),.clk_rd(clk),.rst_rd_n(rst),.mem_ren(x[17]),.mem_raddr(x[13:11]),.mem_rdata(y[7:0]),.mem_rvld(y[8])"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "p_acc",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/p_acc.json",
+  "params": {
+    "IN_DW": 8,
+    "IN_FW": 2,
+    "OUT_DW": 8,
+    "OUT_FW": 2,
+    "ACC_FW": 3,
+    "K_MAX": 2,
+    "K_MIN": 1
+  },
+  "latency": {
+    "input_to_acc_enabled_edges": 2
+  },
+  "status": "verified",
+  "verification_scope": "IN8/FW2 OUT8/FW2 ACC_FW3 K1..2 fixed cfg_k1; input transaction is delayed one enabled edge before saturated accumulation; clear/freeze/valid/stalls tested.",
+  "api": {
+    "architecture": "cbb_sc::p_acc::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::p_acc::Model",
+    "parameters": "p_acc_params.h",
+    "packing": "RTL port bindings in tb_p_acc_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

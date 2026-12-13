@@ -1,0 +1,18 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "dig_stopwatch",
+  "rtl": [
+    "rtl/dig_stopwatch.sv"
+  ],
+  "contract": "contracts/digital_stopwatch_0001.json",
+  "params": {},
+  "latency": {
+    "tick->pulse": 1,
+    "rollover->beep": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "The RTL stops at the terminal 1:00:00 and never wraps: while hour=1 and minutes=seconds=0 the tick branch only clears beep. The contract's 'counts to terminal 1:00:00' is therefore read as 'saturates', which is what is modelled.",
+    "beep is a register held for exactly one cycle after the hour rollover (cleared on the following tick), matching 'beep is held from the hour rollover until the following tick'."
+  ]
+}

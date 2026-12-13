@@ -1,0 +1,39 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "nco",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru.v",
+    "rtl/tinycbb/arith/unsigned/u_sat_tru_reg.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/nco/pi_nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/nco.json",
+  "params": {
+    "PHS_FW": 6,
+    "NCO_FW": 8,
+    "FREQ_DW": 9,
+    "RND_EN": 0
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "verification_scope": "PHS_FW6 NCO_FW8 FREQ_DW9 RND_EN0; overflow is combinational next-sum after the sampled edge, including disabled cycles.",
+  "api": {
+    "architecture": "cbb_sc::nco::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::nco::Model",
+    "parameters": "nco_params.h",
+    "packing": "RTL port bindings in tb_nco_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

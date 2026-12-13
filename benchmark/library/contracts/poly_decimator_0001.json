@@ -1,0 +1,13 @@
+{
+  "modules": ["adder_tree", "coeff_ram", "poly_filter", "shift_register"],
+  "defaults": {
+    "M": 4, "TAPS": 8, "COEFF_WIDTH": 16, "DATA_WIDTH": 16
+  },
+  "constraints": "M and TAPS are positive integers",
+  "reset": "asynchronous active-low",
+  "coefficient_packing": "phase-major index p*TAPS+t",
+  "sample_packing": "phase p tap t uses history p+t*M",
+  "default_coefficients": "coefficient i equals i+1",
+  "handshake": "accept on in_valid and in_ready; stall while processing; out_valid is one cycle",
+  "frozen": true
+}

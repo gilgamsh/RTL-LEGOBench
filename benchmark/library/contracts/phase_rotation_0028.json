@@ -1,0 +1,1 @@
+{"task_id":"phase_rotation_0028","parameters":{"NS":64,"NBW_PILOT_POS":6,"NBW_DATA_IN":8,"NBI_DATA_IN":6,"NBW_TH_PROC":"NBW_DATA_IN+2","NBW_ENERGY":"NBW_TH_PROC","NS_PROC":23,"NS_PROC_OVERLAP":"NS_PROC-1"},"reset":"asynchronous active-low","pipeline_depth":4,"correlation_window":23,"modules":["correlate","adder_tree_2d","adder_2d_layers","cross_correlation"]}

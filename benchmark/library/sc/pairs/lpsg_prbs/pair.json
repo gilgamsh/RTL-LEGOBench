@@ -1,0 +1,55 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "lpsg_prbs",
+  "rtl": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/acc/acc.v",
+    "rtl/tinycbb/acc/p_acc.v",
+    "rtl/tinycbb/arith/add_all.v",
+    "rtl/tinycbb/arith/add_pair.v",
+    "rtl/tinycbb/arith/signed/s_ema.v",
+    "rtl/tinycbb/arith/signed/s_gain_nkpo2.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru.v",
+    "rtl/tinycbb/arith/signed/s_sat_tru_reg.v",
+    "rtl/tinycbb/cic/cic_comb.v",
+    "rtl/tinycbb/cic/cic_comb_n.v",
+    "rtl/tinycbb/cic/cic_intg.v",
+    "rtl/tinycbb/cic/cic_intg_n.v",
+    "rtl/tinycbb/dfx/lpsg_prbs.v",
+    "rtl/tinycbb/dly/dly_mem.v",
+    "rtl/tinycbb/fifo/sfifo/sfifo_ctrl.v",
+    "rtl/tinycbb/fir/ssr_fdf.v",
+    "rtl/tinycbb/fir/sum_of_prdct.v",
+    "rtl/tinycbb/nco/nco.v",
+    "rtl/tinycbb/pid/pi_ctrl.v",
+    "rtl/tinycbb/vendor/mul_add_cscd_wrap.v",
+    "rtl/tinycbb/vendor/pipe_wrap.v",
+    "rtl/tinycbb/vendor/tiny_mem.v",
+    "rtl/tinycbb/vendor/tpram_wrap.v"
+  ],
+  "include_dirs": [
+    "rtl/tinycbb/func"
+  ],
+  "contract": "contracts/lpsg_prbs.json",
+  "params": {
+    "LPSG_DW": 8,
+    "LVL_BW": 2,
+    "PRBS_N": 7,
+    "EMA_K_MAX": 3,
+    "EMA_K_MIN": 1,
+    "GAIN_DW": 4,
+    "GAIN_FW": 1
+  },
+  "latency": {
+    "symbol_to_output_enabled_edges": 12,
+    "filter": "five 16-sample moving sums"
+  },
+  "status": "verified",
+  "verification_scope": "LPSG8 LVL2 PRBS7 EMA k2 K1..3 gain4/FW1; full nonzero 5-stage CIC response checked against independent 76-tap convolution, enable stalls and long reset epochs. Other PRBS polynomials/gain configurations not verified.",
+  "api": {
+    "architecture": "cbb_sc::lpsg_prbs::Arch::step(x, z, reset)",
+    "cycle": "cbb_sc::lpsg_prbs::Model",
+    "parameters": "lpsg_prbs_params.h",
+    "packing": "RTL port bindings in tb_lpsg_prbs_cosim.sv define packed x/z/y words; unused bits ignored within the verified input domain."
+  }
+}

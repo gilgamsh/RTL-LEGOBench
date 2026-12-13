@@ -1,0 +1,21 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "modular_exponentiation",
+  "rtl": [
+    "rtl/modular_exponentiation.sv",
+    "rtl/modular_multiplier.sv"
+  ],
+  "contract": null,
+  "params": {
+    "WIDTH": 8,
+    "COUNT_WIDTH": "($clog2(WIDTH+1))"
+  },
+  "latency": {
+    "cycles": 1
+  },
+  "status": "verified",
+  "contract_deviations": [
+    "No contract JSON covers this module; `contract` is null and the frozen RTL is the source of truth.",
+    "The instantiated modular_multiplier is flattened into the companion state so the FSM and the multiplier advance on the same edge without a SystemC evaluation-order race."
+  ]
+}

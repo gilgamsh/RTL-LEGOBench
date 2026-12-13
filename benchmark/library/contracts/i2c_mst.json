@@ -1,0 +1,45 @@
+{
+  "schema": "cbb_contract/v1",
+  "module": "i2c_mst",
+  "modules": [
+    "i2c_mst"
+  ],
+  "purpose": "I2C master controller",
+  "rtl": "rtl/tinycbb/i2c/i2c_mst.v",
+  "rtl_dependencies": [
+    "rtl/tinycbb/cbb_define.v",
+    "rtl/tinycbb/i2c/i2c_mst.v"
+  ],
+  "source_id": "tinycbb",
+  "interface_declaration": "module i2c_mst #(\nparameter           CLK_DIV                 = 2,    // CLK_DIV>=2, frequency of scl = Fclk/2/CLK_DIV\nparameter           LEN_BW                  = 4     // data byte number(exclude addr byte) for each read or write\n) ( \ninput                                       rst_n,\ninput                                       clk,\n\ninput                                       trans_req,  // must keep adr, rw, len unchanged while req is high\ninput               [7-1:0]                 trans_adr,  // slave device address\ninput                                       trans_rw,   // 1'b0:write to slave; 1'b1:read from slave\ninput               [LEN_BW-1:0]            trans_len,  // data byte number(exclude addr byte) for each read or write\noutput  reg                                 trans_ack,\noutput  reg                                 trans_fail, // alave NAK detected\n\noutput                                      tx_rdy,     // take one byte for TX\noutput              [LEN_BW-1:0]            tx_seq,\ninput               [8-1:0]                 tx_data,\n\noutput                                      rx_vld,     // get one byte from RX\noutput              [LEN_BW-1:0]            rx_seq,\noutput              [8-1:0]                 rx_data,\n\n// I2C signals, implement open drain IO in top-level module\n// pull up SCL and SDA by resistance in PCB\ninput                                       scl_in,\noutput  reg                                 scl_od,     // 1'b0:output to GND; 1'b1:output to high-z\ninput                                       sda_in,\noutput  reg                                 sda_od      // 1'b0:output to GND; 1'b1:output to high-z\n);",
+  "verification": {
+    "testbench": "verify/cbb/tests/upstream/tinycbb/tc_i2c.sv",
+    "scope": "upstream I2C transaction regression",
+    "component": "tinycbb_i2c_master",
+    "systemc_pair": "sc/pairs/i2c_mst/pair.json",
+    "systemc_result": "M_A bus transaction oracle PASS; M_P/RTL 0 mismatches",
+    "systemc_cycles": 2493
+  },
+  "frozen": true,
+  "behavior": {
+    "protocol": "Single-master standard I2C START, seven-bit address plus R/W, trans_len bytes MSB first, ninth-bit ACK/NAK, STOP. Master open-drain outputs: 0 drives low and 1 releases; scl_in/sda_in are resolved bus levels.",
+    "request": "Keep trans_req high and trans_adr/trans_rw/trans_len unchanged until one-cycle trans_ack, then deassert before submitting another request. Completion is independent of trans_fail.",
+    "write": "tx_rdy requests sequential bytes starting at tx_seq=0. Caller supplies the indexed byte before the consuming edge. Slave ACK sampled on each ninth SCL bit.",
+    "read": "Slave drives payload bits; master ACKs every non-final data byte and NAKs final byte. rx_vld returns rx_data and zero-based rx_seq.",
+    "clock_stretch": "Master waits in clock-high/STOP phases for sampled scl_in to become high. Divider continues running while stretched; completion latency is unbounded if slave never releases SCL.",
+    "failure": "Address or write-data NAK sets trans_fail sticky through completion. This RTL continues the entire requested sequence after NAK. A new START clears prior failure if SCL is high. No retry or early-abort behavior is promised.",
+    "reset": "Active-low asynchronous reset releases SDA/SCL, resets divider/state/sequences and clears completion/failure.",
+    "parameter_constraints": [
+      "CLK_DIV >= 2",
+      "LEN_BW >= 1",
+      "1 <= trans_len <= (2**LEN_BW - 1)",
+      "SystemC fixed configuration CLK_DIV=2, LEN_BW=4"
+    ],
+    "limitations": [
+      "Only CLK_DIV=2 and LEN_BW=4 are modeled and verified.",
+      "Legal requests have trans_len in [1,15]; zero length is excluded because RTL counter underflows.",
+      "Digital single-master open-drain bus only; no analog rise-time or metastability proof.",
+      "A detected slave NAK latches failure but does not abort the requested byte sequence."
+    ]
+  }
+}

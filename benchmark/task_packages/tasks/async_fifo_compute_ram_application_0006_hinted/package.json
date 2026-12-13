@@ -1,0 +1,11 @@
+{
+  "schema": "task_package_snapshot/v1",
+  "task_id": "async_fifo_compute_ram_application_0006",
+  "variant": "hinted",
+  "agent_root": "agent",
+  "context_empty": false,
+  "context_hash": "b40dee8c6762215073f49a880daf18baa11dd814f0933ed1437da2891d8c489f",
+  "library_hash": "6910c3dbecf8f5f3f609efc26503a1af2de828b7f914043f442e106941f9d9e6",
+  "candidate_path": "rtl/async_fifo.sv",
+  "snapshot_hash": "bfe5a595b326d561d9201372840f10a9a95bfb08bb318cba730b713ab5d6775a"
+}

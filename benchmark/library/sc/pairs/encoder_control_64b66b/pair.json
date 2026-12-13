@@ -1,0 +1,25 @@
+{
+  "schema": "cbb_sc_pair/v1",
+  "module": "encoder_control_64b66b",
+  "rtl": [
+    "rtl/encoder_control_64b66b.sv"
+  ],
+  "contract": "contracts/64b66b_codec.json",
+  "params": {
+    "DATA_WIDTH": 64,
+    "CONTROL_WIDTH": 8,
+    "TYPE_WIDTH": 8,
+    "WORDS_WIDTH": 56
+  },
+  "latency": {
+    "encoder_data_out": 1
+  },
+  "status": "verified",
+  "notes": "Synchronous active-high reset. sync_ctrl_word is always 2'b10 out of reset; the type field and the 56-bit control payload come from a 12-entry lookup table keyed on encoder_control_in. The output is carried as three fields (sync, type, words) because the 66-bit line does not fit in a 64-bit port.",
+  "contract_deviations": [
+    "The contract lists the control_type_fields; the pair models the RTL table, which is the authority when they disagree.",
+    "A control word of 8'b11110000 with an unmatched payload writes 56'hFFFFFFF instead of zero, unlike every other default branch.",
+    "The 0xFF/FEFE..FE payload is eight 7-bit fields of 7'h1E, so it packs to 0x3C78F1E3C78F1E, not the byte-wise 0x1E1E1E1E1E1E1E.",
+    "The type field and the payload selection are both driven from the same pre-edge inputs, so they always describe the same cycle's input."
+  ]
+}
